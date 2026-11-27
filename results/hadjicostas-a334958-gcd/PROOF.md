@@ -15,6 +15,6 @@ a(n)=n!\prod_{p\le n}p^{\min(0,\,v_p(H'(n)))}.
 ```
 3. **The denominator.** Every prime factor of $`B`$ is at most $`n`$, and $`v_p(B)=\max(0,-v_p(H'(n)))`$. So $`n!/B=n!\prod_{p\le n}p^{\min(0,v_p(H'(n)))}`$. ∎
 
-**Verification.** `verification/verify.py` checks the formula exactly for $`n<1500`$.
+**Verification.** `verification/verify.py` checks the formula exactly for $`n<1500`$. The proof is also fully formalized in Lean 4: [`lean/LeanProofs/A334958.lean`](../../lean/LeanProofs/A334958.lean), theorem `A334958.main`.
 
 **Scope.** This is elementary: it is Hadjicostas’s own gcd lemma plus the observation in step 2. Neither the OEIS entry nor the A075829 note records it as proved. We claim no priority beyond that.

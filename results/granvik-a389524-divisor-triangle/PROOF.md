@@ -9,7 +9,7 @@ with $`T(m,k)=0`$ whenever $`m<k`$ or $`k\le0`$. The entry states three conjectu
 2. $`\sum_k k\,T(n,k)=h(n)`$.
 3. $`T(2n,n)=n-d(n)`$.
 
-**Theorem.** Conjectures 1 and 3 hold for all $`n\ge1`$. Conjecture 2 is equivalent to the partition identity (P2) below, which remains open.
+**Theorem.** All three conjectures hold for all $`n\ge1`$.
 
 Throughout, $`D(n)`$ is the set of partitions of $`n`$ into distinct parts. For $`\pi\in D(n)`$, write $`\#\pi`$ for its number of parts, $`s(\pi)`$ for its smallest part and $`\ell(\pi)`$ for its largest part. Also $`(a;x)_r=\prod_{t=0}^{r-1}(1-ax^t)`$.
 
@@ -54,19 +54,49 @@ T(2n,n)=\sum_{S\in D(n),\,S\ne\{n\}}(-1)^{|S|}s(S)=-\Bigl(\sum_{S\in D(n)}(-1)^{
 ```
 using Section 3 for the full sum. The removed partition $`\{n\}`$ contributes $`n`$. ∎
 
-## 5. Conjecture 2 (open)
+## 5. Conjecture 2
 
-By the Lemma, Conjecture 2 is equivalent to
+By the Lemma, $`\sum_k k\,T(n,k)=W(n):=\sum_{\pi\in D(n)}(-1)^{\#\pi-1}s(\pi)\ell(\pi)`$. Write $`\varepsilon(\pi)=(-1)^{\#\pi-1}`$ and $`\sigma(n)=\sum_{d\mid n}d`$. Let $`c(n)=\sum_{k=1}^{n-1}d(k)d(n-k)`$.
+
+**Lemma A (window identity).** For every sequence $`(a_i)`$,
 ```math
-\sum_{\pi\in D(n)}(-1)^{\#\pi-1}\,s(\pi)\,\ell(\pi)=h(n),\qquad
-\sum_n h(n)x^n=\sum_{i,j\ge1}\frac{x^{ij}}{(1-x^i)(1-x^j)}. \tag{P2}
+\sum_{\pi\in D(n)}\varepsilon(\pi)\sum_{\ell(\pi)-s(\pi)<i\le\ell(\pi)}a_i=\sum_{d\mid n}a_d .
 ```
-We verified (P2) numerically for $`n\le400`$, but we do not have a proof.
+*Proof.* It suffices to show, for each fixed $`i\ge1`$, that $`E_i(x):=\sum_\pi\varepsilon(\pi)[\ell-s<i\le\ell]\,x^{|\pi|}=x^i/(1-x^i)`$. The condition says that $`\ell\ge i`$ and that every part lies in $`(\ell-i,\ell]`$. Fix $`\ell=i+u`$ with $`u\ge0`$. The other parts form an arbitrary subset of $`[u+1,u+i-1]`$, so $`E_i=x^i\sum_{u\ge0}x^u(x^{u+1};x)_{i-1}`$. For $`v\ge1`$ one checks $`x^v(x^{v+1};x)_{i-1}=\bigl((x^{v+1};x)_i-(x^{v};x)_i\bigr)/(1-x^i)`$. Telescoping,
+```math
+\sum_{u\ge0}x^u(x^{u+1};x)_{i-1}=(x;x)_{i-1}+\frac{1-(x;x)_i}{1-x^i}=\frac{1}{1-x^i}.\qquad\blacksquare
+```
+(Taking $`a_i\equiv1`$ recovers Uchimura’s identity. Lemma A is Corollary 1 of R. Cruz-Simbron [CS]; we include the short proof to be self-contained.)
+
+**Lemma B (squared smallest part).** $`\sum_{\pi\in D(n)}\varepsilon(\pi)s(\pi)^2=\sigma(n)+c(n)`$.
+
+*Proof.* Grouping by the smallest part and using Euler’s identity $`\sum_{s\ge0}t^s/(x;x)_s=1/(t;x)_\infty`$ with $`t=zx`$:
+```math
+U(z):=\sum_\pi\varepsilon(\pi)z^{s(\pi)}x^{|\pi|}=\sum_{s\ge1}(zx)^s(x^{s+1};x)_\infty=(x;x)_\infty\Bigl(\frac1{(zx;x)_\infty}-1\Bigr),
+```
+an identity in $`\mathbb Z[z][[x]]`$. Apply $`\theta=z\,\partial_z`$, use $`\theta\log\frac1{(zx;x)_\infty}=\sum_t\frac{zx^t}{1-zx^t}`$, and set $`z=1`$:
+- $`\theta U|_{z=1}=\sum_t\frac{x^t}{1-x^t}=\sum d(n)x^n`$, which is Uchimura again;
+- $`\theta^2U|_{z=1}=\bigl(\sum_t\frac{x^t}{1-x^t}\bigr)^2+\sum_t\frac{x^t}{(1-x^t)^2}=\sum_n\bigl(c(n)+\sigma(n)\bigr)x^n`$. ∎
+
+**Combination.** Apply Lemma A with $`a_i=2i-1`$. The window sum is $`\ell^2-(\ell-s)^2=2s\ell-s^2`$, so $`\sum\varepsilon(\pi)(2s\ell-s^2)=2\sigma(n)-d(n)`$. With Lemma B,
+```math
+W(n)=\tfrac12\bigl(3\sigma(n)-d(n)+c(n)\bigr).
+```
+
+**Identification with $`h`$.** Han et al. [H, Prop. 3] prove that Nathanson’s orphan-counting function satisfies $`h(n)=\nu_2(n)+2\sigma(n)-d(n)`$, where $`\nu_2(n)`$ is the number of partitions of $`n`$ with exactly two distinct part sizes. It remains to show $`\nu_2(n)=\tfrac12(c(n)-\sigma(n)+d(n))`$. We have $`\sum_n\nu_2(n)x^n=\sum_{i<j}\frac{x^i}{1-x^i}\frac{x^j}{1-x^j}`$. This is half of $`\bigl(\sum_i\frac{x^i}{1-x^i}\bigr)^2-\sum_i\frac{x^{2i}}{(1-x^i)^2}`$. The last sum is $`\sum_n(\sigma(n)-d(n))x^n`$. Hence
+```math
+W(n)=\nu_2(n)+2\sigma(n)-d(n)=h(n).\qquad\blacksquare
+```
+The same count also matches the generating function $`\sum_{i,j}x^{ij}/((1-x^i)(1-x^j))`$ recorded in A274628. Indeed, its coefficient counts $`(i,c,j,b)`$ with $`ic+bj=n`$, $`1\le j\le c`$ and $`b\ge0`$. The case $`b=0`$ gives $`\sigma(n)`$. When $`b\ge1`$, the symmetry $`(i,c)\leftrightarrow(b,j)`$ gives $`\tfrac12(c(n)+\sigma(n)-d(n))`$.
 
 ## Verification
 
 `verification/verify_conjectures.py` builds $`T`$ from the literal recurrence. For $`n\le400`$ it checks Conjectures 1–3 and the column recurrence of §1. `verification/verify_partitions_uchimura.py` checks the Lemma for $`n\le60`$ by enumerating distinct partitions. It also checks Uchimura’s identity to $`x^{200}`$.
 
+`verification/verify_conj2_lemmas.py` checks, for $`n\le70`$ and by direct enumeration, each piece of §5 separately: Lemma A (for every $`i`$ and for random sequences), Lemma B, the combination, and the counting identity for the generating function in A274628.
+
 ## References
+- [CS] R. L. Cruz-Simbron, *Fine’s like theorems in sum over the partitions into distinct parts*, preprint (2024).
+- [H] S. Han et al., *Orphans in forests of linear fractional transformations*, Electron. J. Combin. 23(3) (2016), #P3.6, Proposition 3.
 - [U] K. Uchimura, *An identity for the divisor generating function arising from sorting theory*, J. Combin. Theory Ser. A 31 (1981), 131–135.
 - M. Granvik, [OEIS A389524](https://oeis.org/A389524), Oct 2025.

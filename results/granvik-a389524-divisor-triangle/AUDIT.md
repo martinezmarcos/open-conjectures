@@ -11,8 +11,10 @@
 **What was checked.**
 - The generating-function derivation, the unrolled formula (1) and the partition Lemma were checked symbolically and numerically.
 - Conjectures 1–3 were recomputed from the literal recurrence for n ≤ 400.
-- Uchimura’s identity was checked numerically to x²⁰⁰. Its proof is cited, not reproduced.
+- Uchimura’s identity was checked numerically to x²⁰⁰; it is also re-derived in §5, Lemma B.
+- Each piece of the Conjecture 2 proof (Lemma A, Lemma B, the combination and the counting identity) was checked separately by enumeration for n ≤ 70.
+- Conjecture 2 uses Han et al., Electron. J. Combin. 23(3) (2016), Prop. 3 (h = ν₂ + 2σ − d), which was read in the source.
 
-**Not claimed.** Conjecture 2 is not proved. There is no Lean formalization, no external review and no absolute priority claim. The identity Σ(−1)^{#π−1}s(π) = d(n) over distinct partitions is classical (Uchimura; Fine). What is new here is that Granvik’s recursive triangle is that statistic split by largest part.
+**Not claimed.** There is no Lean formalization, no external review and no absolute priority claim. The identity Σ(−1)^{#π−1}s(π) = d(n) over distinct partitions is classical (Uchimura; Fine). What is new here is that Granvik’s recursive triangle is that statistic split by largest part.
 
 Work by [martinezmarcos](https://github.com/martinezmarcos) with Claude (Anthropic).

@@ -1,6 +1,8 @@
 # Granvik’s divisor-triangle conjectures (OEIS A389524)
 
-**Proved (Conjectures 1 and 3); Conjecture 2 reduced, open.** The rows of Granvik’s triangle sum to the number of divisors $d(n)$, and $T(2n,n)=n-d(n)$. The key step identifies $T(n,k)$ as the signed sum of smallest parts over partitions into distinct parts with largest part $k$. This reduces both conjectures to Uchimura’s identity (1981). Conjecture 2 becomes a signed smallest-times-largest-part identity, which we verified for $n\le400$.
+**Proved (all three conjectures).** The proof first identifies $T(n,k)$ as the signed sum of smallest parts over partitions of $n$ into distinct parts with largest part $k$. From there:
+- **Conjecture 1** (row sums equal $d(n)$) and **Conjecture 3** ($T(2n,n)=n-d(n)$) reduce to Uchimura’s identity.
+- **Conjecture 2** (weighted row sums equal Nathanson’s orphan count $h(n)$) follows from a window identity for distinct partitions, a closed form for the smallest-part generating function, and Han et al.’s formula $h=\nu_2+2\sigma-d$.
 
 - [Complete proof](PROOF.md)
 - [Scope and audit](AUDIT.md)
