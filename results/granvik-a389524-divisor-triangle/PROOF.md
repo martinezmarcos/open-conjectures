@@ -4,7 +4,7 @@
 ```math
 T(1,1)=1,\qquad T(n,k)=[n\ge k]\Bigl(1+\sum_{i=1}^{k-1}T(n-i,k-1)-\sum_{i=1}^{n-1}T(n-i,k)\Bigr),
 ```
-with $`T(m,k)=0`$ whenever $`m<k`$ or $`k\le0`$. The entry states three conjectures. Here $`d=`$ [A000005](https://oeis.org/A000005) is the number of divisors, $`h=`$ [A274628](https://oeis.org/A274628) is Nathanson’s orphan-counting function, and [A049820](https://oeis.org/A049820) is $`n-d(n)`$.
+with $`T(m,k)=0`$ whenever $`m\lt k`$ or $`k\le0`$. The entry states three conjectures. Here $`d=`$ [A000005](https://oeis.org/A000005) is the number of divisors, $`h=`$ [A274628](https://oeis.org/A274628) is Nathanson’s orphan-counting function, and [A049820](https://oeis.org/A049820) is $`n-d(n)`$.
 1. $`\sum_k T(n,k)=d(n)`$.
 2. $`\sum_k k\,T(n,k)=h(n)`$.
 3. $`T(2n,n)=n-d(n)`$.
@@ -15,7 +15,7 @@ Throughout, $`D(n)`$ is the set of partitions of $`n`$ into distinct parts. For 
 
 ## 1. Column generating functions
 
-Fix $`k\ge1`$ and let $`n\ge k`$. The recurrence says that $`T(n,k)+\sum_{i=1}^{n-1}T(n-i,k)=\sum_{m\le n}T(m,k)`$ equals $`1+\sum_{i=1}^{k-1}T(n-i,k-1)`$. For $`n<k`$ the prefix sum is zero. Let $`C_k(x)=\sum_n T(n,k)x^n`$ and multiply by $`1/(1-x)`$. In the term $`T(n-i,k-1)`$ the condition $`n\ge k`$ is automatic for $`i\ge1`$. Hence
+Fix $`k\ge1`$ and let $`n\ge k`$. The recurrence says that $`T(n,k)+\sum_{i=1}^{n-1}T(n-i,k)=\sum_{m\le n}T(m,k)`$ equals $`1+\sum_{i=1}^{k-1}T(n-i,k-1)`$. For $`n\lt k`$ the prefix sum is zero. Let $`C_k(x)=\sum_n T(n,k)x^n`$ and multiply by $`1/(1-x)`$. In the term $`T(n-i,k-1)`$ the condition $`n\ge k`$ is automatic for $`i\ge1`$. Hence
 ```math
 \frac{C_k}{1-x}=\frac{x^k}{1-x}+\frac{x-x^k}{1-x}\,C_{k-1},
 \qquad\text{so}\qquad C_k=x^k+(x-x^k)\,C_{k-1},\quad C_0=0 .
@@ -60,9 +60,9 @@ By the Lemma, $`\sum_k k\,T(n,k)=W(n):=\sum_{\pi\in D(n)}(-1)^{\#\pi-1}s(\pi)\el
 
 **Lemma A (window identity).** For every sequence $`(a_i)`$,
 ```math
-\sum_{\pi\in D(n)}\varepsilon(\pi)\sum_{\ell(\pi)-s(\pi)<i\le\ell(\pi)}a_i=\sum_{d\mid n}a_d .
+\sum_{\pi\in D(n)}\varepsilon(\pi)\sum_{\ell(\pi)-s(\pi)\lt i\le\ell(\pi)}a_i=\sum_{d\mid n}a_d .
 ```
-*Proof.* It suffices to show, for each fixed $`i\ge1`$, that $`E_i(x):=\sum_\pi\varepsilon(\pi)[\ell-s<i\le\ell]\,x^{|\pi|}=x^i/(1-x^i)`$. The condition says that $`\ell\ge i`$ and that every part lies in $`(\ell-i,\ell]`$. Fix $`\ell=i+u`$ with $`u\ge0`$. The other parts form an arbitrary subset of $`[u+1,u+i-1]`$, so $`E_i=x^i\sum_{u\ge0}x^u(x^{u+1};x)_{i-1}`$. For $`v\ge1`$ one checks $`x^v(x^{v+1};x)_{i-1}=\bigl((x^{v+1};x)_i-(x^{v};x)_i\bigr)/(1-x^i)`$. Telescoping,
+*Proof.* It suffices to show, for each fixed $`i\ge1`$, that $`E_i(x):=\sum_\pi\varepsilon(\pi)[\ell-s\lt i\le\ell]\,x^{|\pi|}=x^i/(1-x^i)`$. The condition says that $`\ell\ge i`$ and that every part lies in $`(\ell-i,\ell]`$. Fix $`\ell=i+u`$ with $`u\ge0`$. The other parts form an arbitrary subset of $`[u+1,u+i-1]`$, so $`E_i=x^i\sum_{u\ge0}x^u(x^{u+1};x)_{i-1}`$. For $`v\ge1`$ one checks $`x^v(x^{v+1};x)_{i-1}=\bigl((x^{v+1};x)_i-(x^{v};x)_i\bigr)/(1-x^i)`$. Telescoping,
 ```math
 \sum_{u\ge0}x^u(x^{u+1};x)_{i-1}=(x;x)_{i-1}+\frac{1-(x;x)_i}{1-x^i}=\frac{1}{1-x^i}.\qquad\blacksquare
 ```
@@ -83,7 +83,7 @@ an identity in $`\mathbb Z[z][[x]]`$. Apply $`\theta=z\,\partial_z`$, use $`\the
 W(n)=\tfrac12\bigl(3\sigma(n)-d(n)+c(n)\bigr).
 ```
 
-**Identification with $`h`$.** Han et al. [H, Prop. 3] prove that Nathanson’s orphan-counting function satisfies $`h(n)=\nu_2(n)+2\sigma(n)-d(n)`$, where $`\nu_2(n)`$ is the number of partitions of $`n`$ with exactly two distinct part sizes. It remains to show $`\nu_2(n)=\tfrac12(c(n)-\sigma(n)+d(n))`$. We have $`\sum_n\nu_2(n)x^n=\sum_{i<j}\frac{x^i}{1-x^i}\frac{x^j}{1-x^j}`$. This is half of $`\bigl(\sum_i\frac{x^i}{1-x^i}\bigr)^2-\sum_i\frac{x^{2i}}{(1-x^i)^2}`$. The last sum is $`\sum_n(\sigma(n)-d(n))x^n`$. Hence
+**Identification with $`h`$.** Han et al. [H, Prop. 3] prove that Nathanson’s orphan-counting function satisfies $`h(n)=\nu_2(n)+2\sigma(n)-d(n)`$, where $`\nu_2(n)`$ is the number of partitions of $`n`$ with exactly two distinct part sizes. It remains to show $`\nu_2(n)=\tfrac12(c(n)-\sigma(n)+d(n))`$. We have $`\sum_n\nu_2(n)x^n=\sum_{i\lt j}\frac{x^i}{1-x^i}\frac{x^j}{1-x^j}`$. This is half of $`\bigl(\sum_i\frac{x^i}{1-x^i}\bigr)^2-\sum_i\frac{x^{2i}}{(1-x^i)^2}`$. The last sum is $`\sum_n(\sigma(n)-d(n))x^n`$. Hence
 ```math
 W(n)=\nu_2(n)+2\sigma(n)-d(n)=h(n).\qquad\blacksquare
 ```
