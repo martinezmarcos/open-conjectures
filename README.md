@@ -10,7 +10,7 @@ Curated by [martinezmarcos](https://github.com/martinezmarcos) with Claude (Anth
 | :--- | :---: | :--- |
 | [Granvik’s divisor-triangle conjectures (OEIS A389524)](results/granvik-a389524-divisor-triangle/) | ✅ proved (all three conjectures) | [OEIS A389524](https://oeis.org/A389524) |
 | [Hadjicostas’s gcd formula (OEIS A334958)](results/hadjicostas-a334958-gcd/) | ✅ proved (elementary), Lean-verified | [OEIS A334958](https://oeis.org/A334958) | 
-[arXiv:2608.27697](https://arxiv.org/abs/2608.27697) |
+
 
 ## Conventions
 
