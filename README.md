@@ -1,4 +1,4 @@
-# Conjectures with Claude
+# Open Conjectures
 
 Proofs, counterexamples and partial results on open conjectures in combinatorics and number theory. Each result comes with reproducible verification code.
 
