@@ -9,8 +9,8 @@ Curated by [martinezmarcos](https://github.com/martinezmarcos) with Claude (Anth
 | Problem | Status | Source |
 | :--- | :---: | :--- |
 | [Granvik’s divisor-triangle conjectures (OEIS A389524)](results/granvik-a389524-divisor-triangle/) | ✅ proved (all three conjectures) | [OEIS A389524](https://oeis.org/A389524) |
-| [Hadjicostas’s gcd formula (OEIS A334958)](results/hadjicostas-a334958-gcd/) | ✅ proved (elementary), Lean-verified | [OEIS A334958](https://oeis.org/A334958) |
-| [Bagchi–Zhou-Zheng triangular-triple completeness conjecture](results/bagchi-zhou-zheng-triangular-triples/) | 🟡 partial: equivalent to a case of the regularity conjecture; finitely many exceptions; many cases proved | [arXiv:2608.27697](https://arxiv.org/abs/2608.27697) |
+| [Hadjicostas’s gcd formula (OEIS A334958)](results/hadjicostas-a334958-gcd/) | ✅ proved (elementary), Lean-verified | [OEIS A334958](https://oeis.org/A334958) | 
+[arXiv:2608.27697](https://arxiv.org/abs/2608.27697) |
 
 ## Conventions
 
