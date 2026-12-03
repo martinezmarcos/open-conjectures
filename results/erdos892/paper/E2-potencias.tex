@@ -1,0 +1,60 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm}
+\newtheorem{teorema}{Teorema}
+\title{Potencias de primos y semiprimos en conjuntos cuasi-primitivos}
+\author{Borrador de trabajo}
+\date{3 de diciembre de 2026}
+\begin{document}
+\maketitle
+Para un conjunto $B$ de enteros mayores que uno escribimos
+$f(B)=\sum_{n\in B}1/(n\log n)$. Llamamos cuasi-primitivo a $B$ si el máximo común divisor de dos elementos incomparables por divisibilidad nunca pertenece a $B$.
+Erd\H os y Zhang conjeturaron que $f$ alcanza su máximo en el conjunto $Q$ de todas las potencias de primos. Estudiamos dos restricciones de soporte. Estudiamos también pesos trasladados. Identificamos una transición en la clase de primo mínimo 2 y mostramos que la maximalidad global persiste al cruzarla. La prioridad bibliográfica sigue en revisión.
+
+\begin{teorema}
+Sea $B$ cuasi-primitivo y sea $X\ge2$, admitiendo $X=\infty$.
+\begin{enumerate}
+\item Si $B\subseteq Q\cup\{pq^j:p<q\text{ primos},\ j\ge1\}$, entonces
+$f(B\cap[2,X])\le f(Q\cap[2,X])$.
+\item Si cada elemento de $B$ tiene a lo sumo dos factores primos contados con multiplicidad, la misma desigualdad vale con $Q$ reemplazado por el conjunto de primos y cuadrados de primos.
+\end{enumerate}
+En ambos casos la igualdad exige coincidencia de los conjuntos hasta $X$.
+\end{teorema}
+
+\begin{proof}
+Escribamos $w(n)=1/(n\log n)$. Usaremos, para cada primo $p$, la estimación
+\[
+R_p=(\log p)\sum_{q>p\ {\rm primo}}\frac1{(q-1)\log(pq)}<1.
+\]
+Agrupemos por primo mínimo $p\le X$. Si $p$ pertenece a $B$, dos ramas distintas encima de $p$ tendrían máximo común divisor $p$. Por tanto los restantes miembros de la clase pertenecen a la torre de $p$ o a una sola cadena $pq^j$. Si hay un elemento mixto, $p^2<pq\le X$ y el peso de la cadena completa es a lo sumo $1/[p(q-1)\log(pq)]<w(p^2)$. Si falta $p$, el peso de todos los mixtos es a lo sumo $w(p)R_p<w(p)$. Las potencias presentes siempre se comparan término a término con las admisibles hasta $X$. La misma comparación funciona si restringimos las potencias a $p,p^2$. Al sumar, cualquier clase diferente de la extremal introduce un déficit estricto. La suma de referencia converge por la cota de Rosser y Schoenfeld para los primos y por comparación geométrica para las potencias superiores. Las dos familias de referencia son cuasi-primitivas.
+
+Para justificar la estimación, pongamos $a=\log p$, $g(t)=1/[t\log(pt)]$. Por sumación parcial,
+$\sum_{q>p} g(q)=\int_p^\infty(\pi(t)-\pi(p))(-g'(t))\,dt$.
+La fórmula (3.6) de Rosser y Schoenfeld da $\pi(t)<1.25506t/\log t$ para $t>1$. Como $q/(q-1)\le1+1/p$, al poner $y=\log t$ obtenemos
+\[
+R_p<1.25506(1+1/p)a\int_a^\infty
+ \frac{y+a+1}{y(y+a)^2}\,dy
+=1.25506(1+1/p)\left(\log 2+\frac{\log2-1/2}{a}\right).
+\]
+Para $p\ge31$ esto es menor que $1.25506(32/31)(23/30)<1$.
+
+Para los diez primos restantes fijamos $N=4096$ y $h(m)=\lfloor\log_2(m^{16})\rfloor$. La suma hasta $N$ es a lo sumo
+$\sum_{p<q\le N}(h(p)+1)/[(q-1)h(pq)]$, sobre primos $q$.
+En la cola reemplazamos $\log(pq)$ por $\log q$ y $q/(q-1)$ por $1+1/N$. Aplicando la misma sumación parcial a $1/(t\log t)$ resulta la cota
+\[
+1.25506(1+1/N)\frac{\log p}{\log N}\left(1+\frac1{2\log N}\right)
+\le 1.25506(1+1/N)\frac{h(p)+1}{192}\frac{17}{16}.
+\]
+En orden creciente de $p$ las cotas racionales totales redondeadas hacia arriba en milésimas son
+$643,614,693,705,791,794,827,818,846,876$. El certificado adjunto usa división de prueba hasta la raíz cuadrada y calcula $h$ por longitud binaria.
+\end{proof}
+
+\input{umbral-por-clase}
+
+\begin{thebibliography}{2}
+\bibitem{EZ} P. Erd\H os y Z. Zhang, Upper bound of $\sum 1/(a_i\log a_i)$ for quasi-primitive sequences, Comput. Math. Appl. 26 (1993), 1--5.
+\bibitem{RS} J. B. Rosser y L. Schoenfeld, Approximate formulas for some functions of prime numbers, Illinois J. Math. 6 (1962), 64--94.
+\bibitem{LMR} I. Laib, K. Mouli y N. Rezzoug, Translated sums of quasi-primitive sequences, Period. Math. Hung. 89 (2024), 129--138.
+\bibitem{Laib} I. Laib, Translated sums on special family of quasi-primitive sequences, DOI 10.1142/S1793042125500307.
+\end{thebibliography}
+\end{document}
