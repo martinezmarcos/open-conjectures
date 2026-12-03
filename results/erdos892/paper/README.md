@@ -2,7 +2,9 @@
 
 Research draft · December 3, 2026.
 
-For a set $`B`$ of integers greater than one, write $`f(B)=\sum_{n\in B}1/(n\log n)`$. We call $`B`$ quasi-primitive if the greatest common divisor of any two elements incomparable under divisibility lies outside $`B`$. Erdős and Zhang conjectured that $`f`$ attains its maximum on the set $`Q`$ of all prime powers. We prove the conjectured bound under two restrictions on the support. For translated weights, the class with least prime factor 2 is the first to change its maximizer, yet the prime powers remain globally optimal on the restricted support for an interval beyond that transition. The literature review for priority is ongoing.
+For a set $`B`$ of integers greater than one, write $`f(B)=\sum_{n\in B}1/(n\log n)`$. We call $`B`$ quasi-primitive if the greatest common divisor of any two elements incomparable under divisibility lies outside $`B`$. Erdős and Zhang conjectured that $`f`$ attains its maximum on the set $`Q`$ of all prime powers. We prove the conjectured bound under two restrictions on the support. For translated weights, the class with least prime factor 2 is the first to change its maximizer, yet the prime powers remain globally optimal on the restricted support for an interval beyond that transition.
+
+**Prior work.** The structural step in Theorem 1 is a corrected version, valid on this support, of Lemma 4 of Erdős–Zhang (1993). Clark (1998) showed that Lemma 4 fails in general. The method of a unique threshold in $`h`$ follows Lichtman (2022), who treated primitive sets. We did not find the per-class thresholds, the limit $`e-2`$, or the persistence result of Theorem 3 in the literature we reviewed. Priority is not settled, because two papers by Laib and coauthors could not be read in full. Details are in [AUDIT.md](AUDIT.md).
 
 ### Theorem 1. Prime powers at zero shift
 

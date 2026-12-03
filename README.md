@@ -10,6 +10,7 @@ Curated by [martinezmarcos](https://github.com/martinezmarcos) with Claude (Anth
 | :--- | :---: | :--- |
 | [Granvik’s divisor-triangle conjectures (OEIS A389524)](results/granvik-a389524-divisor-triangle/) | ✅ proved (all three conjectures) | [OEIS A389524](https://oeis.org/A389524) |
 | [Hadjicostas’s gcd formula (OEIS A334958)](results/hadjicostas-a334958-gcd/) | ✅ proved (elementary), Lean-verified | [OEIS A334958](https://oeis.org/A334958) | 
+| [Erdős–Zhang quasi-primitive conjecture: prime powers and translated thresholds](results/erdos892/paper/) | 🟡 partial: proved on a restricted support (prime powers and $`pq^j`$), with exact per-class thresholds for translated weights. Research draft, unrefereed; priority review in progress | [Erdős–Zhang 1993](https://doi.org/10.1016/0898-1221(93)90104-4) · [Erdős #892](https://www.erdosproblems.com/892) |
 
 
 ## Conventions
@@ -19,3 +20,5 @@ Each folder `results/<problem>/` contains:
 - `PROOF.md`: the full argument.
 - `AUDIT.md`: sources, priority search and what was and was not checked.
 - `verification/`: code to reproduce every computation.
+
+The Erdős–Zhang entry is still a research draft and uses a different layout: `paper/` holds the manuscript and the statement of results, and `computational/` holds the rational certificates and their outputs.
