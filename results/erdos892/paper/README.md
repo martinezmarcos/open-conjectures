@@ -1,104 +1,104 @@
-# Potencias de primos y umbrales en conjuntos cuasi-primitivos
+# Prime powers and thresholds for quasi-primitive sets
 
-Borrador de investigación · 3 de diciembre de 2026.
+Research draft · December 3, 2026.
 
-Para un conjunto $`B`$ de enteros mayores que uno escribimos $`f(B)=\sum_{n\in B}1/(n\log n)`$. Llamamos cuasi-primitivo a $`B`$ si el máximo común divisor de dos elementos incomparables por divisibilidad nunca pertenece a $`B`$. Erdős y Zhang conjeturaron que $`f`$ alcanza su máximo en el conjunto $`Q`$ de todas las potencias de primos. Estudiamos dos restricciones de soporte. Estudiamos también pesos trasladados. Identificamos una transición en la clase de primo mínimo 2 y mostramos que la maximalidad global persiste al cruzarla. La prioridad bibliográfica sigue en revisión.
+For a set $`B`$ of integers greater than one, write $`f(B)=\sum_{n\in B}1/(n\log n)`$. We call $`B`$ quasi-primitive if the greatest common divisor of any two elements incomparable under divisibility lies outside $`B`$. Erdős and Zhang conjectured that $`f`$ attains its maximum on the set $`Q`$ of all prime powers. We prove the conjectured bound under two restrictions on the support. For translated weights, the class with least prime factor 2 is the first to change its maximizer, yet the prime powers remain globally optimal on the restricted support for an interval beyond that transition. The literature review for priority is ongoing.
 
-#### Teorema.
+### Theorem 1. Prime powers at zero shift
 
-Sea $`B`$ cuasi-primitivo y sea $`X\ge2`$, admitiendo $`X=\infty`$.
+Let $`B`$ be quasi-primitive and let $`X\ge2`$, allowing $`X=\infty`$.
 
-1.  Si $`B\subseteq Q\cup\{pq^j:p<q\text{ primos},\ j\ge1\}`$, entonces $`f(B\cap[2,X])\le f(Q\cap[2,X])`$.
+1. If $`B\subseteq Q\cup\{pq^j:p<q\text{ prime},\ j\ge1\}`$, then $`f(B\cap[2,X])\le f(Q\cap[2,X])`$.
 
-2.  Si cada elemento de $`B`$ tiene a lo sumo dos factores primos contados con multiplicidad, la misma desigualdad vale con $`Q`$ reemplazado por el conjunto de primos y cuadrados de primos.
+2. If every element of $`B`$ has at most two prime factors counted with multiplicity, the same inequality holds with $`Q`$ replaced by the set of primes and prime squares.
 
-En ambos casos la igualdad exige coincidencia de los conjuntos hasta $`X`$.
+In both cases, equality holds exactly when the two sets agree up to $`X`$.
 
-#### Demostración.
+**Proof.**
 
-Escribamos $`w(n)=1/(n\log n)`$. Usaremos, para cada primo $`p`$, la estimación
+Write $`w(n)=1/(n\log n)`$. For each prime $`p`$ we will use the estimate
 ``` math
-R_p=(\log p)\sum_{q>p\ {\rm primo}}\frac1{(q-1)\log(pq)}<1.
+R_p=(\log p)\sum_{q>p\ {\rm prime}}\frac1{(q-1)\log(pq)}<1.
 ```
-Agrupemos por primo mínimo $`p\le X`$. Si $`p`$ pertenece a $`B`$, dos ramas distintas encima de $`p`$ tendrían máximo común divisor $`p`$. Por tanto los restantes miembros de la clase pertenecen a la torre de $`p`$ o a una sola cadena $`pq^j`$. Si hay un elemento mixto, $`p^2<pq\le X`$ y el peso de la cadena completa es a lo sumo $`1/[p(q-1)\log(pq)]<w(p^2)`$. Si falta $`p`$, el peso de todos los mixtos es a lo sumo $`w(p)R_p<w(p)`$. Las potencias presentes siempre se comparan término a término con las admisibles hasta $`X`$. La misma comparación funciona si restringimos las potencias a $`p,p^2`$. Al sumar, cualquier clase diferente de la extremal introduce un déficit estricto. La suma de referencia converge por la cota de Rosser y Schoenfeld para los primos y por comparación geométrica para las potencias superiores. Las dos familias de referencia son cuasi-primitivas.
+Group the integers by their least prime factor $`p\le X`$. If $`p`$ belongs to $`B`$, elements in two distinct branches above $`p`$ would have greatest common divisor $`p`$. Thus the remaining elements of the class belong either to the powers of $`p`$ or to a single chain $`pq^j`$ with fixed second prime. If a mixed term occurs, then $`p^2<pq\le X`$, and the entire chain has weight at most $`1/[p(q-1)\log(pq)]<w(p^2)`$. If $`p`$ is absent, all mixed terms together have weight at most $`w(p)R_p<w(p)`$. The prime powers present can be compared term by term with those allowed up to $`X`$. The same argument applies when the allowed powers are restricted to $`p,p^2`$. Summing over classes gives a strict deficit whenever a class differs from its maximizer. The reference sum converges by the Rosser–Schoenfeld bound for the primes and geometric comparison for the higher powers. Both reference sets are quasi-primitive.
 
-Para justificar la estimación, pongamos $`a=\log p`$, $`g(t)=1/[t\log(pt)]`$. Por sumación parcial, $`\sum_{q>p} g(q)=\int_p^\infty(\pi(t)-\pi(p))(-g'(t))\,dt`$. La fórmula (3.6) de Rosser y Schoenfeld da $`\pi(t)<1.25506t/\log t`$ para $`t>1`$. Como $`q/(q-1)\le1+1/p`$, al poner $`y=\log t`$ obtenemos
+To prove the estimate, set $`a=\log p`$ and $`g(t)=1/[t\log(pt)]`$. Partial summation gives $`\sum_{q>p} g(q)=\int_p^\infty(\pi(t)-\pi(p))(-g'(t))\,dt`$. Formula (3.6) of Rosser and Schoenfeld gives $`\pi(t)<1.25506t/\log t`$ for $`t>1`$. Since $`q/(q-1)\le1+1/p`$, substituting $`y=\log t`$ yields
 ``` math
 R_p<1.25506(1+1/p)a\int_a^\infty
  \frac{y+a+1}{y(y+a)^2}\,dy
 =1.25506(1+1/p)\left(\log 2+\frac{\log2-1/2}{a}\right).
 ```
-Para $`p\ge31`$ esto es menor que $`1.25506(32/31)(23/30)<1`$.
+For $`p\ge31`$ the expression is less than $`1.25506(32/31)(23/30)<1`$.
 
-Para los diez primos restantes fijamos $`N=4096`$ y $`h(m)=\lfloor\log_2(m^{16})\rfloor`$. La suma hasta $`N`$ es a lo sumo $`\sum_{p<q\le N}(h(p)+1)/[(q-1)h(pq)]`$, sobre primos $`q`$. En la cola reemplazamos $`\log(pq)`$ por $`\log q`$ y $`q/(q-1)`$ por $`1+1/N`$. Aplicando la misma sumación parcial a $`1/(t\log t)`$ resulta la cota
+For the ten remaining primes, set $`N=4096`$ and $`h(m)=\lfloor\log_2(m^{16})\rfloor`$. The sum up to $`N`$ is at most $`\sum_{p<q\le N}(h(p)+1)/[(q-1)h(pq)]`$, taken over primes $`q`$. In the tail we bound the terms by replacing $`\log(pq)`$ with $`\log q`$ and $`q/(q-1)`$ with $`1+1/N`$. Applying the same partial summation to $`1/(t\log t)`$ gives the upper bound
 ``` math
 1.25506(1+1/N)\frac{\log p}{\log N}\left(1+\frac1{2\log N}\right)
 \le 1.25506(1+1/N)\frac{h(p)+1}{192}\frac{17}{16}.
 ```
-En orden creciente de $`p`$ las cotas racionales totales redondeadas hacia arriba en milésimas son $`643,614,693,705,791,794,827,818,846,876`$. El certificado adjunto usa división de prueba hasta la raíz cuadrada y calcula $`h`$ por longitud binaria.
+In increasing order of $`p`$, the rational upper bounds, rounded up and expressed in thousandths, are $`643,614,693,705,791,794,827,818,846,876`$. The accompanying certificate tests primality by trial division up to the square root and computes $`h`$ from the binary length.
 
-# Transición para el peso trasladado
+## The transition for translated weights
 
-Sean $`h\ge0`$, $`w_h(n)=1/[n(\log n+h)]`$, y $`\mathcal F`$ el soporte de la primera parte del teorema. Para cada primo $`p`$ sea $`C_p`$ la parte de $`\mathcal F`$ de primo mínimo $`p`$ y $`T_p=\{p,p^2,\dots\}`$. Definimos
+Let $`h\ge0`$, put $`w_h(n)=1/[n(\log n+h)]`$, and let $`\mathcal F`$ be the support in the first part of Theorem 1. For each prime $`p`$, let $`C_p`$ be the subset of $`\mathcal F`$ with least prime factor $`p`$, and put $`T_p=\{p,p^2,\dots\}`$. Define
 ``` math
 D_p(h)=\sum_{q>p}\sum_{j\ge1}
  \frac{\log p+h}{q^j(\log p+h+j\log q)}
- \qquad(q\ \text{primo}).
+ \qquad(q\ \text{prime}).
 ```
-Esta es exactamente la masa de los mixtos de $`C_p`$ dividida por $`w_h(p)`$.
+This is the total weight of the mixed terms in $`C_p`$ divided by $`w_h(p)`$.
 
-#### Teorema.
+### Theorem 2. The first local transition
 
-Existe una única raíz $`h_p>0`$ de $`D_p(h_p)=1`$. La torre $`T_p`$ maximiza el peso en la clase $`C_p`$ para todo corte $`X`$ si y sólo si $`h\le h_p`$. Se tiene
+There is a unique positive root $`h_p>0`$ of $`D_p(h_p)=1`$. The prime-power tower $`T_p`$ maximizes the weight in the class $`C_p`$ at every cutoff $`X`$ if and only if $`h\le h_p`$. Moreover,
 ``` math
 \lim_{p\to\infty}\frac{h_p}{\log p}=e-2,\qquad
  \log 2<h_2< H_0:=\tfrac74\log2<h_p\quad(p>2).
 ```
-Por tanto el primer cambio local ocurre en $`p=2`$.
+Thus the first local transition occurs at $`p=2`$.
 
-#### Demostración.
+**Proof.**
 
-Si $`p`$ está presente, cualquier cadena mixta pesa a lo sumo $`1/[p(q-1)(\log(pq)+h)]<w_h(p^2)`$. Si falta $`p`$, se pueden incluir simultáneamente todos los demás miembros de $`C_p`$: dos incomparables tienen máximo común divisor $`p`$. Por tanto $`D_p(h)>1`$ produce un competidor mejor ya en un corte finito. Si $`D_p(h)=1`$, el único empate adicional en la clase infinita es $`C_p\setminus\{p\}`$; todo corte finito pierde una cola positiva de mixtos. Para $`X<p`$ la clase truncada es vacía.
+If $`p`$ is present, any single mixed chain has weight at most $`1/[p(q-1)(\log(pq)+h)]<w_h(p^2)`$. If $`p`$ is absent, all other members of $`C_p`$ may be included together, since two incomparable members have greatest common divisor $`p`$. Hence $`D_p(h)>1`$ already produces a better competitor at some finite cutoff. If $`D_p(h)=1`$, the only other maximizer in the infinite class is $`C_p\setminus\{p\}`$. Every finite cutoff omits a positive tail of mixed terms. For $`X<p`$ the truncated class is empty.
 
-Cada sumando crece estrictamente en $`h`$ y en todo compacto $`0\le h\le K`$ está dominado por el correspondiente sumando en cero multiplicado por $`1+K/\log p`$. Así $`D_p`$ es continua y estrictamente creciente. El primer teorema y su estimación estricta dan $`D_p(0)<1`$. Al tender $`h`$ a infinito, sólo con $`j=1`$ se obtiene por convergencia monótona la serie divergente $`\sum_{q>p}1/q`$.
+Each summand increases strictly with $`h`$. On every compact interval $`0\le h\le K`$ it is bounded by its value at zero times $`1+K/\log p`$. It follows that $`D_p`$ is continuous and strictly increasing. The strict estimate in Theorem 1 gives $`D_p(0)<1`$. As $`h`$ tends to infinity, the terms with $`j=1`$ alone yield the divergent series $`\sum_{q>p}1/q`$ by monotone convergence.
 
-Para $`a=\log p`$, $`h=\lambda a`$ con $`\lambda\ge0`$ fijo, escribamos $`H=(1+\lambda)a`$. Los términos con $`j\ge2`$ suman como máximo $`\sum_{q>p}1/[q(q-1)]\le1/p`$. Para el resto, sumar por partes con $`g(t)=1/[t(H+\log t)]`$. El término de borde $`H\pi(p)g(p)`$ es $`O(1/a)`$. El teorema de los números primos permite reemplazar $`\pi(t)`$ por $`t/\log t`$ en la integral positiva con error relativo $`o(1)`$ uniforme para $`t\ge p`$. El término principal es
+Set $`a=\log p`$ and $`h=\lambda a`$ for fixed $`\lambda\ge0`$, and write $`H=(1+\lambda)a`$. The terms with $`j\ge2`$ sum to at most $`\sum_{q>p}1/[q(q-1)]\le1/p`$. For the remaining terms, use partial summation with $`g(t)=1/[t(H+\log t)]`$. The boundary term $`H\pi(p)g(p)`$ is $`O(1/a)`$. By the prime number theorem, we may replace $`\pi(t)`$ by $`t/\log t`$ in the positive integral with relative error $`o(1)`$ uniformly for $`t\ge p`$. The main term is
 ``` math
 H\int_a^\infty\frac{dy}{y(H+y)}
  =\log(2+\lambda);
 ```
-el término adicional lleva un factor $`1/(H+y)`$ y es $`O(1/a)`$. Así $`D_p(\lambda\log p)\to\log(2+\lambda)`$. Tomar $`\lambda`$ a ambos lados de $`e-2`$ y usar monotonía da el límite de $`h_p/\log p`$.
+and the additional term has an extra factor $`1/(H+y)`$ and is $`O(1/a)`$. Thus $`D_p(\lambda\log p)\to\log(2+\lambda)`$. Taking $`\lambda`$ on either side of $`e-2`$ and using monotonicity gives the stated limit for $`h_p/\log p`$.
 
-Para el mínimo se emplean las fórmulas (3.2) y (3.5) de Rosser y Schoenfeld, $`\pi(t)<(t/\log t)(1+3/(2\log t))`$ para $`t>1`$, y $`\pi(t)>t/\log t`$ para $`t\ge17`$. Si $`p\ge4096`$, con $`h=H_0`$ la sumación parcial y $`q/(q-1)\le1+1/p`$ dan
+To locate the minimum, we use formulas (3.2) and (3.5) of Rosser and Schoenfeld, which give $`\pi(t)<(t/\log t)(1+3/(2\log t))`$ for $`t>1`$ and $`\pi(t)>t/\log t`$ for $`t\ge17`$. For $`p\ge4096`$, with $`h=H_0`$, partial summation and $`q/(q-1)\le1+1/p`$ give
 ``` math
 D_p(h)\le(1+1/p)(1+3/(2a))(1+1/(2a))\log(2+h/a)<0.973 .
 ```
-En efecto $`a>8`$, $`h/a\le7/48`$ y $`\log(2+7/48)<0.77`$.
+Here $`a>8`$, $`h/a\le7/48`$, and $`\log(2+7/48)<0.77`$.
 
-Para los primos restantes fijamos $`N=2^{16}`$ y separamos la parte $`q\le N`$ de la cola. Ponemos $`H=\log p+h`$ y $`u=H/\log N`$. En el tramo finito se mayoran los sumandos de cada $`q`$ por $`H/[(q-1)(H+\log q)]`$. La cola se acota superiormente por
+For the remaining primes, set $`N=2^{16}`$ and split the sum at $`q\le N`$. Write $`H=\log p+h`$ and $`u=H/\log N`$. In the finite part, the contribution of each prime $`q`$ is at most $`H/[(q-1)(H+\log q)]`$. The tail is bounded above by
 ``` math
 (1+1/N)(1+3/(2\log N))(1+1/\log N)
 \left(u-\frac{u^2}{2(1+u)}\right).
 ```
-Se obtiene por sumación parcial, omitiendo el borde negativo y usando $`\log(1+u)\le u-u^2/[2(1+u)]`$. Para minorar en $`p=2`$ se retienen $`1\le j\le4`$ hasta $`N`$ y sólo $`j=1`$ después. Por (3.5) la cola aporta al menos $`(1-\pi(N)/N)u/(1+u)`$: se conserva el borde negativo y se usa $`\log(1+u)\ge u/(1+u)`$. El certificado `E2_umbral_trasladado.py` encierra los logaritmos en base dos entre dos múltiplos consecutivos de $`1/128`$ usando la longitud binaria de $`q^{128}`$. Redondea cada sumando finito hacia el lado indicado en unidades de $`10^{-9}`$. Da
+This follows by partial summation, dropping the negative boundary term and using $`\log(1+u)\le u-u^2/[2(1+u)]`$. For a lower bound at $`p=2`$, retain the terms with $`1\le j\le4`$ for primes up to $`N`$ and only $`j=1`$ thereafter. By (3.5), the tail contributes at least $`(1-\pi(N)/N)u/(1+u)`$ when we retain the negative boundary term and use $`\log(1+u)\ge u/(1+u)`$. The certificate `E2_umbral_trasladado.py` bounds each base-two logarithm between consecutive multiples of $`1/128`$ using the binary length of $`q^{128}`$. It rounds each finite summand in the required direction in units of $`10^{-9}`$. The resulting bounds are
 ``` math
 D_2(\log2)\le .958,\quad D_2(H_0)\ge1.042,\quad
 \max_{3\le p<4096}D_p(H_0)\le .967 .
 ```
 
-#### Teorema.
+### Theorem 3. The global maximizer persists beyond the first local transition
 
-Sea $`h_+=\min(H_0,h_2+1/100)>h_2`$. En todo $`0\le h\le h_+`$ y para todo $`2\le X\le\infty`$, las potencias de primos hasta $`X`$ siguen siendo el único extremizador global sobre $`\mathcal F`$ hasta $`X`$.
+Let $`h_+=\min(H_0,h_2+1/100)>h_2`$. For every $`0\le h\le h_+`$ and every cutoff $`2\le X\le\infty`$, the prime powers up to $`X`$ are the unique global maximizer among quasi-primitive subsets of $`\mathcal F`$ truncated at $`X`$.
 
-#### Demostración.
+**Proof.**
 
-Para $`h<h_2`$ basta sumar los máximos locales estrictos. Supongamos $`h_2\le h\le h_+`$. Todas las clases impares siguen teniendo máximo único en sus torres. Para $`X<9`$ el único mixto posible es 6; pesa menos que 2, y si ambos están presentes falta 4, que también pesa más que 6. Para $`X\ge9`$, si 2 está presente, rige la comparación estricta de cadenas anterior. Si falta 2, el exceso posible de su clase sobre la torre truncada es a lo sumo
+For $`h<h_2`$, sum the strict local comparisons. Now suppose $`h_2\le h\le h_+`$. In each class with odd least prime factor, the prime-power tower remains the unique maximizer. For $`X<9`$ the only possible mixed term is 6. It weighs less than 2, and if both occur, 4 must be absent and also weighs more than 6. For $`X\ge9`$, if 2 is present, the strict chain comparison above applies. If 2 is absent, the excess of its class over the truncated tower is at most
 ``` math
 w_h(2)(D_2(h)-1)\le\frac{.01}{2(\log 2+h_2)^2}<.003 .
 ```
-En efecto cada sumando en $`h`$ es a lo sumo su valor en $`h_2`$ multiplicado por $`(\log2+h)/(\log2+h_2)`$. Si falta 6, la cota de exceso disminuye en $`w_h(6)>.003`$, pues contaba todos los mixtos. Si 6 está presente y 3 falta, la clase de 3 tiene déficit de al menos $`.033w_h(3)>.004`$, aun truncada. Si 6 y 3 están presentes, no cabe ningún otro miembro de la clase de 3: es impar y tiene máximo común divisor 3 con 6. Falta entonces al menos el peso de 9, mayor que $`.003`$. En todos los casos con 2 ausente el déficit supera el posible exceso. La familia de referencia es admisible en cualquier corte.
+Indeed, each summand at $`h`$ is at most its value at $`h_2`$ multiplied by $`(\log2+h)/(\log2+h_2)`$. If 6 is absent, subtract $`w_h(6)>.003`$ from the excess bound, which counted all mixed terms. If 6 is present and 3 is absent, the class of 3 has a deficit of at least $`.033w_h(3)>.004`$, even after truncation. If both 6 and 3 are present, no other member of the class of 3 can occur, since it would be odd and have greatest common divisor 3 with 6. The missing weight of 9 alone exceeds $`.003`$. In every case where 2 is absent, the deficit exceeds the possible excess. The set of prime powers is admissible at every cutoff.
 
-Los contraejemplos de Laib–Mouli–Rezzoug y de Laib para parámetros mayores estudian la desigualdad trasladada global. Los umbrales aquí calculados caracterizan la comparación local sobre el soporte restringido $`\mathcal F`$. La determinación del primer cambio global en ese soporte queda abierta.
+The counterexamples of Laib–Mouli–Rezzoug and of Laib address the global translated inequality at larger parameter values. The thresholds obtained here characterize the local comparison on the restricted support $`\mathcal F`$. The exact location of the first global transition on this support remains open.
 
 
-[Manuscrito LaTeX](E2-potencias.tex) · [Sección sobre los umbrales](umbral-por-clase.tex) · [Certificado del peso original](../computational/scripts/E2_certificado_racional.py) · [Certificado del peso trasladado](../computational/scripts/E2_umbral_trasladado.py)
+[LaTeX manuscript (Spanish)](E2-potencias.tex) · [Threshold proofs (Spanish)](umbral-por-clase.tex) · [Certificate for the original weight](../computational/scripts/E2_certificado_racional.py) · [Certificate for the translated weight](../computational/scripts/E2_umbral_trasladado.py)
