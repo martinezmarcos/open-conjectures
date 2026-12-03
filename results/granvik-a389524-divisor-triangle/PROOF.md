@@ -91,7 +91,7 @@ The same count also matches the generating function $`\sum_{i,j}x^{ij}/((1-x^i)(
 
 ## Verification
 
-`verification/verify_conjectures.py` builds $`T`$ from the literal recurrence. For $`n\le400`$ it checks Conjectures 1–3 and the column recurrence of §1. `verification/verify_partitions_uchimura.py` checks the Lemma for $`n\le60`$ by enumerating distinct partitions. It also checks Uchimura’s identity to $`x^{200}`$.
+`verification/verify_conjectures.py` builds $`T`$ from the literal recurrence. It checks Conjecture 1 for $`n\le400`$, Conjecture 2 for $`n\le400`$ against $`h(n)=\nu_2(n)+2\sigma(n)-d(n)`$ with $`\nu_2`$ counted directly, Conjecture 3 for $`n\le200`$, and the column recurrence of §1. `verification/verify_partitions_uchimura.py` checks the Lemma for $`n\le60`$ by enumerating distinct partitions. It also checks Uchimura’s identity to $`x^{200}`$.
 
 `verification/verify_conj2_lemmas.py` checks, for $`n\le70`$ and by direct enumeration, each piece of §5 separately: Lemma A (for every $`i`$ and for random sequences), Lemma B, the combination, and the counting identity for the generating function in A274628.
 

@@ -10,7 +10,7 @@
 
 **What was checked.**
 - The generating-function derivation, the unrolled formula (1) and the partition Lemma were checked symbolically and numerically.
-- Conjectures 1–3 were recomputed from the literal recurrence for n ≤ 400.
+- From the literal recurrence: Conjecture 1 was checked for n ≤ 400; Conjecture 2 for n ≤ 400, against h(n) = ν₂(n) + 2σ(n) − d(n) with ν₂ counted directly (Han et al., Prop. 3); Conjecture 3, T(2n, n) = n − d(n), for n ≤ 200.
 - Uchimura’s identity was checked numerically to x²⁰⁰; it is also re-derived in §5, Lemma B.
 - Each piece of the Conjecture 2 proof (Lemma A, Lemma B, the combination and the counting identity) was checked separately by enumeration for n ≤ 70.
 - Conjecture 2 uses Han et al., Electron. J. Combin. 23(3) (2016), Prop. 3 (h = ν₂ + 2σ − d), which was read in the source.
