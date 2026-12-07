@@ -1,0 +1,12 @@
+modo mpfr (128 bits), orden 30; fila 6: vx=0.25543093565075947 vy=0.51638583901511426 T=35.04308702166739
+  Newton(double) it 0: |F|=7.0195255988957445e-15 |du|=1.5925137943479637e-15 |DF^-1|=33.192789024460993
+  modo coreografia: cuerpo del medio 1 en s ~ T/6; rho_ref = 1.4939249846093559e-23
+  max|F(u0)| (cota superior) = 4.2938173095817825e-31
+  rho inicial = 2.8504754413305361e-29
+  rho=2.8504754413305361e-29: max|K-u0|/rho = 0.2230970118053538  -> K en int(X)
+  coreografia: (vx, vy, 3s) de K'nX' contenida en la caja de unicidad X: si
+existencia=1 estabilidad=0
+coreografia_certificada=1  T=6s in [35.043087021667382, 35.04308702166739]
+exito (codigo 0) = 1
+cpu=200.49879199999998 s  wall=200.96026879499999 s  maxrss=15712 kB
+EXIT 0

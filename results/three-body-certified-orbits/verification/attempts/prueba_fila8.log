@@ -1,0 +1,7 @@
+terminate called after throwing an instance of 'capd::dynsys::SolverException<capd::vectalg::Vector<capd::filib::Interval<double, (filib::rounding_strategy)1, (filib::interval_mode)0>, 0u> >'
+  what():  High Order Enclosure Error: minimal time step reached. Cannot integrate.
+the set: {[-0.214476, -0.196362],[-0.444932, -0.407913],[-0.232352, -0.212488],[-0.495566, -0.456799],[0.426835, 0.428844],[0.900936, 0.904273],[-77.4208, 83.0378],[-200.946, 194.228],[-82.904, 77.5555],[-194.247, 200.928],[-0.13505, -0.133418],[0.0155446, 0.0206767]}
+current time: [5.51321, 5.51321]
+time step: [9.53674e-07, 9.53674e-07]
+
+EXIT 134

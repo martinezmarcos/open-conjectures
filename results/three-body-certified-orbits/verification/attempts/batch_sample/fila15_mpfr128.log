@@ -1,0 +1,8 @@
+modo mpfr (128 bits), orden 30; fila 15: vx=0.39604946505582117 vy=0.35294139301592747 T=46.134073552227264
+  Newton(double) it 0: |F|=2.498415959712454e-10 |du|=6.1664599432670619e-11 |DF^-1|=139.54391612110436
+  max|F(u0)| (cota superior) = 6.8792136252123382e-08
+  rho inicial = 1.9199048181915777e-05
+existencia=0 estabilidad=0  (Krawczyk no cerro para ningun rho en [rho_min, rho_max])
+exito (codigo 0) = 0
+cpu=586.454 s  wall=591.575 s  maxrss=16196 kB
+EXIT 1

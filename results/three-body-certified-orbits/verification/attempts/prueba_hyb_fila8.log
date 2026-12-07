@@ -1,0 +1,19 @@
+modo mpfr (128 bits), orden 30; fila 8: vx=0.4094945913036484 vy=0.36282316546933996 T=33.867750721443279
+  Newton(double) it 0: |F|=1.9302204746989866e-11 |du|=1.9049327231566412e-11 |DF^-1|=116.42462279249462
+  max|F(u0)| (cota superior) = 9.4006846051096788e-16
+  rho inicial = 2.1889423182822112e-13
+  rho=2.1889423182822112e-13: excepcion: Interval error:  sqrt(x): Interval x must be nonnegative. 
+
+   left=-0.000642368  right=-0.000642368
+  rho=3.5023077092515379e-12: excepcion: Interval error:  sqrt(x): Interval x must be nonnegative. 
+
+   left=-867453  right=-867453
+  rho=5.6036923348024606e-11: excepcion: Interval error:  sqrt(x): Interval x must be nonnegative. 
+
+   left=-7.45379e+14  right=-7.45379e+14
+  rho=8.965907735683937e-10: excepcion: Interval error:  sqrt(x): Interval x must be nonnegative. 
+
+   left=-0.000441574  right=-0.000441574
+existencia=0 estabilidad=0  (Krawczyk no cerro para ningun rho en [rho_min, rho_max])
+cpu=348.06 s  wall=349.321 s  maxrss=92156 kB
+EXIT 1

@@ -1,0 +1,43 @@
+Revisión de Zenodo — 2026-12-06 (paso 0 de la etapa 2 de P-006)
+
+Método: API pública https://zenodo.org/api/records, orden "mostrecent", 25 resultados por página, 1–3 páginas.
+Consultas: title:"three-body"; title:"three body"; "three-body problem" AND periodic; "Hristov"; "Tanikawa";
+description:"3bodystab971"; creators.name:"Nguyen, Dat"; creators.name:"Sonny"; "figure-eight" AND "three-body";
+"computer-assisted" AND "three-body"; title:orbit; title:orbits; title:certification; title:"interval".
+Además: versiones de los depósitos conocidos (conceptrecid, all_versions=true).
+
+Resultado:
+- Sonny 10.5281/zenodo.24593127 (27-11) y 10.5281/zenodo.24634224 (28-11): una sola versión cada uno (1.0.0). Sin cambios.
+- Nguyen, Moth II 10.5281/zenodo.24237402 (14-11): una versión. Fila 88: v1 24399059 (20-11), v2 24517889 (24-11). Sin versiones nuevas.
+- Ningún depósito de Nguyen sobre tres cuerpos posterior al 24-11.
+- Depósitos de tres cuerpos posteriores revisados por título/descripción, ninguno cubre las filas 6/7/8 de Sofía:
+  * Takimoto 10.5281/zenodo.23830274 (31-10): órbitas de frenado (brake), no Euler half-twist; la descripción no menciona Hristov.
+  * Arifuddin "certified-orbits" 10.5281/zenodo.24146098 (11-11): "Status: not started. No proofs or certificates are present yet."
+  * Habl 10.5281/zenodo.23987402, 10.5281/zenodo.24424972; Kandel 10.5281/zenodo.24509111, 24136581; Maissouradze 10.5281/zenodo.24693035;
+    Mauro 24588633/24588703/24587003: masas desiguales, otras familias o sin certificación intervalar de filas de Sofía.
+  * Dziechciński 10.5281/zenodo.24789724 (03-12): "Shadow Geometry", acceso restringido, sin mención a Hristov.
+Conclusión: no se encontró certificado publicado para las filas 6, 7 u 8 del catálogo de Sofía. Se continúa.
+Limitación [NO VERIFICADO]: la búsqueda de Zenodo es por texto/metadatos; un depósito sin esas palabras clave podría escaparse.
+
+--------------------------------------------------------------------------------------------------
+Segunda revisión de Zenodo — 2026-12-06, ~22:45 (continuación de la etapa 2, tarea 4)
+
+Método: API https://zenodo.org/api/records, sort=mostrecent, 25 (o 10) resultados por consulta.
+Consultas: title:"three-body"; title:"three body"; "three-body" AND certification; "three-body" AND CAPD;
+"three-body" AND "interval arithmetic"; Hristov; Tanikawa; Hristova; "Hristov" AND "three-body";
+"computer-assisted" AND "three-body"; creators.name:"Nguyen, Dat"; creators.name:"Sonny";
+"linearly stable" AND "periodic orbits"; "Euler half-twist"; 3bodystab971; "Krawczyk" AND orbit;
+"periodic orbits" AND "equal masses" AND stability. Versiones (endpoint /versions) de 24593127, 24634224,
+24237402 y 24517889.
+
+Resultado:
+- Versiones: Sonny 24593127 y 24634224 siguen con una sola versión (1.0.0); Nguyen 24237402 una versión;
+  Nguyen 24517889 dos versiones (v1 24399059 del 20-11, v2 24517889 del 25-11), como en la revisión anterior.
+- Depósitos no listados en la revisión anterior que aparecen en estas consultas, ninguno sobre el catálogo de
+  Hristov et al.: Pal 10.5281/zenodo.24817698 (04-12, geodésicas caóticas en Manko–Novikov); Mascarenhas
+  10.5281/zenodo.24633647 y 24661052 (28/29-11, problema de Burrau/pitagórico); los de "Krawczyk" AND orbit
+  (24851335, 24804964, 24741844, del 03 al 05-12) tratan otros sistemas (ondas, Yang–Mills, frozen planet).
+- "Hristov" AND "three-body": 8 resultados, todos ya revisados el 2026-12-06 (Maissouradze 24693035, Sonny,
+  Habl, Nguyen...). "3bodystab971" y "Euler half-twist": 0 resultados.
+Conclusión: no apareció ningún depósito nuevo que certifique filas del catálogo de Hristov et al., ni un lote que
+cubra las filas con omega_min > 1e-2. [NO VERIFICADO] exhaustividad (búsqueda por metadatos).

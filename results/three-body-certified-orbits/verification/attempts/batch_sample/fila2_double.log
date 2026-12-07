@@ -1,0 +1,20 @@
+modo double (53 bits), orden 20; fila 2: vx=0.46444517281806669 vy=0.39606001465281476 T=14.894305175042124
+  Newton(double) it 0: |F|=4.2036425031181895e-14 |du|=1.0883308237218979e-13 |DF^-1|=14.055680665835258
+  Newton(double) it 1: |F|=4.4463233194800566e-14 |du|=5.5107197778790627e-14 |DF^-1|=14.055680665867209
+  Newton(double) it 2: |F|=9.221211331810321e-15 |du|=2.7497204004493173e-14 |DF^-1|=14.055680665946115
+  Newton(double) it 3: |F|=8.992806499463768e-15 |du|=2.494456053815265e-14 |DF^-1|=14.055680665899017
+  Newton(double) it 4: |F|=2.5263052777539584e-14 |du|=8.75714865362699e-14 |DF^-1|=14.055680665800548
+  Newton(double) it 5: |F|=2.5806596677952913e-13 |du|=2.6972319095279486e-13 |DF^-1|=14.055680665862651
+  Newton(double) it 6: |F|=2.5368596112684827e-14 |du|=1.365151462385494e-13 |DF^-1|=14.05568066590299
+  Newton(double) it 7: |F|=2.4488713183300369e-13 |du|=3.6378260049282307e-13 |DF^-1|=14.055680665889756
+  max|F(u0)| (cota superior) = 2.3797105273356615e-09
+  rho inicial = 6.6896902498972361e-08
+  rho=6.6896902498972361e-08: excepcion: Interval error:  sqrt(x): Interval x must be nonnegative. 
+
+   left=-19.4774  right=-19.4774
+  rho=2.6758760999588944e-07: excepcion: Interval error:  sqrt(x): Interval x must be nonnegative. 
+
+   left=-4.03688e+25  right=-4.03688e+25
+existencia=0 estabilidad=0  (Krawczyk no cerro para ningun rho en [rho_min, rho_max])
+cpu=8.64849 s  wall=8.69858 s  maxrss=66360 kB
+EXIT 1

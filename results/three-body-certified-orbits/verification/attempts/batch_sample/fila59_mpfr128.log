@@ -1,0 +1,8 @@
+modo mpfr (128 bits), orden 30; fila 59: vx=0.49426848078694663 vy=0.22019493551906713 T=98.635334073085261
+  Newton(double) it 0: |F|=6.0494979072396616e+132 |du|=nan |DF^-1|=0
+  integracion puntual falla en t~1.65084 (tau ~ 49.3177): Interval error: MpInterval Function sqrt(x) - domain error    left=-1.60093e-3  right=1.62538e-3
+  rho inicial = 9.9999999999999993e-41
+existencia=0 estabilidad=0  (integracion puntual falla en t~1.65084 (tau ~ 49.3177): Interval error: MpInterval Function sqrt(x) - domain error    left=-1.60093e-3  right=1.62538e-3)
+exito (codigo 0) = 0
+cpu=58.4886 s  wall=58.7334 s  maxrss=16196 kB
+EXIT 1 (anotado a mano: el proceso termino limpio con codigo 1 segun su salida; el conductor lote.py se habia detenido a las 00:31 y no registro la linea EXIT; binario v4 b9abf6f3)

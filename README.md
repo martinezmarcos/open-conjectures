@@ -1,6 +1,6 @@
 # Open Conjectures
 
-Proofs, counterexamples and partial results on open conjectures in combinatorics and number theory. Each result comes with reproducible verification code.
+Proofs, counterexamples and partial results on open conjectures in combinatorics, number theory and celestial mechanics. Each result comes with reproducible verification code.
 
 Curated by [martinezmarcos](https://github.com/martinezmarcos) with Claude (Anthropic). Every result states its exact status. Partial results are labelled as partial.
 
@@ -11,6 +11,7 @@ Curated by [martinezmarcos](https://github.com/martinezmarcos) with Claude (Anth
 | [Granvik’s divisor-triangle conjectures (OEIS A389524)](results/granvik-a389524-divisor-triangle/) | ✅ proved (all three conjectures) | [OEIS A389524](https://oeis.org/A389524) |
 | [Hadjicostas’s gcd formula (OEIS A334958)](results/hadjicostas-a334958-gcd/) | ✅ proved (elementary), Lean-verified | [OEIS A334958](https://oeis.org/A334958) | 
 | [Erdős–Zhang quasi-primitive conjecture: prime powers and translated thresholds](results/erdos892/paper/) | 🟡 partial: proved on a restricted support (prime powers and $`pq^j`$), with exact per-class thresholds for translated weights. Research draft, unrefereed; priority review in progress | [Erdős–Zhang 1993](https://doi.org/10.1016/0898-1221(93)90104-4) · [Erdős #892](https://www.erdosproblems.com/892) |
+| [Existence and linear stability of four periodic three-body orbits, incl. Šuvakov’s k = 7 choreography](results/three-body-certified-orbits/) | ✅ proved (interval arithmetic; 4 orbits, no prior rigorous proof found) | [Hristov–Hristova–Tanikawa 2026](https://arxiv.org/abs/2510.22802) |
 
 
 ## Conventions

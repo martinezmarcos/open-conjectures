@@ -1,0 +1,3 @@
+fila 8: max|M_o30 - M_o24| = 9.52e-24; |dT1| = 1.33e-24; |dT2| = 3e-26  [orden 30 eps 1e-32 pasos 2803  (dist. minima muestreada en los nodos 0.00590497) | orden 24 eps 1e-32 pasos 5358  (dist. minima muestreada en los nodos 0.00590544)]
+fila 13: max|M_o30 - M_o24| = 1.83e-23; |dT1| = 1.78e-24; |dT2| = 1.39e-25  [orden 30 eps 1e-32 pasos 3164  (dist. minima muestreada en los nodos 0.00673765) | orden 24 eps 1e-32 pasos 6047  (dist. minima muestreada en los nodos 0.00673769)]
+fila 15: max|M_o30 - M_o24| = 7.58e-21; |dT1| = 4.86e-22; |dT2| = 4.84e-24  [orden 30 eps 1e-32 pasos 4282  (dist. minima muestreada en los nodos 0.00115813) | orden 24 eps 1e-32 pasos 8182  (dist. minima muestreada en los nodos 0.00115816)]

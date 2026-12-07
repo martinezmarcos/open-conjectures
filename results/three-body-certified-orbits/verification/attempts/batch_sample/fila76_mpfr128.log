@@ -1,0 +1,4 @@
+terminate called after throwing an instance of 'capd::intervals::IntervalError<capd::multiPrec::MpReal>'
+  what():  Interval error: MpInterval Function sqrt(x) - domain error
+   left=-5.31868e-3  right=5.21047e-1
+EXIT -6

@@ -1,0 +1,5 @@
+terminate called after throwing an instance of 'capd::intervals::IntervalError<double>'
+  what():  Interval error:  sqrt(x): Interval x must be nonnegative. 
+
+   left=-0.00011452  right=-0.00011452
+EXIT -6

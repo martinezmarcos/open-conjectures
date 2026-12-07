@@ -1,0 +1,7 @@
+terminate called after throwing an instance of 'capd::dynsys::SolverException<capd::vectalg::Vector<capd::intervals::Interval<capd::multiPrec::MpReal, capd::multiPrec::MpReal>, 0u> >'
+  what():  High Order Enclosure Error: minimal time step reached. Cannot integrate.
+the set: {[-3.58426e-1,-1.87357e-1],[-3.03195e-1,-1.57316e-2],[6.43315e-1,7.28523e-1],[5.91266e-1,6.62525e-1],[-4.69797e-1,-3.56258e-1],[-5.94352e-1,-3.40513e-1],[-1.44501e2,1.44913e2],[-2.98798e2,2.95128e2],[-1.81762e-1,6.37104e-2],[1.45919e-1,3.19979e-1],[-1.44780e2,1.44486e2],[-2.95320e2,2.98524e2]}
+current time: [8.92877e1,8.92878e1]
+time step: [9.53674e-7,9.53675e-7]
+
+EXIT -6

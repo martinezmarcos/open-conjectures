@@ -1,0 +1,212 @@
+[
+ {
+  "log": "fila105_double.log",
+  "fin": "2026-12-06T23:31:13",
+  "wall_s": 3.6,
+  "inicio_inferido": "2026-12-06T23:31:09",
+  "version_fuente": "v3 (62978faf)",
+  "exit": "-6",
+  "abort_por_excepcion": true,
+  "detenida_a_mano": false
+ },
+ {
+  "log": "fila105_mpfr128.log",
+  "fin": "2026-12-07T00:29:42",
+  "wall_s": 3508.7,
+  "inicio_inferido": "2026-12-06T23:31:14",
+  "version_fuente": "v3 (62978faf)",
+  "exit": "-15",
+  "abort_por_excepcion": false,
+  "detenida_a_mano": true
+ },
+ {
+  "log": "fila13_double.log",
+  "fin": "2026-12-06T22:57:40",
+  "wall_s": 1.9,
+  "inicio_inferido": "2026-12-06T22:57:38",
+  "version_fuente": "v3 (62978faf)",
+  "exit": "-6",
+  "abort_por_excepcion": true,
+  "detenida_a_mano": false
+ },
+ {
+  "log": "fila13_mpfr128.log",
+  "fin": "2026-12-07T00:13:04",
+  "wall_s": 4523.34,
+  "inicio_inferido": "2026-12-06T22:57:40",
+  "version_fuente": "v3 (62978faf)",
+  "exit": "1",
+  "abort_por_excepcion": false,
+  "detenida_a_mano": false
+ },
+ {
+  "log": "fila15_double.log",
+  "fin": "2026-12-06T22:47:47",
+  "wall_s": 1.8,
+  "inicio_inferido": "2026-12-06T22:47:45",
+  "version_fuente": "v3 (62978faf)",
+  "exit": "-6",
+  "abort_por_excepcion": true,
+  "detenida_a_mano": false
+ },
+ {
+  "log": "fila15_mpfr128.log",
+  "fin": "2026-12-06T22:57:38",
+  "wall_s": 591.575,
+  "inicio_inferido": "2026-12-06T22:47:47",
+  "version_fuente": "v3 (62978faf)",
+  "exit": "1",
+  "abort_por_excepcion": false,
+  "detenida_a_mano": false
+ },
+ {
+  "log": "fila224_double.log",
+  "fin": "2026-12-06T23:11:24",
+  "wall_s": 2.5,
+  "inicio_inferido": "2026-12-06T23:11:22",
+  "version_fuente": "v3 (62978faf)",
+  "exit": "-6",
+  "abort_por_excepcion": true,
+  "detenida_a_mano": false
+ },
+ {
+  "log": "fila224_mpfr128.log",
+  "fin": "2026-12-06T23:31:09",
+  "wall_s": 1184.9,
+  "inicio_inferido": "2026-12-06T23:11:24",
+  "version_fuente": "v3 (62978faf)",
+  "exit": "-6",
+  "abort_por_excepcion": true,
+  "detenida_a_mano": false
+ },
+ {
+  "log": "fila2_double.log",
+  "fin": "2026-12-06T22:21:43",
+  "wall_s": 8.69858,
+  "inicio_inferido": "2026-12-06T22:21:35",
+  "version_fuente": "v2 (a3537b26)",
+  "exit": "1",
+  "abort_por_excepcion": false,
+  "detenida_a_mano": false
+ },
+ {
+  "log": "fila2_hibrido128.log",
+  "fin": "2026-12-06T22:23:58",
+  "wall_s": 134.724,
+  "inicio_inferido": "2026-12-06T22:21:43",
+  "version_fuente": "v2 (a3537b26)",
+  "exit": "1",
+  "abort_por_excepcion": false,
+  "detenida_a_mano": false
+ },
+ {
+  "log": "fila4_double.log",
+  "fin": "2026-12-06T22:30:55",
+  "wall_s": 1.17946,
+  "inicio_inferido": "2026-12-06T22:30:54",
+  "version_fuente": "v2 (a3537b26)",
+  "exit": "1",
+  "abort_por_excepcion": false,
+  "detenida_a_mano": false
+ },
+ {
+  "log": "fila4_hibrido128.log",
+  "fin": "2026-12-06T22:34:12",
+  "wall_s": 197.048,
+  "inicio_inferido": "2026-12-06T22:30:55",
+  "version_fuente": "v2 (a3537b26)",
+  "exit": "1",
+  "abort_por_excepcion": false,
+  "detenida_a_mano": false
+ },
+ {
+  "log": "fila4_mpfr128.log",
+  "fin": "2026-12-06T22:34:12",
+  "wall_s": null,
+  "inicio_inferido": null,
+  "version_fuente": null,
+  "exit": null,
+  "abort_por_excepcion": false,
+  "detenida_a_mano": false
+ },
+ {
+  "log": "fila508_double.log",
+  "fin": "2026-12-06T22:30:38",
+  "wall_s": 4.5,
+  "inicio_inferido": "2026-12-06T22:30:34",
+  "version_fuente": "v2 (a3537b26)",
+  "exit": "-6",
+  "abort_por_excepcion": true,
+  "detenida_a_mano": false
+ },
+ {
+  "log": "fila508_mpfr128.log",
+  "fin": "2026-12-07T00:29:42",
+  "wall_s": 7143.1,
+  "inicio_inferido": "2026-12-06T22:30:39",
+  "version_fuente": "v2 (a3537b26)",
+  "exit": "-15",
+  "abort_por_excepcion": false,
+  "detenida_a_mano": true
+ },
+ {
+  "log": "fila59_double.log",
+  "fin": "2026-12-07T00:29:10",
+  "wall_s": 0.384637,
+  "inicio_inferido": "2026-12-07T00:29:10",
+  "version_fuente": "v4 (b9abf6f3)",
+  "exit": "1",
+  "abort_por_excepcion": false,
+  "detenida_a_mano": false
+ },
+ {
+  "log": "fila59_mpfr128.log",
+  "fin": "2026-12-07T00:41:58",
+  "wall_s": 58.7334,
+  "inicio_inferido": "2026-12-07T00:41:00",
+  "version_fuente": "v4 (b9abf6f3)",
+  "exit": "1",
+  "abort_por_excepcion": false,
+  "detenida_a_mano": false
+ },
+ {
+  "log": "fila674_double.log",
+  "fin": "2026-12-06T22:30:38",
+  "wall_s": 4.2,
+  "inicio_inferido": "2026-12-06T22:30:34",
+  "version_fuente": "v2 (a3537b26)",
+  "exit": "-6",
+  "abort_por_excepcion": true,
+  "detenida_a_mano": false
+ },
+ {
+  "log": "fila674_mpfr128.log",
+  "fin": "2026-12-06T23:11:22",
+  "wall_s": 2443.7,
+  "inicio_inferido": "2026-12-06T22:30:38",
+  "version_fuente": "v2 (a3537b26)",
+  "exit": "-6",
+  "abort_por_excepcion": true,
+  "detenida_a_mano": false
+ },
+ {
+  "log": "fila76_double.log",
+  "fin": "2026-12-07T00:13:06",
+  "wall_s": 2.4,
+  "inicio_inferido": "2026-12-07T00:13:04",
+  "version_fuente": "v3 (62978faf)",
+  "exit": "-6",
+  "abort_por_excepcion": true,
+  "detenida_a_mano": false
+ },
+ {
+  "log": "fila76_mpfr128.log",
+  "fin": "2026-12-07T00:29:10",
+  "wall_s": 964.1,
+  "inicio_inferido": "2026-12-07T00:13:06",
+  "version_fuente": "v3 (62978faf)",
+  "exit": "-6",
+  "abort_por_excepcion": true,
+  "detenida_a_mano": false
+ }
+]

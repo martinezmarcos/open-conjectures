@@ -1,0 +1,97 @@
+{
+ "nota": "CPU por unidad de T del modo que certifico (sin el costo de los intentos fallidos de la cascada); extrapolacion lineal en T, NO verificada para T > 60 (ninguna orbita con T > 54 certificada todavia).",
+ "medidas": [
+  {
+   "fila": 6,
+   "T": 35.04308702166739,
+   "modo": "simple MPFR128",
+   "cpu_s": 625.9723720000001,
+   "cpu_por_T": 17.86293460998333,
+   "archivo": "certificados/fila6_mpfr128.json"
+  },
+  {
+   "fila": 8,
+   "T": 33.86775072144328,
+   "modo": "multiple N16 MPFR192",
+   "cpu_s": 3631.899835,
+   "cpu_por_T": 107.23770423586093,
+   "archivo": "certificados/fila8_ms16_mpfr192.json"
+  },
+  {
+   "fila": 13,
+   "T": 53.47149143113089,
+   "modo": "multiple N32 MPFR128",
+   "cpu_s": 1635.20815,
+   "cpu_por_T": 30.58093399369796,
+   "archivo": "certificados/fila13_ms32_mpfr128.json"
+  },
+  {
+   "fila": 15,
+   "T": 46.134073552227264,
+   "modo": "multiple N32 MPFR192",
+   "cpu_s": 5666.964081,
+   "cpu_por_T": 122.83684584203404,
+   "archivo": "certificados/fila15_ms32_mpfr192.json"
+  },
+  {
+   "fila": 2,
+   "T": 14.894305175042124,
+   "modo": "simple MPFR128 (fila cubierta, solo tiempo)",
+   "cpu_s": 412.607099,
+   "cpu_por_T": 27.702339528492512,
+   "archivo": "certificados/fila2_mpfr128.json"
+  }
+ ],
+ "cpu_por_T_mediana": 30.58093399369796,
+ "cpu_por_T_rango": [
+  17.86293460998333,
+  122.83684584203404
+ ],
+ "grupos": [
+  {
+   "grupo": "todas las 177",
+   "n": 177,
+   "suma_T": 57088.68257889671,
+   "T_mediana": 309.3888876290258,
+   "cpu_h_mediana": 484.95145381455967,
+   "cpu_h_rango": [
+    283.2698344102574,
+    1947.9426947968748
+   ],
+   "reloj_dias_6_procesos": 3.3677184292677755,
+   "reloj_dias_10_procesos": 2.0206310575606654,
+   "orbitas_estimadas_mas_de_1h": 168,
+   "T_max_para_1h": 117.72040712497135
+  },
+  {
+   "grupo": "d_min >= 1e-4",
+   "n": 130,
+   "suma_T": 43656.82053798195,
+   "T_mediana": 322.80024712049743,
+   "cpu_h_mediana": 370.85176312409544,
+   "cpu_h_rango": [
+    216.621925152708,
+    1489.6294817715095
+   ],
+   "reloj_dias_6_procesos": 2.5753594661395516,
+   "reloj_dias_10_procesos": 1.545215679683731,
+   "orbitas_estimadas_mas_de_1h": 122,
+   "T_max_para_1h": 117.72040712497135
+  },
+  {
+   "grupo": "d_min >= 0,1 (sin encuentros)",
+   "n": 67,
+   "suma_T": 26271.363033818852,
+   "T_mediana": 355.6028673793332,
+   "cpu_h_mediana": 223.16744968380303,
+   "cpu_h_rango": [
+    130.35656666339986,
+    896.4142697348105
+   ],
+   "reloj_dias_6_procesos": 1.549773956137521,
+   "reloj_dias_10_procesos": 0.9298643736825126,
+   "orbitas_estimadas_mas_de_1h": 67,
+   "T_max_para_1h": 117.72040712497135
+  }
+ ]
+}

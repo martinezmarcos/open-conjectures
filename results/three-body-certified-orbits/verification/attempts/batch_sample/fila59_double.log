@@ -1,0 +1,15 @@
+modo double (53 bits), orden 20; fila 59: vx=0.49426848078694663 vy=0.22019493551906713 T=98.635334073085261
+  Newton(double) it 0: |F|=5.0378130686099373e+41 |du|=47.666822342710176 |DF^-1|=1.0100489661140858e-23
+  Newton(double) it 1: |F|=3.9023836727644786e+31 |du|=0.00093851985751293747 |DF^-1|=6.881369615678529e-18
+  Newton(double) it 2: |F|=1.945479899913481e+41 |du|=3.9321644647123148e-07 |DF^-1|=5.1021062666115066e-22
+  Newton(double) it 3: |F|=2.5717333666307733e+36 |du|=7.7225319500395914e-05 |DF^-1|=4.2108870327709923e-19
+  Newton(double) it 4: |F|=2.3980026267913722e+35 |du|=9.5860055309615876e-05 |DF^-1|=1.9739676524787573e-18
+  Newton(double) it 5: |F|=2.5667425007716284e+34 |du|=0.00011291966488707225 |DF^-1|=8.5685886535458043e-18
+  Newton(double) it 6: |F|=6.4600567951659308e+33 |du|=9.6902321787772143e-05 |DF^-1|=1.9915136763150487e-17
+  Newton(double) it 7: |F|=1.2297500916210253e+33 |du|=0.0001427229842514599 |DF^-1|=1.9434301692457369e-16
+  integracion puntual falla en t~1.65084 (tau ~ 1.65084): High Order Enclosure Error: minimal time step reached. Cannot integrate. the set: {[-1.06347, -1.063
+  rho inicial = 1e-13
+existencia=0 estabilidad=0  (integracion puntual falla en t~1.65084 (tau ~ 1.65084): High Order Enclosure Error: minimal time step reached. Cannot integrate. the set: {[-1.06347, -1.063)
+exito (codigo 0) = 0
+cpu=0.381866 s  wall=0.384637 s  maxrss=16196 kB
+EXIT 1

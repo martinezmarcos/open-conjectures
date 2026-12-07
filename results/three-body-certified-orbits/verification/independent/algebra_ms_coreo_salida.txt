@@ -1,0 +1,6 @@
+R^2 = I: True | R'^2 = I: True
+P = R'R sin signos negativos: True | P^3 = I: True | P != I, P^2 != I: True
+R R' R = R' R R': True
+max |R(Py) - Py| para y en Fix(R') (1000 casos): 0
+Fix(R') ejemplo: q1 = [0. 0.]  q2+q3 = [0. 0.]  v2-v3 = [0. 0.]
+cota de punto medio: 300 casos (exactos), nunca violada; max (error real / cota) = 1.0000

@@ -1,0 +1,703 @@
+{
+ "descripcion": "Filas del catalogo HHT (arXiv:2510.22802; db2.fmi.uni-sofia.bg/3bodystab971) con certificado riguroso publicado por terceros (existencia + estabilidad lineal como minimo). Para excluirlas del lote de P-006.",
+ "fecha": "2026-12-06",
+ "generado_por": "laboratorio/referencias/P-006_novedad_2026-12-06.md (apendice A)",
+ "criterio": "fila cubierta si (vx,vy,T) cae en la caja racional del certificado (Sonny) o si el autor la identifica\npor numero de fila (Nguyen, Kapela-Simo = fila 1); se extiende a las filas con el mismo T* (|dT*| < 1e-85),\nque son la misma orbita en otra representacion (HHT sec. 5.3).",
+ "filas_cubiertas": [
+  1,
+  2,
+  3,
+  4,
+  5,
+  9,
+  10,
+  11,
+  16,
+  18,
+  19,
+  29,
+  67,
+  68,
+  86,
+  87,
+  88
+ ],
+ "n_filas": 17,
+ "orbitas_distintas_representante_min": [
+  1,
+  2,
+  3,
+  4,
+  5,
+  9,
+  10,
+  16,
+  18,
+  29,
+  67,
+  86,
+  87,
+  88
+ ],
+ "n_orbitas_distintas": 14,
+ "detalle": {
+  "1": [
+   {
+    "competidor": "Sonny",
+    "doi": [
+     "10.5281/zenodo.24593127",
+     "10.5281/zenodo.24634224"
+    ],
+    "orbita": "figure-eight",
+    "nivel": "existencia + estabilidad lineal (Arb, Krawczyk)",
+    "kam": "certificado C3 dual (segundo deposito)",
+    "identificacion": "(vx,vy,T) del catalogo dentro de la caja racional del certificado"
+   },
+   {
+    "competidor": "Kapela-Simo",
+    "doi": [
+     "10.1088/0951-7715/20/5/010",
+     "10.1088/1361-6544/aa4ff3"
+    ],
+    "orbita": "figura ocho",
+    "nivel": "existencia + estabilidad lineal (teorema 6.2 del preprint de 2006)",
+    "kam": "si (Nonlinearity 30, 2017)",
+    "identificacion": "la figura ocho es la fila 1 (control usado por Sonny, Nguyen y P-006)"
+   }
+  ],
+  "2": [
+   {
+    "competidor": "Sonny",
+    "doi": [
+     "10.5281/zenodo.24593127",
+     "10.5281/zenodo.24634224"
+    ],
+    "orbita": "moth-I",
+    "nivel": "existencia + estabilidad lineal (Arb, Krawczyk)",
+    "kam": "certificado C3 dual (segundo deposito)",
+    "identificacion": "(vx,vy,T) del catalogo dentro de la caja racional del certificado"
+   }
+  ],
+  "3": [
+   {
+    "competidor": "Sonny",
+    "doi": [
+     "10.5281/zenodo.24593127",
+     "10.5281/zenodo.24634224"
+    ],
+    "orbita": "butterfly-III",
+    "nivel": "existencia + estabilidad lineal (Arb, Krawczyk)",
+    "kam": "certificado C3 dual (segundo deposito)",
+    "identificacion": "(vx,vy,T) del catalogo dentro de la caja racional del certificado"
+   }
+  ],
+  "4": [
+   {
+    "competidor": "Sonny",
+    "doi": [
+     "10.5281/zenodo.24593127",
+     "10.5281/zenodo.24634224"
+    ],
+    "orbita": "moth-II",
+    "nivel": "existencia + estabilidad lineal (Arb, Krawczyk)",
+    "kam": "certificado C3 dual (segundo deposito)",
+    "identificacion": "(vx,vy,T) del catalogo dentro de la caja racional del certificado"
+   },
+   {
+    "competidor": "Nguyen",
+    "doi": [
+     "10.5281/zenodo.24237402"
+    ],
+    "orbita": "Moth II",
+    "nivel": "existencia + estabilidad lineal",
+    "kam": "si",
+    "identificacion": "el manuscrito la identifica como fila 4 del catalogo HHT"
+   }
+  ],
+  "5": [
+   {
+    "competidor": "Sonny",
+    "doi": [
+     "10.5281/zenodo.24593127",
+     "10.5281/zenodo.24634224"
+    ],
+    "orbita": "hristov-5",
+    "nivel": "existencia + estabilidad lineal (Arb, Krawczyk)",
+    "kam": "no (OPEN)",
+    "identificacion": "(vx,vy,T) del catalogo dentro de la caja racional del certificado"
+   }
+  ],
+  "9": [
+   {
+    "competidor": "Sonny",
+    "doi": [
+     "10.5281/zenodo.24593127",
+     "10.5281/zenodo.24634224"
+    ],
+    "orbita": "hristov-9",
+    "nivel": "existencia + estabilidad lineal (Arb, Krawczyk)",
+    "kam": "certificado C3 dual (segundo deposito)",
+    "identificacion": "(vx,vy,T) del catalogo dentro de la caja racional del certificado"
+   }
+  ],
+  "10": [
+   {
+    "competidor": "Sonny",
+    "doi": [
+     "10.5281/zenodo.24593127",
+     "10.5281/zenodo.24634224"
+    ],
+    "orbita": "hristov-10",
+    "nivel": "existencia + estabilidad lineal (Arb, Krawczyk)",
+    "kam": "certificado C3 dual (segundo deposito)",
+    "identificacion": "(vx,vy,T) del catalogo dentro de la caja racional del certificado"
+   }
+  ],
+  "11": [
+   {
+    "competidor": "Sonny",
+    "doi": [
+     "10.5281/zenodo.24593127",
+     "10.5281/zenodo.24634224"
+    ],
+    "orbita": "hristov-10",
+    "nivel": "existencia + estabilidad lineal (Arb, Krawczyk)",
+    "kam": "certificado C3 dual (segundo deposito)",
+    "identificacion": "mismo T* que la fila 10 (misma orbita, otra representacion)"
+   }
+  ],
+  "16": [
+   {
+    "competidor": "Sonny",
+    "doi": [
+     "10.5281/zenodo.24593127",
+     "10.5281/zenodo.24634224"
+    ],
+    "orbita": "bumblebee",
+    "nivel": "existencia + estabilidad lineal (Arb, Krawczyk)",
+    "kam": "certificado C3 dual (segundo deposito)",
+    "identificacion": "(vx,vy,T) del catalogo dentro de la caja racional del certificado"
+   }
+  ],
+  "18": [
+   {
+    "competidor": "Sonny",
+    "doi": [
+     "10.5281/zenodo.24593127",
+     "10.5281/zenodo.24634224"
+    ],
+    "orbita": "yin-yang-II-3a",
+    "nivel": "existencia + estabilidad lineal (Arb, Krawczyk)",
+    "kam": "no (OPEN)",
+    "identificacion": "(vx,vy,T) del catalogo dentro de la caja racional del certificado"
+   },
+   {
+    "competidor": "Sonny",
+    "doi": [
+     "10.5281/zenodo.24593127",
+     "10.5281/zenodo.24634224"
+    ],
+    "orbita": "yin-yang-II-3b",
+    "nivel": "existencia + estabilidad lineal (Arb, Krawczyk)",
+    "kam": "no (OPEN)",
+    "identificacion": "mismo T* que la fila 19 (misma orbita, otra representacion)"
+   }
+  ],
+  "19": [
+   {
+    "competidor": "Sonny",
+    "doi": [
+     "10.5281/zenodo.24593127",
+     "10.5281/zenodo.24634224"
+    ],
+    "orbita": "yin-yang-II-3a",
+    "nivel": "existencia + estabilidad lineal (Arb, Krawczyk)",
+    "kam": "no (OPEN)",
+    "identificacion": "mismo T* que la fila 18 (misma orbita, otra representacion)"
+   },
+   {
+    "competidor": "Sonny",
+    "doi": [
+     "10.5281/zenodo.24593127",
+     "10.5281/zenodo.24634224"
+    ],
+    "orbita": "yin-yang-II-3b",
+    "nivel": "existencia + estabilidad lineal (Arb, Krawczyk)",
+    "kam": "no (OPEN)",
+    "identificacion": "(vx,vy,T) del catalogo dentro de la caja racional del certificado"
+   }
+  ],
+  "29": [
+   {
+    "competidor": "Sonny",
+    "doi": [
+     "10.5281/zenodo.24593127",
+     "10.5281/zenodo.24634224"
+    ],
+    "orbita": "hristov-29",
+    "nivel": "existencia + estabilidad lineal (Arb, Krawczyk)",
+    "kam": "no (OPEN)",
+    "identificacion": "(vx,vy,T) del catalogo dentro de la caja racional del certificado"
+   }
+  ],
+  "67": [
+   {
+    "competidor": "Sonny",
+    "doi": [
+     "10.5281/zenodo.24593127",
+     "10.5281/zenodo.24634224"
+    ],
+    "orbita": "hristov-67",
+    "nivel": "existencia + estabilidad lineal (Arb, Krawczyk)",
+    "kam": "no (OPEN)",
+    "identificacion": "(vx,vy,T) del catalogo dentro de la caja racional del certificado"
+   }
+  ],
+  "68": [
+   {
+    "competidor": "Sonny",
+    "doi": [
+     "10.5281/zenodo.24593127",
+     "10.5281/zenodo.24634224"
+    ],
+    "orbita": "hristov-67",
+    "nivel": "existencia + estabilidad lineal (Arb, Krawczyk)",
+    "kam": "no (OPEN)",
+    "identificacion": "mismo T* que la fila 67 (misma orbita, otra representacion)"
+   }
+  ],
+  "86": [
+   {
+    "competidor": "Sonny",
+    "doi": [
+     "10.5281/zenodo.24593127",
+     "10.5281/zenodo.24634224"
+    ],
+    "orbita": "butterfly-IV",
+    "nivel": "existencia + estabilidad lineal (Arb, Krawczyk)",
+    "kam": "no (OPEN)",
+    "identificacion": "(vx,vy,T) del catalogo dentro de la caja racional del certificado"
+   }
+  ],
+  "87": [
+   {
+    "competidor": "Sonny",
+    "doi": [
+     "10.5281/zenodo.24593127",
+     "10.5281/zenodo.24634224"
+    ],
+    "orbita": "hristov-87",
+    "nivel": "existencia + estabilidad lineal (Arb, Krawczyk)",
+    "kam": "no (OPEN)",
+    "identificacion": "(vx,vy,T) del catalogo dentro de la caja racional del certificado"
+   }
+  ],
+  "88": [
+   {
+    "competidor": "Nguyen",
+    "doi": [
+     "10.5281/zenodo.24399059",
+     "10.5281/zenodo.24517889"
+    ],
+    "orbita": "satelite del ocho (entrada 416 de 3body821)",
+    "nivel": "existencia + estabilidad lineal (v1) ",
+    "kam": "si (v2)",
+    "identificacion": "el manuscrito la identifica como initial condition no. 88"
+   }
+  ]
+ },
+ "no_cubiertas_pero_conocidas": {
+  "6": "Coreografia estable k=7 de Suvakov (Suvakov 2014; Suvakov-Shibayama 2016, tabla 1 n.7); satelite 28 de 3body821. Estabilidad lineal solo NUMERICA. Certificada por P-006.",
+  "7": "Misma orbita que la fila 6 (Suvakov-Shibayama 2016, tabla 1 n.8); satelite 29 de 3body821. Certificada por P-006."
+ },
+ "informativo_satelites_del_ocho": {
+  "nota": "Filas HHT cuyo T* coincide (<1e-60) con una entrada de la base 3body821 (arXiv:2203.02793). Solo identificacion numerica; NO implica certificado riguroso.",
+  "filas": {
+   "1": [
+    1
+   ],
+   "6": [
+    28,
+    29
+   ],
+   "7": [
+    28,
+    29
+   ],
+   "10": [
+    37,
+    38
+   ],
+   "11": [
+    37,
+    38
+   ],
+   "33": [
+    168
+   ],
+   "34": [
+    170,
+    171
+   ],
+   "35": [
+    170,
+    171
+   ],
+   "36": [
+    180,
+    181
+   ],
+   "37": [
+    180,
+    181
+   ],
+   "38": [
+    183
+   ],
+   "39": [
+    184
+   ],
+   "40": [
+    188,
+    189
+   ],
+   "41": [
+    188,
+    189
+   ],
+   "67": [
+    329,
+    330
+   ],
+   "68": [
+    329,
+    330
+   ],
+   "69": [
+    333,
+    334
+   ],
+   "70": [
+    333,
+    334
+   ],
+   "71": [
+    337,
+    338
+   ],
+   "72": [
+    337,
+    338
+   ],
+   "73": [
+    341,
+    342
+   ],
+   "74": [
+    341,
+    342
+   ],
+   "87": [
+    413
+   ],
+   "88": [
+    416
+   ],
+   "89": [
+    422,
+    423
+   ],
+   "90": [
+    422,
+    423
+   ],
+   "105": [
+    502
+   ],
+   "106": [
+    516
+   ],
+   "107": [
+    520
+   ],
+   "108": [
+    528,
+    529
+   ],
+   "109": [
+    528,
+    529
+   ],
+   "127": [
+    566,
+    567
+   ],
+   "128": [
+    566,
+    567
+   ],
+   "129": [
+    572,
+    573
+   ],
+   "130": [
+    572,
+    573
+   ],
+   "153": [
+    602
+   ],
+   "154": [
+    605,
+    606
+   ],
+   "155": [
+    605,
+    606
+   ],
+   "162": [
+    609,
+    610
+   ],
+   "163": [
+    609,
+    610
+   ],
+   "164": [
+    624,
+    625
+   ],
+   "165": [
+    624,
+    625
+   ],
+   "191": [
+    639
+   ],
+   "192": [
+    639
+   ],
+   "193": [
+    644
+   ],
+   "194": [
+    644
+   ],
+   "197": [
+    648
+   ],
+   "198": [
+    648
+   ],
+   "199": [
+    649
+   ],
+   "200": [
+    649
+   ],
+   "201": [
+    652
+   ],
+   "202": [
+    652
+   ],
+   "226": [
+    666
+   ],
+   "227": [
+    666
+   ],
+   "228": [
+    670
+   ],
+   "229": [
+    670
+   ],
+   "230": [
+    672
+   ],
+   "231": [
+    672
+   ],
+   "240": [
+    680
+   ],
+   "242": [
+    685,
+    686
+   ],
+   "243": [
+    685,
+    686
+   ],
+   "249": [
+    691
+   ],
+   "250": [
+    691
+   ],
+   "263": [
+    700,
+    701
+   ],
+   "264": [
+    700,
+    701
+   ],
+   "275": [
+    710
+   ],
+   "276": [
+    710
+   ],
+   "299": [
+    720
+   ],
+   "301": [
+    728
+   ],
+   "302": [
+    729
+   ],
+   "303": [
+    729
+   ],
+   "304": [
+    731
+   ],
+   "308": [
+    736
+   ],
+   "309": [
+    736
+   ],
+   "310": [
+    740
+   ],
+   "311": [
+    740
+   ],
+   "323": [
+    746
+   ],
+   "324": [
+    746
+   ],
+   "332": [
+    755,
+    756
+   ],
+   "333": [
+    755,
+    756
+   ],
+   "345": [
+    758
+   ],
+   "346": [
+    758
+   ],
+   "348": [
+    761
+   ],
+   "349": [
+    761
+   ],
+   "350": [
+    762
+   ],
+   "351": [
+    762
+   ],
+   "352": [
+    765
+   ],
+   "353": [
+    765
+   ],
+   "354": [
+    766
+   ],
+   "355": [
+    766
+   ],
+   "356": [
+    768
+   ],
+   "357": [
+    768
+   ],
+   "358": [
+    770
+   ],
+   "359": [
+    770
+   ],
+   "378": [
+    771,
+    772
+   ],
+   "379": [
+    771,
+    772
+   ],
+   "399": [
+    783
+   ],
+   "400": [
+    783
+   ],
+   "401": [
+    787
+   ],
+   "402": [
+    787
+   ],
+   "403": [
+    791
+   ],
+   "404": [
+    791
+   ],
+   "405": [
+    792
+   ],
+   "406": [
+    792
+   ],
+   "407": [
+    797
+   ],
+   "408": [
+    797
+   ],
+   "409": [
+    799
+   ],
+   "410": [
+    799
+   ],
+   "425": [
+    805
+   ],
+   "459": [
+    812
+   ],
+   "460": [
+    812
+   ],
+   "461": [
+    816
+   ],
+   "462": [
+    816
+   ]
+  }
+ },
+ "entradas": {
+  "ics_971_100.txt": "51695913b9df73996e2108c8106605beb4b3163f2edf9e477691196ff655d76c",
+  "orbit_catalog_35.json": "a1d509f41b1b249093b4d5f8fedbc314640ce87b37d7e1738ea21eb93d98d1aa",
+  "catalogue_35_orbits_closure_summary.json": "65e196758f056cf89c28ad60863cdd8cac2eee81f232777134742ae7ba1ad040",
+  "all_150_digits.txt": "8d2ee4c7f35fefc2610f6c2c0ae2dbbabd2231f9d34de8fc3c2a8c9890472fe7"
+ }
+}

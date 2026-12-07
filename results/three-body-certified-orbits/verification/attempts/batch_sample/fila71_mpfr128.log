@@ -1,0 +1,17 @@
+modo mpfr (128 bits), orden 30; fila 71: vx=0.28119838988060175 vy=0.51898903513571415 T=126.35092154044013
+  Newton(double) it 0: |F|=3.1457645355090505e-13 |du|=9.3347530357674986e-13 |DF^-1|=68.005445666614833
+  max|F(u0)| (cota superior) = 7.8728616478528552e-20
+  rho inicial = 1.0707949300676661e-17
+  rho=1.0707949300676661e-17: max|K-u0|/rho = 0.99537989989319653  -> K en int(X)
+  ancho max de D: conjunto C1 = 0.010917300598224652 ; valor medio = -1 ; usado = 0.010917300598224652
+  bloques nulos contienen 0: si  (max |.| = 23.706977657834496)
+existencia=1 estabilidad=0  (no se cumple con certeza Delta>0, P(2)>0, P(-2)>0, |s1/2|<2)
+T in [126.35092154044011, 126.35092154044013]
+T1 in [0, 0]
+T2 in [0, 0]
+omega1 in [0, 0]
+omega2 in [0, 0]
+catalogo en encierros (vx,vy,T,w1,w2): 11100
+exito (codigo 0) = 0
+cpu=2081.9893830000001 s  wall=2090.706410455 s  maxrss=27512 kB
+EXIT 1

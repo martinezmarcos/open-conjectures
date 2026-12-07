@@ -1,0 +1,2051 @@
+{
+ "n_filas_candidatas": 278,
+ "n_orbitas_distintas": 187,
+ "n_cubiertas": 8,
+ "n_tratadas": 2,
+ "n_objetivo": 177,
+ "suma_T_objetivo": 57088.68257889671,
+ "T_cuantiles_10_50_90_max": [
+  152.25491905475258,
+  309.3888876290258,
+  497.0879077073192,
+  857.6389065993615
+ ],
+ "orbitas_objetivo": [
+  {
+   "representante": 15,
+   "filas": [
+    15
+   ],
+   "T": 46.134073552227264,
+   "Tstar": 98.28940435362526,
+   "omega1": 0.02077640370148467,
+   "cubierta": false,
+   "tratada": false
+  },
+  {
+   "representante": 13,
+   "filas": [
+    13
+   ],
+   "T": 53.47149143113089,
+   "Tstar": 87.48365437428953,
+   "omega1": 0.0584568561547844,
+   "cubierta": false,
+   "tratada": false
+  },
+  {
+   "representante": 22,
+   "filas": [
+    22
+   ],
+   "T": 61.844778913411346,
+   "Tstar": 127.89992255639868,
+   "omega1": 0.014184731016234235,
+   "cubierta": false,
+   "tratada": false
+  },
+  {
+   "representante": 76,
+   "filas": [
+    75,
+    76
+   ],
+   "T": 80.24201346214583,
+   "Tstar": 222.96413428490092,
+   "omega1": 0.03462511953458021,
+   "cubierta": false,
+   "tratada": false
+  },
+  {
+   "representante": 32,
+   "filas": [
+    32
+   ],
+   "T": 83.6833366832823,
+   "Tstar": 156.28335556449144,
+   "omega1": 0.033592689671439004,
+   "cubierta": false,
+   "tratada": false
+  },
+  {
+   "representante": 30,
+   "filas": [
+    30
+   ],
+   "T": 92.56044036872164,
+   "Tstar": 150.7592302665797,
+   "omega1": 0.03293490024762918,
+   "cubierta": false,
+   "tratada": false
+  },
+  {
+   "representante": 59,
+   "filas": [
+    59
+   ],
+   "T": 98.63533407308526,
+   "Tstar": 203.68714503832095,
+   "omega1": 0.13508242999366482,
+   "cubierta": false,
+   "tratada": false
+  },
+  {
+   "representante": 78,
+   "filas": [
+    78
+   ],
+   "T": 111.05574588623256,
+   "Tstar": 231.52275274528625,
+   "omega1": 0.018456238453497063,
+   "cubierta": false,
+   "tratada": false
+  },
+  {
+   "representante": 49,
+   "filas": [
+    49
+   ],
+   "T": 117.65429849575104,
+   "Tstar": 188.0852979218684,
+   "omega1": 0.017536950591343293,
+   "cubierta": false,
+   "tratada": false
+  },
+  {
+   "representante": 58,
+   "filas": [
+    58
+   ],
+   "T": 125.20963762882323,
+   "Tstar": 202.52391849350138,
+   "omega1": 0.2236290952070064,
+   "cubierta": false,
+   "tratada": false
+  },
+  {
+   "representante": 54,
+   "filas": [
+    54
+   ],
+   "T": 125.965016915567,
+   "Tstar": 195.37919582258615,
+   "omega1": 0.07451233050330393,
+   "cubierta": false,
+   "tratada": false
+  },
+  {
+   "representante": 71,
+   "filas": [
+    71,
+    72
+   ],
+   "T": 126.35092154044013,
+   "Tstar": 221.69382270904126,
+   "omega1": 0.04783735955048638,
+   "cubierta": false,
+   "tratada": false
+  },
+  {
+   "representante": 66,
+   "filas": [
+    66
+   ],
+   "T": 129.39716442840233,
+   "Tstar": 220.6931912446988,
+   "omega1": 0.013701683832921254,
+   "cubierta": false,
+   "tratada": false
+  },
+  {
+   "representante": 167,
+   "filas": [
+    167,
+    168
+   ],
+   "T": 130.37426537172828,
+   "Tstar": 357.05237933959415,
+   "omega1": 0.01732460879791937,
+   "cubierta": false,
+   "tratada": false
+  },
+  {
+   "representante": 100,
+   "filas": [
+    100
+   ],
+   "T": 135.96358087908698,
+   "Tstar": 283.55818243565346,
+   "omega1": 0.02428495385435258,
+   "cubierta": false,
+   "tratada": false
+  },
+  {
+   "representante": 85,
+   "filas": [
+    84,
+    85
+   ],
+   "T": 148.5483169289436,
+   "Tstar": 242.05697107625656,
+   "omega1": 0.05755044242911286,
+   "cubierta": false,
+   "tratada": false
+  },
+  {
+   "representante": 105,
+   "filas": [
+    105
+   ],
+   "T": 149.17702500449457,
+   "Tstar": 286.33458012887746,
+   "omega1": 0.26483833197196016,
+   "cubierta": false,
+   "tratada": false
+  },
+  {
+   "representante": 36,
+   "filas": [
+    36,
+    37
+   ],
+   "T": 152.25491905475258,
+   "Tstar": 157.0329279188332,
+   "omega1": 0.01754738398055661,
+   "cubierta": false,
+   "tratada": false
+  },
+  {
+   "representante": 92,
+   "filas": [
+    92
+   ],
+   "T": 155.76606072109917,
+   "Tstar": 251.38767264702275,
+   "omega1": 0.03139333153604184,
+   "cubierta": false,
+   "tratada": false
+  },
+  {
+   "representante": 138,
+   "filas": [
+    138,
+    139
+   ],
+   "T": 158.2418164017324,
+   "Tstar": 319.1248897693478,
+   "omega1": 0.022252389909351186,
+   "cubierta": false,
+   "tratada": false
+  },
+  {
+   "representante": 34,
+   "filas": [
+    34,
+    35
+   ],
+   "T": 159.98174927488498,
+   "Tstar": 157.032234110567,
+   "omega1": 0.01873713797403034,
+   "cubierta": false,
+   "tratada": false
+  },
+  {
+   "representante": 157,
+   "filas": [
+    157,
+    158
+   ],
+   "T": 162.65872652585466,
+   "Tstar": 343.4228963448741,
+   "omega1": 0.047184269059398855,
+   "cubierta": false,
+   "tratada": false
+  },
+  {
+   "representante": 104,
+   "filas": [
+    104
+   ],
+   "T": 164.87772638606666,
+   "Tstar": 285.1090762282076,
+   "omega1": 0.03663247317876621,
+   "cubierta": false,
+   "tratada": false
+  },
+  {
+   "representante": 107,
+   "filas": [
+    107
+   ],
+   "T": 165.77590772037277,
+   "Tstar": 286.35447224431744,
+   "omega1": 0.023133961834658278,
+   "cubierta": false,
+   "tratada": false
+  },
+  {
+   "representante": 91,
+   "filas": [
+    91
+   ],
+   "T": 170.70963653040195,
+   "Tstar": 250.94138010726712,
+   "omega1": 0.27180396368305787,
+   "cubierta": false,
+   "tratada": false
+  },
+  {
+   "representante": 176,
+   "filas": [
+    176
+   ],
+   "T": 172.1153250316108,
+   "Tstar": 363.3735141865684,
+   "omega1": 0.02721120696218369,
+   "cubierta": false,
+   "tratada": false
+  },
+  {
+   "representante": 102,
+   "filas": [
+    102
+   ],
+   "T": 176.42541585208127,
+   "Tstar": 284.915721907713,
+   "omega1": 0.011043932477104728,
+   "cubierta": false,
+   "tratada": false
+  },
+  {
+   "representante": 162,
+   "filas": [
+    162,
+    163
+   ],
+   "T": 178.14022614781592,
+   "Tstar": 350.8527799605752,
+   "omega1": 0.127489871368592,
+   "cubierta": false,
+   "tratada": false
+  },
+  {
+   "representante": 388,
+   "filas": [
+    388
+   ],
+   "T": 184.14630262097614,
+   "Tstar": 525.2008142259692,
+   "omega1": 0.166846876949227,
+   "cubierta": false,
+   "tratada": false
+  },
+  {
+   "representante": 110,
+   "filas": [
+    110
+   ],
+   "T": 184.87636950968454,
+   "Tstar": 294.199751295259,
+   "omega1": 0.15963472292786765,
+   "cubierta": false,
+   "tratada": false
+  },
+  {
+   "representante": 207,
+   "filas": [
+    207
+   ],
+   "T": 187.37980707785655,
+   "Tstar": 387.39274005015517,
+   "omega1": 0.12211995307006016,
+   "cubierta": false,
+   "tratada": false
+  },
+  {
+   "representante": 438,
+   "filas": [
+    438
+   ],
+   "T": 190.01418574258824,
+   "Tstar": 551.7207389884318,
+   "omega1": 0.029071651715381407,
+   "cubierta": false,
+   "tratada": false
+  },
+  {
+   "representante": 112,
+   "filas": [
+    112,
+    113
+   ],
+   "T": 193.357289748855,
+   "Tstar": 299.8000652467481,
+   "omega1": 0.23286962171747455,
+   "cubierta": false,
+   "tratada": false
+  },
+  {
+   "representante": 191,
+   "filas": [
+    191,
+    192
+   ],
+   "T": 195.10123957064664,
+   "Tstar": 378.7145416769411,
+   "omega1": 0.06872183434982301,
+   "cubierta": false,
+   "tratada": false
+  },
+  {
+   "representante": 193,
+   "filas": [
+    193,
+    194
+   ],
+   "T": 197.93827285181845,
+   "Tstar": 378.7165770879289,
+   "omega1": 0.028343013596654983,
+   "cubierta": false,
+   "tratada": false
+  },
+  {
+   "representante": 195,
+   "filas": [
+    195,
+    196
+   ],
+   "T": 199.11220089589287,
+   "Tstar": 378.71764077932886,
+   "omega1": 0.04758858908380654,
+   "cubierta": false,
+   "tratada": false
+  },
+  {
+   "representante": 219,
+   "filas": [
+    219,
+    220
+   ],
+   "T": 199.4409766076492,
+   "Tstar": 402.60843254395104,
+   "omega1": 0.06220946392888866,
+   "cubierta": false,
+   "tratada": false
+  },
+  {
+   "representante": 448,
+   "filas": [
+    448,
+    449
+   ],
+   "T": 199.89539955289152,
+   "Tstar": 560.76365070577,
+   "omega1": 0.024904526728973732,
+   "cubierta": false,
+   "tratada": false
+  },
+  {
+   "representante": 429,
+   "filas": [
+    429,
+    430
+   ],
+   "T": 206.12959847477364,
+   "Tstar": 549.577658018614,
+   "omega1": 0.07193702594069074,
+   "cubierta": false,
+   "tratada": false
+  },
+  {
+   "representante": 270,
+   "filas": [
+    270
+   ],
+   "T": 207.13728516635587,
+   "Tstar": 451.08764793922614,
+   "omega1": 0.06611891264626174,
+   "cubierta": false,
+   "tratada": false
+  },
+  {
+   "representante": 131,
+   "filas": [
+    131
+   ],
+   "T": 207.38899292794656,
+   "Tstar": 314.46034558094544,
+   "omega1": 0.015970564529826776,
+   "cubierta": false,
+   "tratada": false
+  },
+  {
+   "representante": 150,
+   "filas": [
+    150
+   ],
+   "T": 207.87232462669073,
+   "Tstar": 340.4468713307664,
+   "omega1": 0.021484679147242825,
+   "cubierta": false,
+   "tratada": false
+  },
+  {
+   "representante": 547,
+   "filas": [
+    547,
+    548
+   ],
+   "T": 208.64992053471798,
+   "Tstar": 621.3392409403667,
+   "omega1": 0.031537280311825594,
+   "cubierta": false,
+   "tratada": false
+  },
+  {
+   "representante": 516,
+   "filas": [
+    516,
+    517
+   ],
+   "T": 209.62281217474404,
+   "Tstar": 600.7487549904439,
+   "omega1": 0.017586827212545703,
+   "cubierta": false,
+   "tratada": false
+  },
+  {
+   "representante": 199,
+   "filas": [
+    199,
+    200
+   ],
+   "T": 218.07069450218265,
+   "Tstar": 378.73199599249443,
+   "omega1": 0.012501347037107154,
+   "cubierta": false,
+   "tratada": false
+  },
+  {
+   "representante": 317,
+   "filas": [
+    317,
+    318
+   ],
+   "T": 222.6542623883264,
+   "Tstar": 488.3984520957763,
+   "omega1": 0.03920944785850894,
+   "cubierta": false,
+   "tratada": false
+  },
+  {
+   "representante": 240,
+   "filas": [
+    240
+   ],
+   "T": 225.10206681775122,
+   "Tstar": 415.66108684688345,
+   "omega1": 0.12850925979324143,
+   "cubierta": false,
+   "tratada": false
+  },
+  {
+   "representante": 289,
+   "filas": [
+    289
+   ],
+   "T": 226.05504458150128,
+   "Tstar": 467.29725783379405,
+   "omega1": 0.0594463320259773,
+   "cubierta": false,
+   "tratada": false
+  },
+  {
+   "representante": 249,
+   "filas": [
+    249,
+    250
+   ],
+   "T": 227.16967418332743,
+   "Tstar": 424.8572883809472,
+   "omega1": 0.011643990161248159,
+   "cubierta": false,
+   "tratada": false
+  },
+  {
+   "representante": 392,
+   "filas": [
+    392
+   ],
+   "T": 236.61064910330862,
+   "Tstar": 532.2687593463033,
+   "omega1": 0.02548912730090005,
+   "cubierta": false,
+   "tratada": false
+  },
+  {
+   "representante": 746,
+   "filas": [
+    746
+   ],
+   "T": 239.98365914182872,
+   "Tstar": 710.3491973100046,
+   "omega1": 0.1303763054668153,
+   "cubierta": false,
+   "tratada": false
+  },
+  {
+   "representante": 852,
+   "filas": [
+    852
+   ],
+   "T": 243.07306052456136,
+   "Tstar": 751.337429857293,
+   "omega1": 0.12408236598721371,
+   "cubierta": false,
+   "tratada": false
+  },
+  {
+   "representante": 385,
+   "filas": [
+    385,
+    386
+   ],
+   "T": 244.28320597990785,
+   "Tstar": 523.7432849203572,
+   "omega1": 0.07484407869669929,
+   "cubierta": false,
+   "tratada": false
+  },
+  {
+   "representante": 210,
+   "filas": [
+    210,
+    211
+   ],
+   "T": 244.49227572046652,
+   "Tstar": 394.78993369291254,
+   "omega1": 0.050219656225908745,
+   "cubierta": false,
+   "tratada": false
+  },
+  {
+   "representante": 97,
+   "filas": [
+    97
+   ],
+   "T": 245.49124524936886,
+   "Tstar": 277.3418871784731,
+   "omega1": 0.09699370750273863,
+   "cubierta": false,
+   "tratada": false
+  },
+  {
+   "representante": 235,
+   "filas": [
+    235,
+    236
+   ],
+   "T": 246.47476620999527,
+   "Tstar": 411.49532534738665,
+   "omega1": 0.08495011353280821,
+   "cubierta": false,
+   "tratada": false
+  },
+  {
+   "representante": 323,
+   "filas": [
+    323,
+    324
+   ],
+   "T": 248.95226173612815,
+   "Tstar": 489.3555006138972,
+   "omega1": 0.12444275572541928,
+   "cubierta": false,
+   "tratada": false
+  },
+  {
+   "representante": 453,
+   "filas": [
+    453,
+    454
+   ],
+   "T": 249.0850201827562,
+   "Tstar": 562.4092832103745,
+   "omega1": 0.010956283762447295,
+   "cubierta": false,
+   "tratada": false
+  },
+  {
+   "representante": 267,
+   "filas": [
+    267
+   ],
+   "T": 249.3710736963459,
+   "Tstar": 450.45833066244535,
+   "omega1": 0.02093512763039549,
+   "cubierta": false,
+   "tratada": false
+  },
+  {
+   "representante": 224,
+   "filas": [
+    224,
+    225
+   ],
+   "T": 249.7445166967732,
+   "Tstar": 404.7368935743845,
+   "omega1": 0.1901234936244583,
+   "cubierta": false,
+   "tratada": false
+  },
+  {
+   "representante": 237,
+   "filas": [
+    237
+   ],
+   "T": 252.2054969601146,
+   "Tstar": 411.49559776990543,
+   "omega1": 0.02699596648110042,
+   "cubierta": false,
+   "tratada": false
+  },
+  {
+   "representante": 445,
+   "filas": [
+    445,
+    446
+   ],
+   "T": 254.14535123214606,
+   "Tstar": 558.806391946543,
+   "omega1": 0.2391078571369699,
+   "cubierta": false,
+   "tratada": false
+  },
+  {
+   "representante": 845,
+   "filas": [
+    845
+   ],
+   "T": 257.26554301459726,
+   "Tstar": 748.9649432970601,
+   "omega1": 0.05352920636628564,
+   "cubierta": false,
+   "tratada": false
+  },
+  {
+   "representante": 213,
+   "filas": [
+    213,
+    214
+   ],
+   "T": 258.4356234462831,
+   "Tstar": 397.804148466261,
+   "omega1": 0.04354676323283182,
+   "cubierta": false,
+   "tratada": false
+  },
+  {
+   "representante": 455,
+   "filas": [
+    455
+   ],
+   "T": 259.7049500108767,
+   "Tstar": 562.7710342392594,
+   "omega1": 0.25526256871170583,
+   "cubierta": false,
+   "tratada": false
+  },
+  {
+   "representante": 208,
+   "filas": [
+    208
+   ],
+   "T": 261.51282012051576,
+   "Tstar": 388.5521182103144,
+   "omega1": 0.010600717817986943,
+   "cubierta": false,
+   "tratada": false
+  },
+  {
+   "representante": 428,
+   "filas": [
+    428
+   ],
+   "T": 262.7820086517868,
+   "Tstar": 547.156563300903,
+   "omega1": 0.025160073005764737,
+   "cubierta": false,
+   "tratada": false
+  },
+  {
+   "representante": 239,
+   "filas": [
+    239
+   ],
+   "T": 263.82487263001025,
+   "Tstar": 414.6969556521453,
+   "omega1": 0.04680563149510554,
+   "cubierta": false,
+   "tratada": false
+  },
+  {
+   "representante": 348,
+   "filas": [
+    348,
+    349
+   ],
+   "T": 266.1284176545484,
+   "Tstar": 508.0196576920785,
+   "omega1": 0.16577612388966867,
+   "cubierta": false,
+   "tratada": false
+  },
+  {
+   "representante": 308,
+   "filas": [
+    308,
+    309
+   ],
+   "T": 267.6214539654993,
+   "Tstar": 480.315193084402,
+   "omega1": 0.26802690962186,
+   "cubierta": false,
+   "tratada": false
+  },
+  {
+   "representante": 876,
+   "filas": [
+    876,
+    877
+   ],
+   "T": 273.46171983601204,
+   "Tstar": 763.7450272447196,
+   "omega1": 0.05261662243929652,
+   "cubierta": false,
+   "tratada": false
+  },
+  {
+   "representante": 312,
+   "filas": [
+    312,
+    313
+   ],
+   "T": 274.3113382650594,
+   "Tstar": 480.32484715681926,
+   "omega1": 0.05076747254612748,
+   "cubierta": false,
+   "tratada": false
+  },
+  {
+   "representante": 290,
+   "filas": [
+    290,
+    291
+   ],
+   "T": 274.57435217490746,
+   "Tstar": 468.87146123579294,
+   "omega1": 0.02240822251259147,
+   "cubierta": false,
+   "tratada": false
+  },
+  {
+   "representante": 432,
+   "filas": [
+    432
+   ],
+   "T": 274.6583122021646,
+   "Tstar": 550.3944731844147,
+   "omega1": 0.017264286204874673,
+   "cubierta": false,
+   "tratada": false
+  },
+  {
+   "representante": 476,
+   "filas": [
+    476
+   ],
+   "T": 275.85400518420255,
+   "Tstar": 571.0968683054273,
+   "omega1": 0.11246548626777214,
+   "cubierta": false,
+   "tratada": false
+  },
+  {
+   "representante": 401,
+   "filas": [
+    401,
+    402
+   ],
+   "T": 276.55696567232087,
+   "Tstar": 535.7471052143931,
+   "omega1": 0.048626641672920384,
+   "cubierta": false,
+   "tratada": false
+  },
+  {
+   "representante": 488,
+   "filas": [
+    488
+   ],
+   "T": 278.8762622320539,
+   "Tstar": 587.0745494507412,
+   "omega1": 0.018582899083272198,
+   "cubierta": false,
+   "tratada": false
+  },
+  {
+   "representante": 403,
+   "filas": [
+    403,
+    404
+   ],
+   "T": 279.1342531877524,
+   "Tstar": 535.7487488565462,
+   "omega1": 0.030673268688257847,
+   "cubierta": false,
+   "tratada": false
+  },
+  {
+   "representante": 405,
+   "filas": [
+    405,
+    406
+   ],
+   "T": 280.6647016425778,
+   "Tstar": 535.7496824775936,
+   "omega1": 0.05464215301833931,
+   "cubierta": false,
+   "tratada": false
+  },
+  {
+   "representante": 542,
+   "filas": [
+    542,
+    543
+   ],
+   "T": 285.60785223033355,
+   "Tstar": 616.6283951024718,
+   "omega1": 0.03255372451543583,
+   "cubierta": false,
+   "tratada": false
+  },
+  {
+   "representante": 350,
+   "filas": [
+    350,
+    351
+   ],
+   "T": 285.8950898587344,
+   "Tstar": 508.04216808550694,
+   "omega1": 0.04246020975963863,
+   "cubierta": false,
+   "tratada": false
+  },
+  {
+   "representante": 352,
+   "filas": [
+    352,
+    353
+   ],
+   "T": 287.6244792309655,
+   "Tstar": 508.0423538179038,
+   "omega1": 0.07789328627540107,
+   "cubierta": false,
+   "tratada": false
+  },
+  {
+   "representante": 888,
+   "filas": [
+    888,
+    889
+   ],
+   "T": 290.1988358469342,
+   "Tstar": 769.5874449241218,
+   "omega1": 0.10773566950101275,
+   "cubierta": false,
+   "tratada": false
+  },
+  {
+   "representante": 283,
+   "filas": [
+    283
+   ],
+   "T": 291.7877183260403,
+   "Tstar": 459.9065745364551,
+   "omega1": 0.1134671379159781,
+   "cubierta": false,
+   "tratada": false
+  },
+  {
+   "representante": 610,
+   "filas": [
+    610,
+    611
+   ],
+   "T": 294.5736618978388,
+   "Tstar": 651.1979016534796,
+   "omega1": 0.0401311363632564,
+   "cubierta": false,
+   "tratada": false
+  },
+  {
+   "representante": 612,
+   "filas": [
+    612
+   ],
+   "T": 295.50643835495185,
+   "Tstar": 651.9885397578417,
+   "omega1": 0.02530464138575914,
+   "cubierta": false,
+   "tratada": false
+  },
+  {
+   "representante": 578,
+   "filas": [
+    578,
+    579
+   ],
+   "T": 296.8750947184226,
+   "Tstar": 631.4570703921039,
+   "omega1": 0.06734981444651027,
+   "cubierta": false,
+   "tratada": false
+  },
+  {
+   "representante": 426,
+   "filas": [
+    426
+   ],
+   "T": 302.25633321405013,
+   "Tstar": 544.9866456165101,
+   "omega1": 0.024996377348404417,
+   "cubierta": false,
+   "tratada": false
+  },
+  {
+   "representante": 328,
+   "filas": [
+    328
+   ],
+   "T": 309.3888876290258,
+   "Tstar": 497.17185976775016,
+   "omega1": 0.06433527431570682,
+   "cubierta": false,
+   "tratada": false
+  },
+  {
+   "representante": 330,
+   "filas": [
+    330,
+    331
+   ],
+   "T": 309.73179427257884,
+   "Tstar": 497.20956728127305,
+   "omega1": 0.03757445569054396,
+   "cubierta": false,
+   "tratada": false
+  },
+  {
+   "representante": 411,
+   "filas": [
+    411,
+    412
+   ],
+   "T": 309.9527507311867,
+   "Tstar": 535.7697893866358,
+   "omega1": 0.030624602753839224,
+   "cubierta": false,
+   "tratada": false
+  },
+  {
+   "representante": 546,
+   "filas": [
+    546
+   ],
+   "T": 309.99263191364884,
+   "Tstar": 618.479039213847,
+   "omega1": 0.3152493180602187,
+   "cubierta": false,
+   "tratada": false
+  },
+  {
+   "representante": 507,
+   "filas": [
+    507
+   ],
+   "T": 311.5853334525465,
+   "Tstar": 600.3986334960689,
+   "omega1": 0.20184330150149926,
+   "cubierta": false,
+   "tratada": false
+  },
+  {
+   "representante": 607,
+   "filas": [
+    607
+   ],
+   "T": 315.0326172054609,
+   "Tstar": 651.0156914979415,
+   "omega1": 0.05172003990258887,
+   "cubierta": false,
+   "tratada": false
+  },
+  {
+   "representante": 482,
+   "filas": [
+    482,
+    483
+   ],
+   "T": 315.3342660474718,
+   "Tstar": 572.7029549821661,
+   "omega1": 0.012120278771506076,
+   "cubierta": false,
+   "tratada": false
+  },
+  {
+   "representante": 697,
+   "filas": [
+    697
+   ],
+   "T": 315.43894151234565,
+   "Tstar": 691.8877441107975,
+   "omega1": 0.0437100675860848,
+   "cubierta": false,
+   "tratada": false
+  },
+  {
+   "representante": 501,
+   "filas": [
+    501,
+    502
+   ],
+   "T": 319.6613170954364,
+   "Tstar": 597.5719024962506,
+   "omega1": 0.05819056952117333,
+   "cubierta": false,
+   "tratada": false
+  },
+  {
+   "representante": 671,
+   "filas": [
+    671
+   ],
+   "T": 322.80024712049743,
+   "Tstar": 674.8353278961519,
+   "omega1": 0.04924200118911757,
+   "cubierta": false,
+   "tratada": false
+  },
+  {
+   "representante": 655,
+   "filas": [
+    655
+   ],
+   "T": 323.34946232016375,
+   "Tstar": 670.4856713116968,
+   "omega1": 0.2790336696159173,
+   "cubierta": false,
+   "tratada": false
+  },
+  {
+   "representante": 436,
+   "filas": [
+    436,
+    437
+   ],
+   "T": 324.9443751728048,
+   "Tstar": 551.6209295190024,
+   "omega1": 0.037570337101602916,
+   "cubierta": false,
+   "tratada": false
+  },
+  {
+   "representante": 390,
+   "filas": [
+    390
+   ],
+   "T": 326.655294473715,
+   "Tstar": 526.9817439133727,
+   "omega1": 0.01678827577780406,
+   "cubierta": false,
+   "tratada": false
+  },
+  {
+   "representante": 377,
+   "filas": [
+    377
+   ],
+   "T": 328.1169352386034,
+   "Tstar": 516.0622781396738,
+   "omega1": 0.09408528204674241,
+   "cubierta": false,
+   "tratada": false
+  },
+  {
+   "representante": 510,
+   "filas": [
+    510,
+    511
+   ],
+   "T": 333.9971901441222,
+   "Tstar": 600.4259989599644,
+   "omega1": 0.07696792806850433,
+   "cubierta": false,
+   "tratada": false
+  },
+  {
+   "representante": 783,
+   "filas": [
+    783,
+    784
+   ],
+   "T": 338.3375910144872,
+   "Tstar": 724.3428960734294,
+   "omega1": 0.1329439005381715,
+   "cubierta": false,
+   "tratada": false
+  },
+  {
+   "representante": 160,
+   "filas": [
+    160,
+    161
+   ],
+   "T": 339.0554153252629,
+   "Tstar": 350.7495749640346,
+   "omega1": 0.15052295158769866,
+   "cubierta": false,
+   "tratada": false
+  },
+  {
+   "representante": 717,
+   "filas": [
+    717
+   ],
+   "T": 342.0970132441982,
+   "Tstar": 694.0959012407561,
+   "omega1": 0.04768051924189977,
+   "cubierta": false,
+   "tratada": false
+  },
+  {
+   "representante": 489,
+   "filas": [
+    489,
+    490
+   ],
+   "T": 342.70812282072757,
+   "Tstar": 588.390950213775,
+   "omega1": 0.05747950787418863,
+   "cubierta": false,
+   "tratada": false
+  },
+  {
+   "representante": 684,
+   "filas": [
+    684,
+    685
+   ],
+   "T": 342.959553820658,
+   "Tstar": 683.1394760599588,
+   "omega1": 0.1604284190782676,
+   "cubierta": false,
+   "tratada": false
+  },
+  {
+   "representante": 686,
+   "filas": [
+    686,
+    687
+   ],
+   "T": 342.9996737865445,
+   "Tstar": 683.1394768537531,
+   "omega1": 0.18148861052609408,
+   "cubierta": false,
+   "tratada": false
+  },
+  {
+   "representante": 581,
+   "filas": [
+    581,
+    582
+   ],
+   "T": 345.1274118301309,
+   "Tstar": 634.3091632718939,
+   "omega1": 0.019476797532845477,
+   "cubierta": false,
+   "tratada": false
+  },
+  {
+   "representante": 151,
+   "filas": [
+    151
+   ],
+   "T": 346.50591589437744,
+   "Tstar": 341.32547929690327,
+   "omega1": 0.014834813359014373,
+   "cubierta": false,
+   "tratada": false
+  },
+  {
+   "representante": 642,
+   "filas": [
+    642,
+    643
+   ],
+   "T": 346.5659567759825,
+   "Tstar": 665.0512789851746,
+   "omega1": 0.12846182607521567,
+   "cubierta": false,
+   "tratada": false
+  },
+  {
+   "representante": 590,
+   "filas": [
+    590,
+    591
+   ],
+   "T": 346.9954261458261,
+   "Tstar": 637.3550656066633,
+   "omega1": 0.023546300134903043,
+   "cubierta": false,
+   "tratada": false
+  },
+  {
+   "representante": 452,
+   "filas": [
+    451,
+    452
+   ],
+   "T": 348.64151857951447,
+   "Tstar": 561.6025359349492,
+   "omega1": 0.2155026048746291,
+   "cubierta": false,
+   "tratada": false
+  },
+  {
+   "representante": 825,
+   "filas": [
+    825,
+    826
+   ],
+   "T": 349.2656791460652,
+   "Tstar": 739.1708782302202,
+   "omega1": 0.08332273694115372,
+   "cubierta": false,
+   "tratada": false
+  },
+  {
+   "representante": 701,
+   "filas": [
+    701,
+    702
+   ],
+   "T": 355.6028673793332,
+   "Tstar": 692.7785515099409,
+   "omega1": 0.013833627720840066,
+   "cubierta": false,
+   "tratada": false
+  },
+  {
+   "representante": 723,
+   "filas": [
+    723,
+    724
+   ],
+   "T": 356.3184343474021,
+   "Tstar": 701.7055633125447,
+   "omega1": 0.09313366975400819,
+   "cubierta": false,
+   "tratada": false
+  },
+  {
+   "representante": 780,
+   "filas": [
+    780
+   ],
+   "T": 357.79298727891813,
+   "Tstar": 721.7333248649586,
+   "omega1": 0.06748373469489302,
+   "cubierta": false,
+   "tratada": false
+  },
+  {
+   "representante": 918,
+   "filas": [
+    918
+   ],
+   "T": 361.7669103441376,
+   "Tstar": 778.5404211549189,
+   "omega1": 0.016721207868248975,
+   "cubierta": false,
+   "tratada": false
+  },
+  {
+   "representante": 688,
+   "filas": [
+    688,
+    689
+   ],
+   "T": 362.95131140120014,
+   "Tstar": 683.4794572371997,
+   "omega1": 0.10810458464923621,
+   "cubierta": false,
+   "tratada": false
+  },
+  {
+   "representante": 705,
+   "filas": [
+    705,
+    706
+   ],
+   "T": 363.4235167256496,
+   "Tstar": 692.7827150791923,
+   "omega1": 0.010522058048006537,
+   "cubierta": false,
+   "tratada": false
+  },
+  {
+   "representante": 857,
+   "filas": [
+    857
+   ],
+   "T": 364.149324402476,
+   "Tstar": 754.8006317982712,
+   "omega1": 0.12109052599885896,
+   "cubierta": false,
+   "tratada": false
+  },
+  {
+   "representante": 896,
+   "filas": [
+    896
+   ],
+   "T": 371.73750109688837,
+   "Tstar": 770.8291887757622,
+   "omega1": 0.012852849605217924,
+   "cubierta": false,
+   "tratada": false
+  },
+  {
+   "representante": 802,
+   "filas": [
+    802
+   ],
+   "T": 373.39651406284963,
+   "Tstar": 729.6930026354738,
+   "omega1": 0.03316108393307896,
+   "cubierta": false,
+   "tratada": false
+  },
+  {
+   "representante": 916,
+   "filas": [
+    916,
+    917
+   ],
+   "T": 373.9261457663929,
+   "Tstar": 778.2000693190322,
+   "omega1": 0.1890704675509799,
+   "cubierta": false,
+   "tratada": false
+  },
+  {
+   "representante": 836,
+   "filas": [
+    836
+   ],
+   "T": 376.21638797208766,
+   "Tstar": 747.798719057118,
+   "omega1": 0.06942207251104408,
+   "cubierta": false,
+   "tratada": false
+  },
+  {
+   "representante": 803,
+   "filas": [
+    803
+   ],
+   "T": 376.92951582629075,
+   "Tstar": 729.6975862051786,
+   "omega1": 0.04356901895251776,
+   "cubierta": false,
+   "tratada": false
+  },
+  {
+   "representante": 498,
+   "filas": [
+    498
+   ],
+   "T": 388.178705811026,
+   "Tstar": 596.7060961944126,
+   "omega1": 0.017038021106475027,
+   "cubierta": false,
+   "tratada": false
+  },
+  {
+   "representante": 644,
+   "filas": [
+    644,
+    645
+   ],
+   "T": 389.23891797025095,
+   "Tstar": 665.0909105538856,
+   "omega1": 0.012518765139830303,
+   "cubierta": false,
+   "tratada": false
+  },
+  {
+   "representante": 557,
+   "filas": [
+    557
+   ],
+   "T": 389.6023461118647,
+   "Tstar": 626.0332741831826,
+   "omega1": 0.09261716161716405,
+   "cubierta": false,
+   "tratada": false
+  },
+  {
+   "representante": 862,
+   "filas": [
+    862,
+    863
+   ],
+   "T": 391.272107219384,
+   "Tstar": 757.4299954736016,
+   "omega1": 0.07086903521703367,
+   "cubierta": false,
+   "tratada": false
+  },
+  {
+   "representante": 805,
+   "filas": [
+    805,
+    806
+   ],
+   "T": 398.7379135069085,
+   "Tstar": 729.7363150366303,
+   "omega1": 0.22769659857554608,
+   "cubierta": false,
+   "tratada": false
+  },
+  {
+   "representante": 674,
+   "filas": [
+    674,
+    675
+   ],
+   "T": 400.0852586351971,
+   "Tstar": 677.7593671874224,
+   "omega1": 0.21391207101168444,
+   "cubierta": false,
+   "tratada": false
+  },
+  {
+   "representante": 635,
+   "filas": [
+    635
+   ],
+   "T": 406.0877684304903,
+   "Tstar": 662.5987102856348,
+   "omega1": 0.127808814944261,
+   "cubierta": false,
+   "tratada": false
+  },
+  {
+   "representante": 634,
+   "filas": [
+    634
+   ],
+   "T": 411.741724489106,
+   "Tstar": 662.3060558227979,
+   "omega1": 0.03495033442878154,
+   "cubierta": false,
+   "tratada": false
+  },
+  {
+   "representante": 935,
+   "filas": [
+    935
+   ],
+   "T": 412.1055429403742,
+   "Tstar": 785.1641950441036,
+   "omega1": 0.025592244620790794,
+   "cubierta": false,
+   "tratada": false
+  },
+  {
+   "representante": 619,
+   "filas": [
+    618,
+    619
+   ],
+   "T": 415.3053357844101,
+   "Tstar": 653.5504535339109,
+   "omega1": 0.011672700675889568,
+   "cubierta": false,
+   "tratada": false
+  },
+  {
+   "representante": 606,
+   "filas": [
+    606
+   ],
+   "T": 417.3504676435903,
+   "Tstar": 648.7435385032261,
+   "omega1": 0.11887817232614525,
+   "cubierta": false,
+   "tratada": false
+  },
+  {
+   "representante": 808,
+   "filas": [
+    808
+   ],
+   "T": 418.47464332396754,
+   "Tstar": 729.7416906681455,
+   "omega1": 0.10672883423980725,
+   "cubierta": false,
+   "tratada": false
+  },
+  {
+   "representante": 605,
+   "filas": [
+    605
+   ],
+   "T": 425.8614481040559,
+   "Tstar": 648.7424474561651,
+   "omega1": 0.06608744813722872,
+   "cubierta": false,
+   "tratada": false
+  },
+  {
+   "representante": 926,
+   "filas": [
+    926,
+    927
+   ],
+   "T": 427.396027104425,
+   "Tstar": 785.0558662573644,
+   "omega1": 0.12089504004907976,
+   "cubierta": false,
+   "tratada": false
+  },
+  {
+   "representante": 811,
+   "filas": [
+    811
+   ],
+   "T": 429.1412414625443,
+   "Tstar": 729.7522049042369,
+   "omega1": 0.022355125718121743,
+   "cubierta": false,
+   "tratada": false
+  },
+  {
+   "representante": 576,
+   "filas": [
+    576
+   ],
+   "T": 431.5277308744557,
+   "Tstar": 630.2404207176245,
+   "omega1": 0.012577340495407915,
+   "cubierta": false,
+   "tratada": false
+  },
+  {
+   "representante": 261,
+   "filas": [
+    261,
+    262
+   ],
+   "T": 432.6509718081188,
+   "Tstar": 443.3680439501575,
+   "omega1": 0.07873668379366654,
+   "cubierta": false,
+   "tratada": false
+  },
+  {
+   "representante": 212,
+   "filas": [
+    212
+   ],
+   "T": 436.6830144878166,
+   "Tstar": 396.8200718832335,
+   "omega1": 0.23508598302114828,
+   "cubierta": false,
+   "tratada": false
+  },
+  {
+   "representante": 742,
+   "filas": [
+    742
+   ],
+   "T": 438.2272294241421,
+   "Tstar": 707.903334167395,
+   "omega1": 0.3240679628795134,
+   "cubierta": false,
+   "tratada": false
+  },
+  {
+   "representante": 745,
+   "filas": [
+    745
+   ],
+   "T": 441.32171725201454,
+   "Tstar": 708.9267187033854,
+   "omega1": 0.07537503641242324,
+   "cubierta": false,
+   "tratada": false
+  },
+  {
+   "representante": 970,
+   "filas": [
+    970,
+    971
+   ],
+   "T": 442.88010469335484,
+   "Tstar": 799.7676946196652,
+   "omega1": 0.010139317964972574,
+   "cubierta": false,
+   "tratada": false
+  },
+  {
+   "representante": 832,
+   "filas": [
+    831,
+    832
+   ],
+   "T": 445.6910721527469,
+   "Tstar": 745.176314089047,
+   "omega1": 0.022050535844260553,
+   "cubierta": false,
+   "tratada": false
+  },
+  {
+   "representante": 954,
+   "filas": [
+    954,
+    955
+   ],
+   "T": 449.03456214628415,
+   "Tstar": 794.3906297731469,
+   "omega1": 0.22792552334627433,
+   "cubierta": false,
+   "tratada": false
+  },
+  {
+   "representante": 904,
+   "filas": [
+    904,
+    905
+   ],
+   "T": 459.40261799244223,
+   "Tstar": 774.5805662739502,
+   "omega1": 0.08697641316346288,
+   "cubierta": false,
+   "tratada": false
+  },
+  {
+   "representante": 849,
+   "filas": [
+    848,
+    849
+   ],
+   "T": 459.7276838653604,
+   "Tstar": 750.3770709265825,
+   "omega1": 0.02226690819184921,
+   "cubierta": false,
+   "tratada": false
+  },
+  {
+   "representante": 300,
+   "filas": [
+    300
+   ],
+   "T": 462.7914505718033,
+   "Tstar": 471.09832209416004,
+   "omega1": 0.04551621016894182,
+   "cubierta": false,
+   "tratada": false
+  },
+  {
+   "representante": 958,
+   "filas": [
+    958,
+    959
+   ],
+   "T": 462.8490318258143,
+   "Tstar": 794.4079510993269,
+   "omega1": 0.04069203956712643,
+   "cubierta": false,
+   "tratada": false
+  },
+  {
+   "representante": 875,
+   "filas": [
+    875
+   ],
+   "T": 466.3674708995357,
+   "Tstar": 763.027465507449,
+   "omega1": 0.025157440369967275,
+   "cubierta": false,
+   "tratada": false
+  },
+  {
+   "representante": 903,
+   "filas": [
+    903
+   ],
+   "T": 473.32032737671653,
+   "Tstar": 773.0045279636844,
+   "omega1": 0.0314919924401509,
+   "cubierta": false,
+   "tratada": false
+  },
+  {
+   "representante": 815,
+   "filas": [
+    815,
+    816
+   ],
+   "T": 487.26534226547807,
+   "Tstar": 734.3191576492522,
+   "omega1": 0.2020545332720655,
+   "cubierta": false,
+   "tratada": false
+  },
+  {
+   "representante": 859,
+   "filas": [
+    859
+   ],
+   "T": 491.3041509707536,
+   "Tstar": 757.269538889847,
+   "omega1": 0.02855724542861922,
+   "cubierta": false,
+   "tratada": false
+  },
+  {
+   "representante": 321,
+   "filas": [
+    321
+   ],
+   "T": 493.8626159741069,
+   "Tstar": 488.95531007749594,
+   "omega1": 0.09518879484575812,
+   "cubierta": false,
+   "tratada": false
+  },
+  {
+   "representante": 732,
+   "filas": [
+    732,
+    733
+   ],
+   "T": 497.0879077073192,
+   "Tstar": 703.6436228622459,
+   "omega1": 0.013597808420574517,
+   "cubierta": false,
+   "tratada": false
+  },
+  {
+   "representante": 856,
+   "filas": [
+    856
+   ],
+   "T": 512.0713321499547,
+   "Tstar": 752.8241402992052,
+   "omega1": 0.19606434436393644,
+   "cubierta": false,
+   "tratada": false
+  },
+  {
+   "representante": 960,
+   "filas": [
+    960,
+    961
+   ],
+   "T": 516.6165141409764,
+   "Tstar": 795.6096674600146,
+   "omega1": 0.06655385446319383,
+   "cubierta": false,
+   "tratada": false
+  },
+  {
+   "representante": 945,
+   "filas": [
+    945
+   ],
+   "T": 523.0100449598497,
+   "Tstar": 786.3580631545597,
+   "omega1": 0.10618095521746022,
+   "cubierta": false,
+   "tratada": false
+  },
+  {
+   "representante": 441,
+   "filas": [
+    441,
+    442
+   ],
+   "T": 547.0801013142138,
+   "Tstar": 553.3350502822043,
+   "omega1": 0.2497219264294743,
+   "cubierta": false,
+   "tratada": false
+  },
+  {
+   "representante": 443,
+   "filas": [
+    443,
+    444
+   ],
+   "T": 563.61977599648,
+   "Tstar": 553.3351186880446,
+   "omega1": 0.028141232573487884,
+   "cubierta": false,
+   "tratada": false
+  },
+  {
+   "representante": 486,
+   "filas": [
+    486,
+    487
+   ],
+   "T": 573.3165981035772,
+   "Tstar": 581.6100694195785,
+   "omega1": 0.022245697053319483,
+   "cubierta": false,
+   "tratada": false
+  },
+  {
+   "representante": 728,
+   "filas": [
+    728,
+    729
+   ],
+   "T": 573.7566439915097,
+   "Tstar": 702.0184239552141,
+   "omega1": 0.04461948511419354,
+   "cubierta": false,
+   "tratada": false
+  },
+  {
+   "representante": 508,
+   "filas": [
+    508
+   ],
+   "T": 587.0542248094133,
+   "Tstar": 600.4012086177778,
+   "omega1": 0.1884171569112882,
+   "cubierta": false,
+   "tratada": false
+  },
+  {
+   "representante": 624,
+   "filas": [
+    624
+   ],
+   "T": 650.540391375563,
+   "Tstar": 655.4263874560614,
+   "omega1": 0.02182266081528279,
+   "cubierta": false,
+   "tratada": false
+  },
+  {
+   "representante": 544,
+   "filas": [
+    544,
+    545
+   ],
+   "T": 654.069543784211,
+   "Tstar": 618.2636958002256,
+   "omega1": 0.18074691624321026,
+   "cubierta": false,
+   "tratada": false
+  },
+  {
+   "representante": 909,
+   "filas": [
+    908,
+    909
+   ],
+   "T": 700.847987162998,
+   "Tstar": 775.8652673027543,
+   "omega1": 0.054887074668341015,
+   "cubierta": false,
+   "tratada": false
+  },
+  {
+   "representante": 804,
+   "filas": [
+    804
+   ],
+   "T": 723.5588864023987,
+   "Tstar": 729.7008994985292,
+   "omega1": 0.21555588595433048,
+   "cubierta": false,
+   "tratada": false
+  },
+  {
+   "representante": 864,
+   "filas": [
+    864,
+    865
+   ],
+   "T": 737.3720431309513,
+   "Tstar": 757.4342845614709,
+   "omega1": 0.039170275535555084,
+   "cubierta": false,
+   "tratada": false
+  },
+  {
+   "representante": 665,
+   "filas": [
+    664,
+    665
+   ],
+   "T": 755.8471877140998,
+   "Tstar": 673.2149697450265,
+   "omega1": 0.20548036953782198,
+   "cubierta": false,
+   "tratada": false
+  },
+  {
+   "representante": 698,
+   "filas": [
+    698
+   ],
+   "T": 771.3997411047759,
+   "Tstar": 692.0779858575515,
+   "omega1": 0.08964740475035012,
+   "cubierta": false,
+   "tratada": false
+  },
+  {
+   "representante": 929,
+   "filas": [
+    929
+   ],
+   "T": 796.9201082430436,
+   "Tstar": 785.1618163653264,
+   "omega1": 0.013216464447643529,
+   "cubierta": false,
+   "tratada": false
+  },
+  {
+   "representante": 879,
+   "filas": [
+    879
+   ],
+   "T": 857.6389065993615,
+   "Tstar": 765.3433129854594,
+   "omega1": 0.13005995352294888,
+   "cubierta": false,
+   "tratada": false
+  }
+ ]
+}

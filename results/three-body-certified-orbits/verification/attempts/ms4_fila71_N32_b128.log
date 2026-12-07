@@ -1,0 +1,20 @@
+modo mpfr disparo multiple (128 bits), orden 30, N = 32; fila 71: vx=0.28119838988060175 vy=0.51898903513571415 T=126.35092154044013
+  dimension 375; max|F(U0)| (cota superior) = 8.400846702304101e-34
+rho=2.28374e-28 ratio=0.111918
+modo mpfr disparo multiple (128 bits), orden 30, N = 32; fila 71: vx=0.28119838988060175 vy=0.51898903513571415 T=126.35092154044013
+  dimension 375; max|F(U0)| (cota superior) = 8.400846702304101e-34
+  |C| = 135922.99703129765; rho estimado = 2.2837365227553342e-28
+  rho=2.2837365227553342e-28: max|K-U0|/rho = 0.11191793226326394  -> K en int(X)
+  producto de D: directo ancho 3.2460260758866084e+21; punto medio + error: err = 4.8965011902377686e-15
+  ancho max de D (producto de 32 tramos) = 4498260.1268979022
+  bloques nulos contienen 0: si  (max |.| = 55628794367379.422)
+existencia=1 estabilidad=0  (no se cumple con certeza Delta>0, P(2)>0, P(-2)>0, |s1/2|<2)
+T in [126.35092154044011, 126.35092154044013]
+T1 in [0, 0]
+T2 in [0, 0]
+omega1 in [0, 0]
+omega2 in [0, 0]
+catalogo en encierros (vx,vy,T,w1,w2): 11100
+exito (codigo 0) = 0
+cpu=2098.9478789999998 s  wall=2104.9753292820001 s  maxrss=102792 kB
+EXIT 1

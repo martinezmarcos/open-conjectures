@@ -1,0 +1,12 @@
+reciprocidad: q3 + s1 = 5.73e-26; q4 - 1 = 9.67e-26
+T1 = 1.948934381165271249766804351003
+T2 = -0.344230763652199373939122800408
+q(1) = 0.119710  (distinto de 0: la multiplicidad de 1 es exactamente 8)
+reciprocidad: q3 + s1 = 1.98e-25; q4 - 1 = 4.27e-25
+T1 = 1.866604019945488112321969943363
+T2 = 0.418426255474551744228685208061
+q(1) = 0.210976  (distinto de 0: la multiplicidad de 1 es exactamente 8)
+reciprocidad: q3 + s1 = -3.95e-23; q4 - 1 = -4.63e-23
+T1 = 1.982982974179539637817382665474
+T2 = -1.840927291070384960363314224890
+q(1) = 0.065361  (distinto de 0: la multiplicidad de 1 es exactamente 8)

@@ -1,0 +1,20 @@
+modo mpfr (128 bits), orden 30; fila 2: vx=0.46444517281806669 vy=0.39606001465281476 T=14.894305175042124
+  Newton(double) it 0: |F|=2.9464040815517171e-13 |du|=2.0818195914219111e-13 |DF^-1|=14.055680665911092
+  max|F(u0)| (cota superior) = 2.4326811388037187e-22
+  rho inicial = 6.8385978498020018e-21
+  rho=6.8385978498020018e-21: max|K-u0|/rho = 5898.6362249725726  -> falla
+  rho=1.0941756559683203e-19: max|K-u0|/rho = 5413.7213210870996  -> falla
+  rho=1.7506810495493125e-18: max|K-u0|/rho = 5413.7114643669274  -> falla
+  rho=2.8010896792788999e-17: max|K-u0|/rho = 6605.2350413722788  -> falla
+  rho=4.4817434868462399e-16: max|K-u0|/rho = 4351.9794260151302  -> falla
+  rho=7.1707895789539838e-15: max|K-u0|/rho = 13423.108262104668  -> falla
+  rho=1.1473263326326374e-13: max|K-u0|/rho = 365.52037468804366  -> falla
+  rho=1.8357221322122199e-12: max|K-u0|/rho = 1369.672943174686  -> falla
+  rho=2.9371554115395518e-11: max|K-u0|/rho = 252029.07761648417  -> falla
+  rho=4.6994486584632828e-10: max|K-u0|/rho = 130668182.56106216  -> falla
+  rho=7.5191178535412526e-09: excepcion: Interval error:  sqrt(x): Interval x must be nonnegative. 
+
+   left=-0.0241284  right=-0.0241284
+existencia=0 estabilidad=0  (Krawczyk no cerro para ningun rho en [rho_min, rho_max])
+cpu=133.897 s  wall=134.724 s  maxrss=63216 kB
+EXIT 1

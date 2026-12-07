@@ -1,0 +1,22 @@
+{
+ "fila": 15,
+ "comando": "bin/certify_mp data/ics_971_100.txt data/res_eig_angles.txt 15 resultados/lote/fila15_mpfr128.json 30 1e-40 1e-8 128 c1=mp mem=ligera",
+ "capd_version": "6.1.0 (git 37057e5)",
+ "aritmetica": "mpfr", "bits": 128, "C1_en_double": false,
+ "memoria_ligera": true,
+ "orden_taylor": 30,
+ "catalogo": {"vx": "0.3960494650558211869165880058017614142141379726856943082917643761334871748268312250047143193754270029e0", "vy": "0.3529413930159274974790154516929885867017032911725859552521368625358513899636650371855883553940420256e0", "T": "0.4613407355222726306980472596711816938565592225613696425685846894411198743545784040297484941265955322e2", "omega_a": "0.436094328140120998160207435472104699624e0", "omega_b": "0.2077640370148466958628110382095241982687e-1"},
+ "existencia_certificada": false,
+ "estabilidad_lineal_certificada": false,
+ "version_fuente": 3,
+ "criterio_v3": {"catalogo_en_encierros": false, "s3_interseca_s1": true, "s3_contiene_s1": true, "det_contiene_1": false},
+ "exito_codigo_0": false,
+ "motivo_fallo": "Krawczyk no cerro para ningun rho en [rho_min, rho_max]",
+ "newton_double_residuo": 2.498415959712454e-10,
+ "max_abs_F_u0": 6.8792136252123382e-08,
+ "cpu_s_krawczyk": 586.45363000000009,
+ "cpu_s": 586.45363500000008,
+ "wall_s": 591.57504982800003,
+ "max_rss_kb": 16196,
+ "log": "modo mpfr (128 bits), orden 30; fila 15: vx=0.39604946505582117 vy=0.35294139301592747 T=46.134073552227264\n  Newton(double) it 0: |F|=2.498415959712454e-10 |du|=6.1664599432670619e-11 |DF^-1|=139.54391612110436\n  max|F(u0)| (cota superior) = 6.8792136252123382e-08\n  rho inicial = 1.9199048181915777e-05\n"
+}

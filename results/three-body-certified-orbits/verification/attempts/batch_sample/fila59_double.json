@@ -1,0 +1,21 @@
+{
+ "fila": 59,
+ "comando": "bin/certify data/ics_971_100.txt data/res_eig_angles.txt 59 resultados/lote/fila59_double.json 20",
+ "capd_version": "6.1.0 (git 37057e5)",
+ "aritmetica": "double", "bits": 53, "C1_en_double": true,
+ "orden_taylor": 20,
+ "catalogo": {"vx": "0.4942684807869466016983349292374156751708499497915084806462815672458063565503654019287476802591994561e0", "vy": "0.2201949355190671326932368684365822996047191089398364715362392537811300534410981518937423229648158602e0", "T": "0.9863533407308526687798389064624207556485395176375287295873036435358726014319659537242161163477604053e2", "omega_a": "0.1998475131893092543416401080695678910555e0", "omega_b": "0.1350824299936648332408717191418679065071e0"},
+ "existencia_certificada": false,
+ "estabilidad_lineal_certificada": false,
+ "version_fuente": 4,
+ "criterio_v3": {"catalogo_en_encierros": false, "s3_interseca_s1": true, "s3_contiene_s1": true, "det_contiene_1": false},
+ "exito_codigo_0": false,
+ "motivo_fallo": "integracion puntual falla en t~1.65084 (tau ~ 1.65084): High Order Enclosure Error: minimal time step reached. Cannot integrate. the set: {[-1.06347, -1.063",
+ "newton_double_residuo": 1.2297500916210253e+33,
+ "max_abs_F_u0": 0,
+ "cpu_s_krawczyk": 0.38185900000000006,
+ "cpu_s": 0.38186600000000004,
+ "wall_s": 0.38463697000000002,
+ "max_rss_kb": 16196,
+ "log": "modo double (53 bits), orden 20; fila 59: vx=0.49426848078694663 vy=0.22019493551906713 T=98.635334073085261\n  Newton(double) it 0: |F|=5.0378130686099373e+41 |du|=47.666822342710176 |DF^-1|=1.0100489661140858e-23\n  Newton(double) it 1: |F|=3.9023836727644786e+31 |du|=0.00093851985751293747 |DF^-1|=6.881369615678529e-18\n  Newton(double) it 2: |F|=1.945479899913481e+41 |du|=3.9321644647123148e-07 |DF^-1|=5.1021062666115066e-22\n  Newton(double) it 3: |F|=2.5717333666307733e+36 |du|=7.7225319500395914e-05 |DF^-1|=4.2108870327709923e-19\n  Newton(double) it 4: |F|=2.3980026267913722e+35 |du|=9.5860055309615876e-05 |DF^-1|=1.9739676524787573e-18\n  Newton(double) it 5: |F|=2.5667425007716284e+34 |du|=0.00011291966488707225 |DF^-1|=8.5685886535458043e-18\n  Newton(double) it 6: |F|=6.4600567951659308e+33 |du|=9.6902321787772143e-05 |DF^-1|=1.9915136763150487e-17\n  Newton(double) it 7: |F|=1.2297500916210253e+33 |du|=0.0001427229842514599 |DF^-1|=1.9434301692457369e-16\n  integracion puntual falla en t~1.65084 (tau ~ 1.65084): High Order Enclosure Error: minimal time step reached. Cannot integrate. the set: {[-1.06347, -1.063\n  rho inicial = 1e-13\n"
+}

@@ -1,0 +1,18 @@
+modo mpfr (128 bits), orden 30; fila 13: vx=0.47635276422315942 vy=0.37894344972637217 T=53.471491431130893
+  Newton(double) it 0: |F|=9.0202156676777748e-11 |du|=1.4608317304966358e-10 |DF^-1|=152.67212936696248
+  max|F(u0)| (cota superior) = 1.1070448224399978e-16
+  rho inicial = 3.3802978069317074e-14
+  rho=3.3802978069317074e-14: excepcion: High Order Enclosure Error: minimal time step reached. Cannot integrate.
+the set: {[-3.05435e-1,1.19033e-2],[-1.26349,-5
+  rho=5.4084764910907319e-13: excepcion: Interval error: MpInterval Function sqrt(x) - domain error
+   left=-8.23140e67  right=8.23141e67
+  rho=8.653562385745171e-12: excepcion: Interval error: MpInterval Function sqrt(x) - domain error
+   left=-3.76280e4  right=3.80797e4
+  rho=1.3845699817192274e-10: excepcion: Interval error: MpInterval Function sqrt(x) - domain error
+   left=-4.20900e49  right=4.20901e49
+  rho=2.2153119707507638e-09: excepcion: Interval error: MpInterval Function sqrt(x) - domain error
+   left=-6.63394e-4  right=1.07496e-3
+existencia=0 estabilidad=0  (Krawczyk no cerro para ningun rho en [rho_min, rho_max])
+exito (codigo 0) = 0
+cpu=4502.53 s  wall=4523.34 s  maxrss=16196 kB
+EXIT 1

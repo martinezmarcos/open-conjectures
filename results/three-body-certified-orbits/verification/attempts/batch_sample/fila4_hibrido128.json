@@ -1,0 +1,18 @@
+{
+ "fila": 4,
+ "comando": "bin/certify_mp data/ics_971_100.txt data/res_eig_angles.txt 4 resultados/lote/fila4_hibrido128.json 30 1e-40 1e-8 128",
+ "capd_version": "6.1.0 (git 37057e5)",
+ "aritmetica": "mpfr", "bits": 128, "C1_en_double": true,
+ "orden_taylor": 30,
+ "catalogo": {"vx": "0.4391659178879562408656877342567433424869800433145527249171070261002066851759785211415968814852157578e0", "vy": "0.4529676431912508572839369648410208249917303340496745408527787826435784129971395689986107122861878849e0", "T": "0.2866927091501444285557366989278363259957600763163983367744720619375555894773697910047262600371566795e2", "omega_a": "0.1084506107736445157039579998664277480019e0", "omega_b": "0.8863103190068032706305534650587133844055e-1"},
+ "existencia_certificada": false,
+ "estabilidad_lineal_certificada": false,
+ "motivo_fallo": "Krawczyk no cerro para ningun rho en [rho_min, rho_max]",
+ "newton_double_residuo": 1.1574998595885935e-13,
+ "max_abs_F_u0": 1.5285370589581573e-19,
+ "cpu_s_krawczyk": 195.94088600000003,
+ "cpu_s": 195.94089200000005,
+ "wall_s": 197.04794798200001,
+ "max_rss_kb": 95340,
+ "log": "modo mpfr (128 bits), orden 30; fila 4: vx=0.43916591788795623 vy=0.45296764319125088 T=28.669270915014444\n  Newton(double) it 0: |F|=1.1574998595885935e-13 |du|=5.1611139798233638e-15 |DF^-1|=127.44080531600125\n  max|F(u0)| (cota superior) = 1.5285370589581573e-19\n  rho inicial = 3.8959598749795932e-17\n  rho=3.8959598749795932e-17: max|K-u0|/rho = 31988831658.606159  -> falla\n  rho=6.2335357999673491e-16: max|K-u0|/rho = 94035308403.013657  -> falla\n  rho=9.9736572799477586e-15: max|K-u0|/rho = 3360547094.8303733  -> falla\n  rho=1.5957851647916414e-13: max|K-u0|/rho = 383876032.79244483  -> falla\n  rho=2.5532562636666262e-12: max|K-u0|/rho = 419749027458.12646  -> falla\n  rho=4.0852100218666019e-11: excepcion: Interval error:  sqrt(x): Interval x must be nonnegative. \n\n   left=-2.54732e+23  right=-2.54732e+23\n  rho=6.5363360349865631e-10: excepcion: High Order Enclosure Error: minimal time step reached. Cannot integrate.\nthe set: {[0.416832, 0.418499],[-0.968152, -0.9\n"
+}

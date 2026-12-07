@@ -1,0 +1,37 @@
+fila 8 (fila8_ms16_mpfr192):
+  vx: dentro (texto) = True, dentro (hex) = True; ancho = 2.72e-47; distancia al centro / semiancho = 1.81e-07
+  vy: dentro (texto) = True, dentro (hex) = True; ancho = 1.25e-48; distancia al centro / semiancho = 2.04e-07
+  T: dentro (texto) = True, dentro (hex) = True; ancho = 2.05e-45; distancia al centro / semiancho = 1.18e-08
+  omega1 (tol 1e-38): dentro (texto) = True, dentro (hex) = True; ancho = 9.21e-15; distancia al centro / semiancho = 2.29e-06
+  omega2 (tol 1e-38): dentro (texto) = True, dentro (hex) = True; ancho = 1.82e-15; distancia al centro / semiancho = 4.6e-05
+  T* recalculado - columna 4 = -3.27e-99
+fila 13 (fila13_ms32_mpfr128):
+  vx: dentro (texto) = True, dentro (hex) = True; ancho = 5.24e-28; distancia al centro / semiancho = 2.45e-06
+  vy: dentro (texto) = True, dentro (hex) = True; ancho = 3.33e-28; distancia al centro / semiancho = 2.4e-06
+  T: dentro (texto) = True, dentro (hex) = True; ancho = 4.28e-26; distancia al centro / semiancho = 3.34e-06
+  omega1 (tol 1e-38): dentro (texto) = True, dentro (hex) = True; ancho = 0.000802; distancia al centro / semiancho = 0.00212
+  omega2 (tol 1e-38): dentro (texto) = True, dentro (hex) = True; ancho = 0.000273; distancia al centro / semiancho = 9.19e-05
+  T* recalculado - columna 4 = -4.36e-99
+fila 15 (fila15_ms32_mpfr192):
+  vx: dentro (texto) = True, dentro (hex) = True; ancho = 1.22e-45; distancia al centro / semiancho = 2.75e-08
+  vy: dentro (texto) = True, dentro (hex) = True; ancho = 3.75e-47; distancia al centro / semiancho = 2.32e-07
+  T: dentro (texto) = True, dentro (hex) = True; ancho = 1.21e-43; distancia al centro / semiancho = 1.24e-07
+  omega1 (tol 1e-38): dentro (texto) = True, dentro (hex) = True; ancho = 2.89e-19; distancia al centro / semiancho = 0.073
+  omega2 (tol 1e-38): dentro (texto) = True, dentro (hex) = True; ancho = 1.31e-19; distancia al centro / semiancho = 0.322
+  T* recalculado - columna 4 = -6.93e-99
+fila 1 (coreografia):
+  vx: dentro (texto) = True, dentro (hex) = True; ancho = 5.48e-36; distancia al centro / semiancho = 0.000185
+  vy: dentro (texto) = True, dentro (hex) = True; ancho = 3.15e-36; distancia al centro / semiancho = 7.03e-06
+  T = 6s: dentro (texto) = True, dentro (hex) = True; ancho = 4.14e-35; distancia al centro / semiancho = 0.00415
+  3s dentro de T/2 +- rho_ref: True  (margen / rho_ref = 0.999935; rho_ref = rho del certificado de existencia (mismo double): True)
+fila 6 (coreografia):
+  vx: dentro (texto) = True, dentro (hex) = True; ancho = 1.67e-30; distancia al centro / semiancho = 7.27e-07
+  vy: dentro (texto) = True, dentro (hex) = True; ancho = 2.73e-31; distancia al centro / semiancho = 1.54e-08
+  T = 6s: dentro (texto) = True, dentro (hex) = True; ancho = 7.63e-29; distancia al centro / semiancho = 8.69e-07
+  3s dentro de T/2 +- rho_ref: True  (margen / rho_ref = 0.999999; rho_ref = rho del certificado de existencia (mismo double): True)
+fila 7 (coreografia):
+  vx: dentro (texto) = True, dentro (hex) = True; ancho = 1.7e-30; distancia al centro / semiancho = 2.78e-07
+  vy: dentro (texto) = True, dentro (hex) = True; ancho = 1.07e-30; distancia al centro / semiancho = 2.32e-07
+  T = 6s: dentro (texto) = True, dentro (hex) = True; ancho = 5.66e-29; distancia al centro / semiancho = 4.36e-07
+  3s dentro de T/2 +- rho_ref: True  (margen / rho_ref = 0.999961; rho_ref = rho del certificado de existencia (mismo double): True)
+TODO DENTRO: True
