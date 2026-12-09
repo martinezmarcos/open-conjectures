@@ -1,0 +1,4 @@
+support, analytic cutoff, tails requiring counts, binary searches 4 41 0 0
+support, analytic cutoff, tails requiring counts, binary searches 5 91 0 0
+support, analytic cutoff, tails requiring counts, binary searches 6 191 0 0
+support, analytic cutoff, tails requiring counts, binary searches 7 389 317 0

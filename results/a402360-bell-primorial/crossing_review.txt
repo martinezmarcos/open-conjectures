@@ -1,0 +1,3 @@
+marked-block recurrence verified the small endpoint groups 17
+independent opposite-sign endpoints, exponent, successive local survivors 4645760 4646272 9 [511, 11, 0]
+independent opposite-sign endpoints, exponent, successive local survivors 14442 14698 10 [255, 10, 0]

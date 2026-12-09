@@ -1,0 +1,6 @@
+OEIS ['The empty factorization of 1 is counted. Since A050320 depends only on the prime signature, all terms belong to A025487.', 'Conjecture: a(A000110(r)) = A002110(r) for r >= 2.']
+Latest public revision #8 by OEIS Server at Thu Dec 03 22:07:00 EST 2026
+Draft reports no pending changes: True
+https://openwitness.net/ {'a402360': 0, 'squarefree factorizations': 0}
+https://openwitness.net/posts {'a402360': 0, 'squarefree factorizations': 0}
+lefttosolve2/open-math-agents ef1dfc0e26f6108589d833d4555c69f92a5c9e15 matching paths ['statements/mo-402360.lean']

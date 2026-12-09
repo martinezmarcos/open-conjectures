@@ -1,0 +1,20 @@
+t, first saturated positive, previous sign, current sign 8 154 -1 1
+first positive s, exponents from/to 4646016 9 9
+first positive s, exponents from/to 14570 10 10
+first positive s, exponents from/to 2108 11 11
+first positive s, exponents from/to 826 12 12
+first positive s, exponents from/to 483 13 13
+first positive s, exponents from/to 345 14 14
+first positive s, exponents from/to 275 15 15
+first positive s, exponents from/to 235 16 16
+first positive s, exponents from/to 209 17 17
+first positive s, exponents from/to 193 18 18
+first positive s, exponents from/to 181 19 19
+first positive s, exponents from/to 173 20 20
+first positive s, exponents from/to 167 21 21
+first positive s, exponents from/to 163 22 22
+first positive s, exponents from/to 160 23 23
+first positive s, exponents from/to 158 24 24
+first positive s, exponents from/to 157 25 25
+first positive s, exponents from/to 155 26 27
+first positive s, exponents from/to 154 28 154

@@ -1,0 +1,11 @@
+OEIS ['The empty factorization of 1 is counted. Since A050320 depends only on the prime signature, all terms belong to A025487.', 'Conjecture: a(A000110(r)) = A002110(r) for r >= 2.']
+Latest public revision #8 by OEIS Server at Thu Dec 03 22:07:00 EST 2026
+Draft reports no pending changes: True
+https://openwitness.net/ {'a402360': 0, 'squarefree factorizations': 0}
+https://openwitness.net/posts {'a402360': 0, 'squarefree factorizations': 0}
+lefttosolve2/open-math-agents 3473fabe615dbbba2ccb5775335db37b90576cc7 matching paths ['statements/mo-402360.lean']
+google-deepmind/formal-conjectures 599cfdfc8758de33186b134b3da34563305b7e9c matching paths []
+VictorLiwentao/fc-palomar-proofs abdf6f9fd14f158fdee42d91129a158da6b0f23a matching paths []
+issues 2 [('Composer: Enter sends, the prompt echoes at once, Enter arrives as its own keystroke', 'https://github.com/cyl-castillo/agent-console/pull/244'), ('Version Packages', 'https://github.com/shunkakinoki/open-composer/pull/84')]
+commits 0 []
+Zenodo 0

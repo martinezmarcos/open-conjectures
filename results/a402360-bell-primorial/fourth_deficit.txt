@@ -1,0 +1,14 @@
+d, two-step ratio threshold, two-step cutoff, one-step cutoff 4 83 367 4851
+interval 5 366 moduli (53, 59, 61) counts [1596897, 30226, 506, 9]
+exact survivor: r, core, modulus, count residue, Bell residue 76 (2, 2, 2, 2, 2, 3, 5) 5 4 2
+exact survivor: r, core, modulus, count residue, Bell residue 254 (2, 5, 5, 7) 3 0 1
+exact survivor: r, core, modulus, count residue, Bell residue 349 (3, 4, 4, 9) 2 0 1
+exact survivor: r, core, modulus, count residue, Bell residue 277 (4, 4, 4, 4, 9) 2 0 1
+exact survivor: r, core, modulus, count residue, Bell residue 333 (2, 2, 2, 2, 2, 4, 5, 12) 3 1 0
+exact survivor: r, core, modulus, count residue, Bell residue 177 (2, 2, 2, 2, 2, 6, 16) 3 2 0
+exact survivor: r, core, modulus, count residue, Bell residue 317 (2, 5, 6, 17) 3 2 1
+exact survivor: r, core, modulus, count residue, Bell residue 244 (6, 25) 7 1 0
+exact survivor: r, core, modulus, count residue, Bell residue 361 (3, 3, 3, 28) 2 0 1
+survivors checked exactly 9
+interval 367 4850 moduli (53, 59, 61) counts [31388, 614, 6, 0]
+survivors checked exactly 0

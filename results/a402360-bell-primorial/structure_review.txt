@@ -1,0 +1,3 @@
+constructive saturation bound: t, block cutoff, singleton bound 8 256 4681
+strict marked-block determinants tested 147
+diagonal convexity and final affine slopes tested 20

@@ -1,0 +1,9 @@
+inverse hit s,u,b,affordable 0 0 21146 False
+deficit, first s ruled out by cost, affine equations, integral admissible b, affordable 7 37 703 1 0
+u=s represents all larger u at the same b
+unrestricted core a=a_prime; target offsets t and t+1 21147 21148 21147 84589 115975
+small direct-count cross-check passed
+one tall exponent: cost cutoff 112 singleton sizes requiring inversion [40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57]
+affordable difference fibres, brackets, equalities 119 0 0
+affordable diagonal attempt: s, adjacent b, f_low, Bell, f_high 40 19 20 9864058129434233947806562996526012187863076838 10726137154573358400342215518590002633917247281 10928956394797183231596893769422467284297148667
+invalid affine extrapolation: a=b=2, s, linear, actual 4 703 734

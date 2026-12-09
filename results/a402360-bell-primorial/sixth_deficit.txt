@@ -1,0 +1,14 @@
+jump, ratio floor, cutoff 1 40348 427903
+jump, ratio floor, cutoff 2 621 3994
+jump, ratio floor, cutoff 3 171 879
+jump, ratio floor, cutoff 4 98 449
+jump, ratio floor, cutoff 5 79 345
+jump, ratio floor, cutoff 6 80 351
+jump, ratio floor, cutoff 7 92 416
+interval, extra cap, counts 7 344 67 [10979019, 139288, 1627, 18, 0, 0]
+interval, extra cap, counts 345 350 10 [654, 9, 0, 0, 0, 0]
+interval, extra cap, counts 351 415 10 [7085, 78, 1, 0, 0, 0]
+interval, extra cap, counts 416 448 10 [3597, 49, 0, 0, 0, 0]
+interval, extra cap, counts 449 878 9 [28810, 351, 5, 0, 0, 0]
+interval, extra cap, counts 879 3993 8 [115255, 1484, 20, 2, 0, 0]
+interval, extra cap, counts 3994 427902 7 [6358635, 80700, 930, 16, 0, 0]

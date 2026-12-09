@@ -1,0 +1,10 @@
+Bell modulo 8 state return 48 attained [1, 2, 3, 4, 5, 7]
+empty core 6
+core, saturated residue, Bell possible mod 8 () 6 False
+core, saturated residue, Bell possible mod 8 (2,) 2 True
+core, saturated residue, Bell possible mod 8 (3,) 6 False
+core, saturated residue, Bell possible mod 8 (4,) 2 True
+core, saturated residue, Bell possible mod 8 (2, 2) 0 False
+core, saturated residue, Bell possible mod 8 (2, 3) 4 True
+core, saturated residue, Bell possible mod 8 (3, 3) 4 True
+core, saturated residue, Bell possible mod 8 (2, 2, 2) 6 False

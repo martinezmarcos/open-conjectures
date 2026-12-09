@@ -12,6 +12,7 @@ Curated by [martinezmarcos](https://github.com/martinezmarcos) with Claude (Anth
 | [Hadjicostas’s gcd formula (OEIS A334958)](results/hadjicostas-a334958-gcd/) | ✅ proved (elementary), Lean-verified | [OEIS A334958](https://oeis.org/A334958) | 
 | [Erdős–Zhang quasi-primitive conjecture: prime powers and translated thresholds](results/erdos892/paper/) | 🟡 partial: proved on a restricted support (prime powers and $`pq^j`$), with exact per-class thresholds for translated weights. Research draft, unrefereed; priority review in progress | [Erdős–Zhang 1993](https://doi.org/10.1016/0898-1221(93)90104-4) · [Erdős #892](https://www.erdosproblems.com/892) |
 | [Existence and linear stability of four periodic three-body orbits, incl. Šuvakov’s k = 7 choreography](results/three-body-certified-orbits/) | ✅ proved (interval arithmetic; 4 orbits, no prior rigorous proof found) | [Hristov–Hristova–Tanikawa 2026](https://arxiv.org/abs/2510.22802) |
+| [Least number with B_r squarefree factorizations (OEIS A402360)](results/a402360-bell-primorial/) | 🟡 partial: verified for r ≤ 21; any counterexample needs r ≥ 22 and 8 ≤ m ≤ r−7 distinct primes. Unreviewed draft | [OEIS A402360](https://oeis.org/A402360) |
 
 
 ## Conventions

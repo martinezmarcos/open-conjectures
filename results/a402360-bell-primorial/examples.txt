@@ -1,0 +1,6 @@
+three-color bound and Bell at r=20: 31414372081 51724158235372
+r, Bell, first overshoot k, f(k), primorial: 7 877 360360 980 510510
+r, excluded support deficits by balancing alone: 20 [1]
+r, excluded support deficits by balancing alone: 50 [1]
+r, excluded support deficits by balancing alone: 100 [1, 2]
+one-repeated formula agrees with orbit counts on the test grid

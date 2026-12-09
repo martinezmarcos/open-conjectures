@@ -1,0 +1,3 @@
+d, analytic cutoff 3 633
+moduli 43 47 53 59 61
+candidate pairs before and after each modulus 1138422 26490 553 6 0 0

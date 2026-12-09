@@ -1,0 +1,5 @@
+{'slot_rows': 169, 'group_caps': 522, 'balances': 3127}
+exact adjacent Bell comparisons at 20 threshold 9
+exact adjacent Bell comparisons at 102 threshold 30
+exact adjacent Bell comparisons at 633 threshold 130
+exact adjacent Bell comparisons at 4851 threshold 735

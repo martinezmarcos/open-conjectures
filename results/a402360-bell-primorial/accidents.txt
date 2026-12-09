@@ -1,0 +1,9 @@
+subjective complete-resolution percentages by notebook rank 3 2 0.5 1 1 1 0.5 1 0.5
+calibration r, broad signatures, broad distinct, narrow distinct, log-flat prediction 10 42 42 9 6.08
+calibration r, broad signatures, broad distinct, narrow distinct, log-flat prediction 11 77 77 8 11.15
+calibration r, broad signatures, broad distinct, narrow distinct, log-flat prediction 12 129 129 21 18.67
+partition product upper < 1471
+P22 eighth-root ceiling, B22 6508 4506715738447323
+model union bound; numerical display 2.54851e-08
+exact comparison: model bound < 10^(-k) for k = 7
+inverse bound, for sensitivity only 3.92386e+07
