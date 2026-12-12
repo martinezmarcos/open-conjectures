@@ -1,0 +1,2 @@
+brute force t <= 20000: 24 terms, first 19 match OEIS; theorem and 4 | t hold.
+witnesses t <= 10000000: 9334975 composite (k = B-1), 443 prime squares (k = p-2), 332397 primes 3 mod 4 (k = 2). All valid.
