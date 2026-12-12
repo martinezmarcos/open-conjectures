@@ -1,0 +1,404 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[spanish,es-noshorthands,es-nodecimaldot,es-tabla]{babel}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage[margin=2.6cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{graphicx}
+\usepackage[hidelinks]{hyperref}
+\setlength{\emergencystretch}{2em}
+
+\newtheorem{teorema}{Teorema}
+\newtheorem{lema}[teorema]{Lema}
+\theoremstyle{definition}
+\newtheorem{definicion}[teorema]{Definición}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Fix}{\operatorname{Fix}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\Suv}{\v{S}uvakov}
+\newcommand{\Dmi}{Dmitra\v{s}inovi\'c}
+
+\title{Demostraciones asistidas por computadora de existencia y estabilidad lineal\\
+de cuatro órbitas periódicas del problema de tres cuerpos de masas iguales}
+\author{Marcos Martinez Jaime\\[2pt]\small Investigador independiente}
+\date{Diciembre de 2026\\[2pt]\small Preprint, sin revisión por pares}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Demostramos, mediante argumentos asistidos por computadora basados en aritmética de intervalos, que cuatro órbitas periódicas del problema plano de tres cuerpos con masas iguales y momento angular nulo existen y son linealmente estables (elípticas). Las órbitas provienen del catálogo reciente de Hristov, Hristova y Tanikawa. Una es la coreografía estable $8^7$ de \Suv, que ocupa dos filas del catálogo; para ella probamos además que los tres cuerpos recorren una única curva. Las otras tres son órbitas de tipo polilla (\emph{moth}), denominadas VIIb.7.A, VIIb.9.A y VIIb.10.A por \Dmi{} et al. Hasta ahora su estabilidad se apoyaba solo en cálculos de punto flotante, y VIIb.10.A no figura entre las órbitas linealmente estables de \Dmi{} et al.\ (2018). Las demostraciones combinan una formulación de disparo reversible, el operador de Krawczyk aplicado en dimensión de hasta $375$ mediante disparo múltiple, encierros de Taylor--Lohner de las ecuaciones variacionales en aritmética de intervalos de precisión múltiple, y un criterio de estabilidad sobre un bloque $4\times4$ de la matriz de monodromía obtenido por reducción simpléctica. Como control, el mismo código reproduce la estabilidad lineal de la figura en ocho, con encierros unas $10^{17}$ veces más estrechos que los de Kapela y Simó (2007). El código fuente, los certificados y las verificaciones independientes son públicos.
+\end{abstract}
+
+\section{Introducción}
+
+La búsqueda de órbitas periódicas del problema de tres cuerpos cambió de carácter en los últimos quince años. Después de la coreografía en forma de ocho, hallada numéricamente por Moore~\cite{Moore93} y cuya existencia probaron Chenciner y Montgomery~\cite{CM00}, \Suv{} y \Dmi~\cite{SD13} presentaron trece familias nuevas de órbitas periódicas con momento angular nulo, y búsquedas posteriores llevaron la cuenta a cientos~\cite{LL17} y más allá. En 2025, Hristov, Hristova y Tanikawa~\cite{HHT} publicaron una búsqueda extensa dirigida específicamente a órbitas \emph{estables} del problema de masas iguales y momento angular nulo, con condiciones iniciales y periodos dados con $100$ dígitos y ángulos de estabilidad con $40$.
+
+Todos estos resultados son numéricos. El lado riguroso es mucho más escaso. Kapela y Zgliczy\'nski~\cite{KZ03} probaron la existencia de coreografías con métodos de intervalos; Kapela y Simó~\cite{KS07} probaron la estabilidad lineal de la figura en ocho y, más tarde~\cite{KS17}, su estabilidad KAM. Hasta donde sabemos, las únicas otras certificaciones rigurosas de órbitas del catálogo~\cite{HHT} son depósitos públicos recientes que cubren $17$ de sus filas (Sección~\ref{sec:prioridad}).
+
+En este trabajo probamos existencia y estabilidad lineal para otras cuatro órbitas de~\cite{HHT}. Ninguna estaba cubierta por trabajos rigurosos previos.
+
+\begin{teorema}[Resultado principal]\label{thm:main}
+Cada una de las siguientes órbitas periódicas del problema plano de tres cuerpos de masas iguales existe, tiene momento angular nulo, no presenta colisiones y es linealmente estable en el sentido de la Definición~\ref{def:estab}:
+\begin{enumerate}
+\item la coreografía $8^7$ de \Suv{} (filas $6$ y $7$ de~\cite{HHT}); además es una coreografía: los tres cuerpos recorren una misma curva cerrada, desfasados en un tercio del periodo;
+\item la órbita de tipo polilla VIIb.7.A de~\cite{D18} (fila $8$ de~\cite{HHT});
+\item la órbita de tipo polilla VIIb.9.A de~\cite{D18} (fila $13$);
+\item la órbita de tipo polilla VIIb.10.A de~\cite{D18} (fila $15$).
+\end{enumerate}
+Cada órbita es la única solución con datos iniciales de la forma~\eqref{eq:ci} dentro de una caja explícita alrededor del valor del catálogo. Los encierros certificados de periodos, energías, distancias mínimas y ángulos de estabilidad figuran en las Tablas~\ref{tab:orbitas} y~\ref{tab:espectro}.
+\end{teorema}
+
+La estabilidad de la órbita de la fila $15$ merece un comentario. La Tabla~II de~\cite{D18} no incluye a VIIb.10.A entre las órbitas linealmente estables; su estabilidad se había afirmado, numéricamente, solo en~\cite{HHT}. Aquí la confirmamos de manera rigurosa. El margen es pequeño, aunque holgado para el método: la mayor de las trazas de estabilidad cumple $2-T_1\ge 0.0170$.
+
+No probamos estabilidad KAM (no lineal) ni que los periodos sean mínimos. La identificación de las filas $6$ y $7$ del catálogo como una misma órbita es numérica (Sección~\ref{sec:resultados}). Las órbitas en sí no son nuevas: se encontraron entre 2014 y 2018~\cite{Suv14,SS16,D18,LL17}.
+
+El método sigue la estrategia de~\cite{KS07}: un mapa de disparo reversible, el operador de Krawczyk y un encierro de la matriz de monodromía. Hicieron falta dos ingredientes adicionales. Las órbitas de tipo polilla atraviesan encuentros binarios cercanos (distancia mínima de hasta $1.15\cdot10^{-3}$), y allí el disparo simple fracasa por mucho que se aumente la precisión. Por eso usamos disparo múltiple con hasta $32$ tramos, lo que convierte a Krawczyk en un problema de dimensión $375$. Además, para que el encierro espectral siga siendo fino a lo largo de muchos tramos, encerramos el producto de las derivadas de los tramos como un producto de matrices punto medio más una cota rigurosa del error.
+
+El trabajo se organiza así. La Sección~\ref{sec:marco} fija la notación y la noción de estabilidad. La Sección~\ref{sec:metodo} describe el método de prueba y demuestra los lemas en que se apoya. La Sección~\ref{sec:resultados} enuncia los resultados certificados, la Sección~\ref{sec:verif} las verificaciones independientes y la Sección~\ref{sec:limites} lo que no funcionó y por qué. La Sección~\ref{sec:prioridad} discute los trabajos previos.
+
+\section{Marco}\label{sec:marco}
+
+Consideremos tres cuerpos de masa unitaria en el plano, con constante gravitatoria $G=1$. Escribimos $q=(q_1,q_2,q_3)\in(\R^2)^3$ para las posiciones y $v=(v_1,v_2,v_3)$ para las velocidades, de modo que el estado es $x=(q,v)\in\R^{12}$. Las ecuaciones de movimiento son hamiltonianas, con
+\[
+H(q,v)=\frac12\sum_{i=1}^3|v_i|^2-\sum_{i<j}\frac{1}{|q_i-q_j|},
+\]
+y matriz simpléctica $J=\begin{psmallmatrix}0&I_6\\-I_6&0\end{psmallmatrix}$. Denotamos el flujo por $\varphi_t$. Además de $H$, el sistema tiene las integrales primeras $P=\sum v_i$ (momento lineal) y $L=\sum q_i\times v_i$ (momento angular), y el centro de masas $\sum q_i-tP$ se mueve uniformemente.
+
+\paragraph{Condiciones iniciales.} El catálogo~\cite{HHT} usa datos iniciales de tipo ``medio giro de Euler'' (\emph{Euler half-twist}):
+\begin{equation}\label{eq:ci}
+q_1=(-1,0),\quad q_2=(0,0),\quad q_3=(1,0),\qquad v_1=v_3=(v_x,v_y),\quad v_2=-2(v_x,v_y).
+\end{equation}
+Para ellos $P=0$, $L=0$, el centro de masas está en el origen y $H=3(v_x^2+v_y^2)-\tfrac52$. Denotamos este estado por $x_0(v_x,v_y)$. El problema es invariante bajo el cambio de escala $q\mapsto\lambda q$, $v\mapsto\lambda^{-1/2}v$, $t\mapsto\lambda^{3/2}t$, por lo que los periodos se comparan mediante el periodo invariante de escala $T^*=T|E|^{3/2}$, donde $E$ es la energía.
+
+\paragraph{Estabilidad lineal.} Sea $x^*$ un punto de una órbita de periodo $T$ y sea $M=D\varphi_T(x^*)$ su matriz de monodromía. Las integrales y simetrías imponen el autovalor $1$ con multiplicidad algebraica al menos $8$: las traslaciones y los impulsos (\emph{boosts}) aportan $4$, las rotaciones y el momento angular $2$, y la dirección del flujo y la energía otros $2$.
+
+\begin{definicion}\label{def:estab}
+Una órbita periódica con momento angular nulo es \emph{linealmente estable} (o \emph{elíptica}) si el autovalor $1$ de $M$ tiene multiplicidad algebraica exactamente $8$ y los otros cuatro autovalores son distintos y están en la circunferencia unidad. En ese caso los escribimos $e^{\pm 2\pi i\omega_1}$, $e^{\pm2\pi i\omega_2}$ con $0<\omega_1<\omega_2<\tfrac12$, y ponemos $T_k=2\cos2\pi\omega_k$.
+\end{definicion}
+
+Es la noción que se usa en~\cite[\S4]{HHT} y, en su formulación con trazas, en~\cite{KS07}. Los autovalores distintos en la circunferencia unidad son semisimples, de modo que la dinámica linealizada transversal a las direcciones triviales es un par de rotaciones.
+
+\section{Método}\label{sec:metodo}
+
+Todas las afirmaciones que siguen se verifican con aritmética de intervalos. Usamos los integradores de Taylor--Lohner para conjuntos $C^0$ y $C^1$ de la biblioteca CAPD::DynSys~\cite{CAPD,Loh87,WZ11}, con intervalos de doble precisión o con intervalos MPFR~\cite{MPFR} y redondeo dirigido. Los valores decimales del catálogo se convierten a intervalos con redondeo hacia afuera. Los cálculos en punto flotante solo sirven para \emph{elegir} objetos (ceros aproximados, matrices de precondicionamiento, bases); cada una de esas elecciones se verifica después con intervalos.
+
+\subsection{Disparo reversible}
+
+Sea $\sigma$ el intercambio de los cuerpos $1$ y $3$, y definamos $R(q,v)=(-\sigma q,\sigma v)$. Entonces $R$ es una involución lineal que invierte el tiempo: $\varphi_t\circ R=R\circ\varphi_{-t}$. Su conjunto de puntos fijos es
+\[
+\Fix(R)=\{q_1=-q_3,\ q_2=0,\ v_1=v_3\},
+\]
+y el estado inicial~\eqref{eq:ci} pertenece a él.
+
+\begin{lema}\label{lem:rev}
+Si $x_0\in\Fix(R)$ y $\varphi_\tau(x_0)\in\Fix(R)$ para algún $\tau>0$, entonces $\varphi_{2\tau}(x_0)=x_0$.
+\end{lema}
+
+\begin{proof}
+Sea $y=\varphi_\tau(x_0)$. Entonces $\varphi_\tau(y)=\varphi_\tau(Ry)=R\varphi_{-\tau}(y)=Rx_0=x_0$.
+\end{proof}
+
+Pertenecer a $\Fix(R)$ son, en principio, seis condiciones, pero a lo largo de nuestras órbitas bastan tres. Sea $y=(q,v)=\varphi_\tau(x_0)$. Como $P=0$ y el centro de masas permanece en el origen, $q_1+q_3=0$ implica $q_2=0$. Entonces $L=q_1\times(v_1-v_3)$, y $L=0$ junto con $(v_1-v_3)\cdot q_1=0$ da $v_1=v_3$ siempre que $q_1\ne0$. Con $P=0$, esto es todo $\Fix(R)$. Resolvemos entonces
+\[
+F(v_x,v_y,\tau)=G\bigl(\varphi_\tau(x_0(v_x,v_y))\bigr)=0,\qquad
+G(y)=\bigl(x_1+x_3,\ y_1+y_3,\ (v_1-v_3)\cdot q_1\bigr),
+\]
+donde $q_i=(x_i,y_i)$. La condición $q_1\ne0$ se cumple en las órbitas certificadas, porque la integración excluye colisiones.
+
+\paragraph{Operador de Krawczyk.} Dada una caja $X\subset\R^3$, un punto $u_0\in X$ y una matriz invertible $C$, sea
+\[
+K(X)=u_0-CF(u_0)+\bigl(I-C\,DF(X)\bigr)(X-u_0),
+\]
+donde $DF(X)$ es un encierro intervalar de $DF$ en $X$. Si $K(X)\subset\operatorname{int}X$, entonces $F$ tiene un único cero en $X$~\cite{Kra69,Neu90}. Tomamos $u_0$ de una iteración de Newton en punto flotante, $C\approx DF(u_0)^{-1}$ y $X$ un cubo de radio $\rho$ alrededor de $u_0$. El encierro $C^1$ del flujo sobre $X$ da además una cota inferior rigurosa de la distancia mínima entre cuerpos en $[0,T]$, lo que excluye colisiones.
+
+\subsection{Disparo múltiple}
+
+Los encuentros cercanos arruinan el disparo simple: el efecto de envoltura (\emph{wrapping}) infla el encierro en muchos órdenes de magnitud mientras los cuerpos se cruzan (Sección~\ref{sec:limites}). Para las filas $8$, $13$ y $15$ dividimos el semiperiodo en $N\in\{16,32\}$ tramos iguales. Las incógnitas son $U=(v_x,v_y,\tau,x_1,\dots,x_{N-1})$ con $x_k\in\R^{12}$, y las ecuaciones son
+\[
+\varphi_{\tau/N}(x_0(v_x,v_y))-x_1=0,\qquad \varphi_{\tau/N}(x_{k-1})-x_k=0\ \ (2\le k\le N-1),\qquad G\bigl(\varphi_{\tau/N}(x_{N-1})\bigr)=0.
+\]
+Es un sistema cuadrado de dimensión $3+12(N-1)$, es decir $183$ para $N=16$ y $375$ para $N=32$, al que se aplica Krawczyk directamente. Cada tramo se integra sobre su propia caja de dimensión $12$, de modo que la envoltura ya no se acumula a través de los encuentros. Un cero de este sistema da un cero de $F$, y se aplica el Lema~\ref{lem:rev}. Como $N$ es potencia de $2$, la división $\tau/N$ es exacta.
+
+\subsection{Matriz de monodromía}
+
+Sea $x_0^*$ el estado inicial certificado y $D=D\varphi_\tau(x_0^*)$.
+
+\begin{lema}\label{lem:mono}
+La matriz de monodromía es $M=R\,D^{-1}R\,D$, y $D^{-1}=-J D^{\mathsf T} J$.
+\end{lema}
+
+\begin{proof}
+Con $y=\varphi_\tau(x_0^*)\in\Fix(R)$, al derivar $\varphi_\tau=R\circ\varphi_{-\tau}\circ R$ en $y$ se obtiene $D\varphi_\tau(y)=R\,D\varphi_{-\tau}(y)R=R\,D^{-1}R$, y $M=D\varphi_\tau(y)\,D$. La segunda identidad vale porque $D$ es simpléctica, $D^{\mathsf T}JD=J$, y $J^{-1}=-J$.
+\end{proof}
+
+Así se integra solo medio periodo y no se invierte ninguna matriz de intervalos. En el disparo múltiple, $D=D_{N-1}\cdots D_0$ es un producto de las derivadas de los tramos, y el producto intervalar directo sobrestima mucho. En su lugar escribimos $D_k=M_k+E_k$, con $M_k$ la matriz punto medio y $E_k$ un error intervalar, y acotamos
+\[
+D-\prod_k M_k=\sum_{k}T_kE_kB_k,\qquad B_k=M_{k-1}\cdots M_0,\quad T_k=\prod_{j>k}(M_j+E_j),
+\]
+con cotas superiores rigurosas de las normas $\infty$. El resultado, $(\prod M_k)_{ij}+[-\varepsilon,\varepsilon]$, se interseca con el encierro directo. Esta cota se volvió a deducir de forma independiente y se probó en aritmética racional exacta en $300$ casos, algunos elegidos adversarialmente, sin que fallara nunca (Sección~\ref{sec:verif}).
+
+\subsection{Reducción simpléctica y criterio de estabilidad}
+
+Sean $r$ la rotación infinitesimal y $f$ el campo vectorial en $x_0^*$, y sea
+\[
+\mathcal K=\ker\bigl(d c_x,\,dc_y,\,dP_x,\,dP_y,\,dH,\,dL\bigr)\subset\R^{12},
+\]
+donde $c$ es el centro de masas.
+
+\begin{lema}\label{lem:red}
+$M$ preserva la bandera $\operatorname{span}\{r,f\}\subset\mathcal K\subset\R^{12}$. El cociente $W=\mathcal K/\operatorname{span}\{r,f\}$ es un espacio simpléctico de dimensión $4$. La aplicación $\widehat M$ que $M$ induce en $W$ es simpléctica, y los autovalores de $M$ son los de $\widehat M$ junto con $1$, repetido $8$ veces.
+\end{lema}
+
+\begin{proof}
+Las integrales se conservan, así que $dI(M\xi)=dI(\xi)$ para $I\in\{P,H,L\}$, mientras que para el centro de masas $dc(M\xi)=dc(\xi)+T\,dP(\xi)$. Por lo tanto $M\mathcal K\subset\mathcal K$, y en $\R^{12}/\mathcal K$ la aplicación inducida es la identidad más una nilpotente, lo que aporta $6$ autovalores iguales a $1$. Por periodicidad $Mf=f$, y como las rotaciones conmutan con el flujo, $Mr(x_0^*)=r(\varphi_T(x_0^*))=r(x_0^*)$; esto aporta otros $2$. El subespacio $\mathcal K$ es el ortogonal simpléctico del espacio generado por los campos hamiltonianos de $c,P,H,L$. Su intersección con ese espacio es $\operatorname{span}\{r,f\}$, porque las traslaciones y los impulsos no están en $\mathcal K$. Por lo tanto $W$ es simpléctico, de dimensión $6-2=4$, y $\widehat M$ es simpléctica porque $M$ lo es.
+\end{proof}
+
+Como $\widehat M$ es simpléctica, su polinomio característico es recíproco: $\lambda^4-s_1\lambda^3+s_2\lambda^2-s_1\lambda+1$, donde $s_1=\tr\widehat M$ y $s_2$ es la suma de los menores principales $2\times2$. Dividiendo por $\lambda^2$ y poniendo $x=\lambda+\lambda^{-1}$ queda
+\[
+p(x)=x^2-s_1x+(s_2-2).
+\]
+
+\begin{lema}\label{lem:crit}
+Supongamos que, sobre encierros de $s_1$ y $s_2$,
+\[
+\Delta=s_1^2-4(s_2-2)>0,\qquad p(2)>0,\qquad p(-2)>0,\qquad |s_1|<4.
+\]
+Entonces $p$ tiene dos raíces reales $T_1>T_2$ en $(-2,2)$, y la órbita es linealmente estable, con $T_k=2\cos2\pi\omega_k$.
+\end{lema}
+
+\begin{proof}
+$\Delta>0$ da dos raíces reales distintas. Como $p(\pm2)>0$ y el vértice $s_1/2$ está en $(-2,2)$, ambas raíces están en $(-2,2)$. Cada raíz $x$ de $p$ corresponde al par $\lambda=e^{\pm i\theta}$ con $2\cos\theta=x$, que no es real porque $x\ne\pm2$. Los cuatro multiplicadores son, por lo tanto, distintos, están en la circunferencia unidad y son distintos de $1$, de modo que la multiplicidad de $1$ es exactamente $8$ por el Lema~\ref{lem:red}.
+\end{proof}
+
+Este criterio es equivalente al Teorema~6.1 de~\cite{KS07}. En la práctica construimos una base $B=[r,f,w_1,\dots,w_4,z_1,\dots,z_6]$ en la que $B^{-1}MB$ es triangular superior por bloques, con $\widehat M$ como bloque central $4\times4$. Los vectores $r$ y $f$ se evalúan con intervalos sobre la caja de existencia. Los $w_k$ son imágenes de vectores elegidos numéricamente por un encierro intervalar del proyector exacto sobre $\mathcal K$ en $x_0^*$, y los $z_k$ son fijos. La matriz intervalar $B$ contiene entonces la base exacta en $x_0^*$, y el bloque central del producto intervalar $B^{-1}MB$ contiene a $\widehat M$. Verificamos también dos condiciones de consistencia que la matriz exacta cumple: el coeficiente $s_3$ de $\lambda$ interseca el encierro de $s_1$, y $\det\widehat M$ contiene a $1$. Los bloques que deben anularse contienen al $0$.
+
+\subsection{Coreografía}
+
+Sea $R'(q,v)=(-\sigma'q,\sigma'v)$, donde $\sigma'$ intercambia los cuerpos $2$ y $3$. Su conjunto de puntos fijos es $\{q_1=0,\ q_2=-q_3,\ v_2=v_3\}$.
+
+\begin{lema}\label{lem:coreo}
+Si $x_0\in\Fix(R)$ y $\varphi_s(x_0)\in\Fix(R')$, entonces $x(t+2s)=R'R\,x(t)$ para todo $t$, donde $R'R$ permuta los cuerpos cíclicamente. En consecuencia, la órbita tiene periodo $6s$ y es una coreografía: cada cuerpo recorre la misma curva, desfasado en $2s$.
+\end{lema}
+
+\begin{proof}
+Por reversibilidad, $x(-t)=Rx(t)$ y $x(s+t)=R'x(s-t)$. Por lo tanto $x(t+2s)=R'x(-t)=R'Rx(t)$. La aplicación $R'R$ actúa sobre posiciones y velocidades mediante la permutación $\sigma'\sigma$, que es un $3$-ciclo, así que $(R'R)^3=\mathrm{id}$.
+\end{proof}
+
+Probamos con Krawczyk la existencia de un cero de $(v_x,v_y,s)\mapsto G'(\varphi_s(x_0(v_x,v_y)))$ cerca de $s\approx T/6$, donde $G'$ es el análogo de $G$ para $\Fix(R')$. Luego comprobamos con intervalos que $(v_x,v_y,3s)$ está en la caja de unicidad de la prueba de existencia. Por unicidad, la órbita certificada es la coreografía. Es una variante con reversores del argumento de~\cite[Teor.~4.5]{KS07}.
+
+\subsection{Aceptación}\label{sec:acept}
+
+Una corrida se acepta, y el programa devuelve código de salida $0$, solo si Krawczyk cierra, se cumplen todas las desigualdades del Lema~\ref{lem:crit}, los valores del catálogo $(v_x,v_y,T,\omega_1,\omega_2)$ están dentro de los encierros certificados y se cumplen las dos condiciones de consistencia. Cada corrida aceptada escribe un certificado JSON con la caja de existencia; los encierros del periodo, la energía, la distancia mínima, la monodromía $12\times12$ y el bloque reducido; $s_1$, $s_2$, $\Delta$, $p(\pm2)$, $T_k$ y $\omega_k$; y la línea de comandos completa y los tiempos.
+
+\section{Resultados}\label{sec:resultados}
+
+La Tabla~\ref{tab:corridas} reúne los parámetros de las corridas aceptadas, la Tabla~\ref{tab:orbitas} los datos orbitales certificados y la Tabla~\ref{tab:espectro} los datos espectrales. Todos los números provienen de los certificados. Los extremos de los intervalos se redondean hacia afuera. Una cadena de dígitos seguida de ``$\dots$'' muestra solo los dígitos comunes a ambos extremos del encierro, de modo que todo dígito impreso es correcto.
+
+\begin{table}[ht]
+\centering\small
+\caption{Corridas aceptadas. $N=1$ indica disparo simple. ``Cociente'' es $\protect\max|K-u_0|/\rho$ (Krawczyk cierra cuando es $<1$). $d_{\protect\min}$ es una cota inferior rigurosa de la distancia entre dos cuerpos cualesquiera durante un periodo.}
+\label{tab:corridas}
+\begin{tabular}{lcccccccr}
+\toprule
+Fila & Aritmética & Orden & $N$ & Dim. & $\rho$ & Cociente & $d_{\min}\ge$ & CPU \\
+\midrule
+6  & MPFR 128 & 30 & 1  & 3   & $1.5\cdot10^{-23}$ & 0.324 & 0.352 & 10 min \\
+7  & MPFR 128 & 30 & 1  & 3   & $3.7\cdot10^{-25}$ & 0.343 & 0.483 & 10 min \\
+8  & MPFR 192 & 40 & 16 & 183 & $1.7\cdot10^{-44}$ & 0.029 & $5.88\cdot10^{-3}$ & 1.0 h \\
+13 & MPFR 128 & 30 & 32 & 375 & $1.1\cdot10^{-24}$ & 0.014 & $6.72\cdot10^{-3}$ & 27 min \\
+15 & MPFR 192 & 40 & 32 & 375 & $2.4\cdot10^{-42}$ & 0.013 & $1.15\cdot10^{-3}$ & 1.6 h \\
+\midrule
+1 (ocho) & MPFR 128 & 30 & 1 & 3 & $1.6\cdot10^{-31}$ & 0.265 & 0.689 & 1.4 min \\
+1 (ocho) & doble  & 20 & 1 & 3 & $6.6\cdot10^{-10}$ & 0.359 & 0.689 & 7 s \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[ht]
+\centering\small
+\caption{Velocidades iniciales, periodos y energías certificados. $T^*=T|E|^{3/2}$.}
+\label{tab:orbitas}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{l>{$}l<{$}>{$}l<{$}>{$}l<{$}>{$}l<{$}>{$}l<{$}}
+\toprule
+Fila & v_x & v_y & T & E & T^* \\
+\midrule
+6  & 0.25543093565075946\dots & 0.51638583901511426\dots & 35.043087021667389223\dots & -1.5043021071317022\dots & 64.6554223318\dots\\
+7  & 0.41035499598374823\dots & 0.55198543567240787\dots & 57.545253939833802961\dots & -1.0807625682301601\dots & 64.6554223318\dots\\
+8  & 0.40949459130364840\dots & 0.36282316546933995\dots & 33.867750721443277860\dots & -1.6020205908755977\dots & 68.6733913870\dots\\
+13 & 0.47635276422315939\dots & 0.37894344972637217\dots & 53.471491431130890737\dots & -1.3884697177792946\dots & 87.4836543742\dots\\
+15 & 0.39604946505582118\dots & 0.35294139301592749\dots & 46.134073552227263069\dots & -1.6557315829749234\dots & 98.2894043536\dots\\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\begin{table}[ht]
+\centering\small
+\caption{Datos de estabilidad certificados. Los márgenes son cotas inferiores de la distancia de las trazas $T_1,T_2$ al borde $\pm2$ de la región de estabilidad.}
+\label{tab:espectro}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{l>{$}l<{$}>{$}l<{$}>{$}c<{$}>{$}c<{$}>{$}l<{$}>{$}l<{$}}
+\toprule
+Fila & T_1 & T_2 & 2-T_1 & T_2+2 & \omega_1 & \omega_2\\
+\midrule
+6 & [1.08706250886, 1.08706255746] & [-0.27757722332, -0.27757717773] & 0.912 & 1.722 & 0.15854346\dots & 0.27216042\dots\\
+7 & [1.08706253280, 1.08706253352] & [-0.27757720085, -0.27757720021] & 0.912 & 1.722 & 0.158543465\dots & 0.272160427\dots\\
+8 & [1.94893438116525, 1.94893438116529] & [-0.34423076365222, -0.34423076365218] & 0.0510 & 1.655 & 0.0360423293353\dots & 0.27753009627215\dots\\
+13 & [1.8647919746, 1.8684118764] & [0.4167464550, 0.4201060561] & 0.131 & 2.416 & [0.0580, 0.0589] & [0.21631, 0.21660]\\
+15 & [1.98298297417953, 1.98298297417954] & [-1.84092729107039, -1.84092729107038] & 0.0170 & 0.159 & 0.0207764037014846\dots & 0.4360943281401209\dots\\
+\midrule
+1 (ocho) & [1.99719996418407, 1.99719996418408] & [-0.59519333503743, -0.59519333503742] & 0.0028 & 1.404 & 0.0084227247081313\dots & 0.298092529004750\dots\\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\begin{teorema}[Coreografía $8^7$ de \Suv]\label{thm:k7}
+La fila $6$ de~\cite{HHT} define una órbita periódica sin colisiones. Es linealmente estable, es una coreografía y
+\begin{gather*}
+T\in[35.043087021667382,\ 35.04308702166739],\qquad T^*=64.6554223318\dots,\\
+\omega_1=0.15854346\dots,\qquad \omega_2=0.27216042\dots.
+\end{gather*} Lo mismo vale para la fila $7$, con los encierros de las Tablas~\ref{tab:orbitas} y~\ref{tab:espectro}.
+\end{teorema}
+
+Las filas $6$ y $7$ describen la misma órbita en dos normalizaciones. Sus valores de $T^*$ coinciden en al menos $47$ dígitos, tienen los mismos ángulos de estabilidad y la misma palabra de sicigias $(213)^{14}$; \cite[\S5.3]{HHT} señala que $286$ soluciones aparecen como dos filas contiguas del catálogo. Una integración en punto flotante de la fila $7$ pasa, tras reescalar por $s=1.3918895\dots$, a menos de $10^{-11}$ de la condición inicial de la fila $6$. Certificamos ambas filas por separado; la identificación en sí no está certificada con intervalos. La órbita es el satélite estable $k=7$ de la figura en ocho hallado por \Suv~\cite{Suv14}, las entradas $7$ y $8$ de~\cite[Tabla~1]{SS16} y ``NC1 ($8^7$)'' en~\cite{D18}.
+
+\begin{teorema}[VIIb.7.A, fila $8$]\label{thm:r8}
+La órbita de la fila $8$ existe y es linealmente estable. Su periodo $T$, la distancia mínima entre cuerpos $d_{\min}$ y los ángulos de estabilidad cumplen
+\begin{gather*}
+T\in[33.867750721443272,\ 33.867750721443279],\qquad d_{\min}\ge5.88\cdot10^{-3},\\
+\omega_1\in[0.03604232933536071,\ 0.03604232933536992],\\
+\omega_2\in[0.27753009627215397,\ 0.27753009627215586].
+\end{gather*}
+\end{teorema}
+
+\begin{teorema}[VIIb.9.A, fila $13$]\label{thm:r13}
+La órbita de la fila $13$ existe y es linealmente estable. Su periodo, la distancia mínima entre cuerpos y las trazas de estabilidad cumplen
+\begin{gather*}
+T\in[53.471491431130886,\ 53.47149143113089],\qquad d_{\min}\ge6.72\cdot10^{-3},\\
+T_1\in[1.8647919746,\ 1.8684118764],\qquad T_2\in[0.4167464550,\ 0.4201060561].
+\end{gather*}
+\end{teorema}
+
+Las trazas de la fila $13$ quedan certificadas con apenas unos tres dígitos. Esto alcanza para el criterio del Lema~\ref{lem:crit}, pero estos encierros no deben leerse como una medición de los ángulos.
+
+\begin{teorema}[VIIb.10.A, fila $15$]\label{thm:r15}
+La órbita de la fila $15$ existe y es linealmente estable. Su periodo, la distancia mínima entre cuerpos y los ángulos de estabilidad cumplen
+\begin{gather*}
+T\in[46.13407355222726,\ 46.134073552227264],\qquad d_{\min}\ge1.15\cdot10^{-3},\\
+\omega_1\in[0.020776403701484668,\ 0.02077640370148467],\\
+\omega_2\in[0.43609432814012095,\ 0.436094328140121].
+\end{gather*}
+En particular, $2-T_1\ge0.0170$.
+\end{teorema}
+
+El Teorema~\ref{thm:main} es la conjunción de los Teoremas~\ref{thm:k7} a~\ref{thm:r15}.
+
+\paragraph{Control: la figura en ocho.} La figura en ocho (fila $1$) se certifica en aritmética doble, híbrida y MPFR. Sus ángulos de estabilidad son
+\begin{gather*}
+\omega_1\in[8.4227247081313778,\ 8.4227247081313794]\cdot10^{-3},\\
+\omega_2\in[0.29809252900475008,\ 0.29809252900475014].
+\end{gather*}
+Estos encierros contienen los valores de~\cite{HHT} y están dentro de los encierros de las trazas de~\cite[Tabla~4]{KS07}. El ancho del encierro de $T_1$ baja de $8.6\cdot10^{-6}$ en~\cite{KS07} a $9.2\cdot10^{-23}$. A diferencia de 2007, la prueba también funciona en doble precisión. Se certifica además su carácter de coreografía. La fila $2$, ya certificada por otros, se volvió a certificar como referencia de tiempos.
+
+\section{Verificaciones independientes}\label{sec:verif}
+
+Una revisión separada, hecha en dos rondas con código propio, no encontró ningún problema fatal ni grave. Realizó las verificaciones siguientes.
+
+\begin{itemize}
+\item \emph{Integrador.} Un integrador de Taylor independiente en \texttt{\_\_float128}, de órdenes $24$ y $30$ con diferenciación automática exacta, no usa CAPD ni la simetría reversora. Para las filas $1$, $6$, $7$, $8$, $13$ y $15$ integra el periodo completo. Las $144$ entradas de la monodromía resultante, así como $T_1$, $T_2$, $\omega_1$ y $\omega_2$, caen dentro de los encierros certificados.
+\item \emph{Polinomio característico.} El polinomio característico de la monodromía completa se factoriza como $(\lambda-1)^8$ por un polinomio de grado cuatro que no se anula en $1$. Los restos de la división son menores que $3\cdot10^{-28}$ para las filas $1$, $6$ y $7$, y el factor de grado cuatro es recíproco con un error menor que $5\cdot10^{-23}$ para las filas $8$, $13$ y $15$.
+\item \emph{Coreografía.} Una verificación en punto flotante confirma que $\min_P|x(T/3)-Px(0)|<10^{-31}$, con $P$ una permutación cíclica, para las filas $1$, $6$ y $7$. Para las filas $8$, $13$ y $15$ esa cantidad es de orden $1$, así que esas órbitas no son coreografías.
+\item \emph{Repeticiones.} Las corridas de las filas $6$ y $13$ y la de coreografía de la fila $6$ se repitieron con binarios recompilados. La salida JSON es idéntica bit a bit, salvo las líneas de comandos y los tiempos.
+\item \emph{Cota del producto punto medio.} La cota de error de la monodromía en disparo múltiple se volvió a deducir y se probó en aritmética racional exacta en $300$ casos, incluidos casos adversariales, sin que fallara nunca.
+\end{itemize}
+
+La revisión señaló además cinco puntos menores, ninguno de los cuales afecta un resultado. Primero, la evaluación de CAPD sobre un intervalo de tiempo podría dejar un hueco mínimo si el extremo derecho cayera estrictamente dentro de un paso de ancho no nulo. Esto no puede ocurrir aquí, porque CAPD trunca los tamaños de paso a $5$ bits de mantisa y las sumas de pasos son exactas, pero el código no lo comprueba. Segundo, en modo coreografía el radio de la caja de unicidad se pasa por línea de comandos en lugar de leerse del certificado de existencia; coincide en las tres corridas. Tercero, el certificado de la fila $8$ lo produjo una versión anterior del programa de disparo múltiple, que se conserva en el repositorio. Cuarto, en modo coreografía el código de salida $0$ no exige que los valores del catálogo estén en la caja. Quinto, la numeración de los teoremas de~\cite{KS07} se tomó del preprint de los autores.
+
+\paragraph{Base de confianza.} Las pruebas dependen de CAPD::DynSys~6.1.0 (commit \texttt{37057e5}), MPFR, GMP, la biblioteca de intervalos filib, el compilador \texttt{g++} y los modos de redondeo IEEE~754. No auditamos ese código. Las convenciones de CAPD de las que dependemos (la normalización del hessiano y el comportamiento del mapa temporal en modo no riguroso) se probaron por separado.
+
+\section{Qué no funcionó, y por qué}\label{sec:limites}
+
+\begin{itemize}
+\item \emph{Encuentros cercanos.} Con disparo simple, el encierro explota al atravesar casi-colisiones. Para la fila $8$, cuya distancia de encuentro es $5.9\cdot10^{-3}$, incluso un encierro puntual se infla en un factor de alrededor de $10^{23}$, y las corridas con $192$ y $256$ bits fallaron o no terminaron. El disparo múltiple elimina el problema.
+\item \emph{Existencia sin estabilidad.} Con $128$ bits, el disparo múltiple certifica la existencia para las filas $8$ y $15$, pero el producto de las derivadas de los tramos resulta demasiado ancho para el criterio espectral. Con $192$ bits deja de serlo.
+\item \emph{Órbitas largas.} Para la fila $71$ ($T\approx126$, sin encuentros cercanos), la existencia queda certificada tanto con disparo simple como con $N=32$, pero la estabilidad no: el producto intervalar de matrices punto medio pierde demasiada precisión.
+\item \emph{Encuentros muy cercanos.} Para la fila $59$ ($d_{\min}\approx4.9\cdot10^{-5}$) falla incluso un tramo corto. Haría falta la regularización de Levi-Civita~\cite{LC06}, que nuestro código no implementa.
+\end{itemize}
+
+\paragraph{Alcance.} El catálogo tiene $278$ filas con $\min(\omega_1,\omega_2)>10^{-2}$. Representan $187$ órbitas distintas, de las cuales $177$ no están cubiertas por ninguna certificación rigurosa que conozcamos. Sobre las cuatro órbitas certificadas aquí y la fila $2$, el costo mediano fue de unos $31$\,s de CPU por unidad de periodo. Una extrapolación lineal da unas $485$ horas de CPU para el conjunto restante (rango $283$--$1948$\,h), y $168$ de las $177$ órbitas requerirían más de una hora cada una. Además, el $47\%$ tiene un encuentro a distancia menor que $10^{-3}$. Consideramos inviable un barrido completo con el código actual. Requeriría regularización, álgebra lineal por bloques para $N$ grande y una elección automática de la precisión.
+
+\section{Relación con trabajos previos}\label{sec:prioridad}
+
+Buscamos en arXiv, Zenodo, GitHub y la galería \url{threebodyorbits.com}, en las citas de los artículos clave en OpenAlex y en las listas de referencias de~\cite{HHT,D18,SS16,LL17}. La búsqueda se cerró el 7 de diciembre de 2026. Encontramos las siguientes certificaciones rigurosas de órbitas del catálogo~\cite{HHT}.
+\begin{itemize}
+\item Kapela y Simó~\cite{KS07,KS17} tratan la figura en ocho (fila $1$): estabilidad lineal y luego estabilidad KAM.
+\item Un depósito de Sonny en Zenodo~\cite{Sonny} certifica $34$ órbitas con Arb y Krawczyk, con estabilidad KAM para nueve de ellas; trece de esas órbitas están en el catálogo.
+\item Depósitos de D.~Nguyen en Zenodo~\cite{Nguyen} cubren las filas $4$ y $88$, con estabilidad lineal y KAM.
+\item Un depósito de T.~Takimoto en Zenodo~\cite{Takimoto} prueba la existencia de órbitas de frenado (\emph{brake orbits}) de otro catálogo; ninguna está en~\cite{HHT}.
+\end{itemize}
+La correspondencia se estableció por contenido: abrimos los archivos depositados, comprobamos si $(v_x,v_y,T)$ caía en sus cajas certificadas y comparamos $T^*$ y las palabras de sicigias. En conjunto, estos trabajos cubren las $17$ filas $1$, $2$, $3$, $4$, $5$, $9$, $10$, $11$, $16$, $18$, $19$, $29$, $67$, $68$, $86$, $87$, $88$. Ninguna de las filas $6$, $7$, $8$, $13$, $15$ está entre ellas.
+
+No consultamos directamente Google Scholar ni ResearchGate, ni la tesis doctoral de D.~Rose (Sídney, 2016), ni la tesis de maestría de A.~Hudomal (2015), ni el texto completo de~\cite{Suv14}. La búsqueda en Zenodo se basa en metadatos, así que podría haberse escapado un depósito no indexado. Por eso afirmamos que son las primeras demostraciones rigurosas \emph{que conocemos}, no que no existan otras.
+
+Las órbitas de las filas $8$, $13$ y $15$ son VIIb.7.A, VIIb.9.A y VIIb.10.A en~\cite{D18}, y los números $8$, $13$ y $15$ de la clase I.A en~\cite{LL17}. Las identificamos recalculando $T^*$ y las palabras de sicigias a partir de los datos del catálogo, e integrando las condiciones iniciales de la galería de Belgrado. Antes de este trabajo, la estabilidad de las filas $8$ y $13$ se conocía solo por cálculos de punto flotante~\cite{D18,HHT}, y la de la fila $15$ solo por~\cite{HHT}.
+
+\section*{Disponibilidad de datos y código}
+
+El código fuente en C++ (con sus hashes SHA-256 y cada versión anterior que produjo un certificado), todos los certificados y registros, las verificaciones independientes, los intentos fallidos y las instrucciones de compilación están en el directorio \nolinkurl{results/three-body-certified-orbits/verification/} del repositorio \url{https://github.com/martinezmarcos/open-conjectures}. Los archivos del catálogo~\cite{HHT} no se redistribuyen. Pueden descargarse de \url{https://db2.fmi.uni-sofia.bg/3bodystab971/} y verificarse con los hashes SHA-256 que figuran en el repositorio. La figura en ocho se certifica en unos $10$\,s; la fila $13$ tarda unos $30$\,min.
+
+\section*{Agradecimientos}
+
+Los cálculos, la revisión adversarial y la búsqueda bibliográfica se realizaron con la asistencia de Claude (Anthropic), un sistema de inteligencia artificial, con agentes separados para cada tarea. Este manuscrito no ha pasado por revisión por pares.
+
+\begin{thebibliography}{99}\small
+
+\bibitem{CAPD} T.~Kapela, M.~Mrozek, D.~Wilczak, P.~Zgliczy\'nski, \emph{CAPD::DynSys: a flexible C++ toolbox for rigorous numerical analysis of dynamical systems}, Commun.\ Nonlinear Sci.\ Numer.\ Simul.\ \textbf{101} (2021) 105578. Código: \url{https://github.com/CAPDGroup/CAPD}, commit \texttt{37057e5}.
+
+\bibitem{CM00} A.~Chenciner, R.~Montgomery, \emph{A remarkable periodic solution of the three-body problem in the case of equal masses}, Ann.\ of Math.\ \textbf{152} (2000) 881--901.
+
+\bibitem{D18} V.~\Dmi, A.~Hudomal, M.~Shibayama, A.~Sugita, \emph{Linear stability of periodic three-body orbits with zero angular momentum and topological dependence of Kepler's third law: a numerical test}, J.\ Phys.\ A \textbf{51} (2018) 315101, arXiv:1705.03728.
+
+\bibitem{HHT} I.~Hristov, R.~Hristova, K.~Tanikawa, \emph{An extensive search for stable periodic orbits of the equal-mass zero angular momentum three-body problem}, New Astronomy \textbf{125} (2026) 102528, arXiv:2510.22802. Datos: \url{https://db2.fmi.uni-sofia.bg/3bodystab971/}.
+
+\bibitem{KS07} T.~Kapela, C.~Simó, \emph{Computer assisted proofs for nonsymmetric planar choreographies and for stability of the Eight}, Nonlinearity \textbf{20} (2007) 1241--1255.
+
+\bibitem{KS17} T.~Kapela, C.~Simó, \emph{Rigorous KAM results around arbitrary periodic orbits for Hamiltonian systems}, Nonlinearity \textbf{30} (2017) 965--986, arXiv:1105.3235.
+
+\bibitem{KZ03} T.~Kapela, P.~Zgliczy\'nski, \emph{The existence of simple choreographies for the $N$-body problem---a computer-assisted proof}, Nonlinearity \textbf{16} (2003) 1899--1918.
+
+\bibitem{Kra69} R.~Krawczyk, \emph{Newton-Algorithmen zur Bestimmung von Nullstellen mit Fehlerschranken}, Computing \textbf{4} (1969) 187--201.
+
+\bibitem{LC06} T.~Levi-Civita, \emph{Sur la r\'esolution qualitative du probl\`eme restreint des trois corps}, Acta Math.\ \textbf{30} (1906) 305--327.
+
+\bibitem{LL17} X.~Li, S.~Liao, \emph{More than six hundred new families of Newtonian periodic planar collisionless three-body orbits}, Sci.\ China Phys.\ Mech.\ Astron.\ \textbf{60} (2017) 129511, arXiv:1705.00527.
+
+\bibitem{Loh87} R.~J.~Lohner, \emph{Enclosing the solutions of ordinary initial and boundary value problems}, en: Computer Arithmetic: Scientific Computation and Programming Languages, Teubner, Stuttgart, 1987, 255--286.
+
+\bibitem{Moore93} C.~Moore, \emph{Braids in classical dynamics}, Phys.\ Rev.\ Lett.\ \textbf{70} (1993) 3675--3679.
+
+\bibitem{MPFR} L.~Fousse, G.~Hanrot, V.~Lef\`evre, P.~P\'elissier, P.~Zimmermann, \emph{MPFR: a multiple-precision binary floating-point library with correct rounding}, ACM Trans.\ Math.\ Software \textbf{33} (2007) 13.
+
+\bibitem{Neu90} A.~Neumaier, \emph{Interval Methods for Systems of Equations}, Cambridge University Press, 1990.
+
+\bibitem{Nguyen} D.~Nguyen, depósitos en Zenodo, doi:10.5281/zenodo.24237402, 10.5281/zenodo.24399059, 10.5281/zenodo.24517889 (2026).
+
+\bibitem{SD13} M.~\Suv, V.~\Dmi, \emph{Three classes of Newtonian three-body planar periodic orbits}, Phys.\ Rev.\ Lett.\ \textbf{110} (2013) 114301.
+
+\bibitem{Sonny} Sonny, depósitos en Zenodo, doi:10.5281/zenodo.24593127, 10.5281/zenodo.24634224 (2026).
+
+\bibitem{SS16} M.~\Suv, M.~Shibayama, \emph{Three topologically nontrivial choreographic motions of three bodies}, Celest.\ Mech.\ Dyn.\ Astron.\ \textbf{124} (2016) 155--162.
+
+\bibitem{Suv14} M.~\Suv, \emph{Numerical search for periodic solutions in the vicinity of the figure-eight orbit: slaloming around singularities on the shape sphere}, Celest.\ Mech.\ Dyn.\ Astron.\ \textbf{119} (2014) 369--377.
+
+\bibitem{Takimoto} T.~Takimoto, depósito en Zenodo, doi:10.5281/zenodo.23830274 (2026).
+
+\bibitem{WZ11} D.~Wilczak, P.~Zgliczy\'nski, \emph{$C^r$-Lohner algorithm}, Schedae Informaticae \textbf{20} (2011) 9--46.
+
+\end{thebibliography}
+\end{document}

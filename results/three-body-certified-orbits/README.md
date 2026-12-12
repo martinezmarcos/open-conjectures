@@ -22,6 +22,7 @@ As a control, the method reproduces the figure-eight's stability (Kapela–Simó
 - Minimality of the period.
 - Anything about the remaining 177 uncovered orbits of the catalogue's ω_min > 10⁻² class. A batch attempt showed that close binary encounters make the present method cost hours per orbit (see [PROOF.md §5](PROOF.md#5-what-failed-and-why)).
 
+- [paper/](paper/): the write-up as a paper, in English and Spanish (LaTeX source and PDF).
 - [PROOF.md](PROOF.md): the method, the theorems with their certified enclosures, and the failures.
 - [AUDIT.md](AUDIT.md): sources, the priority search, the independent checks, and what was and was not checked.
 - [verification/](verification/): the C++/CAPD source, all certificates and logs, the independent re-checks, and how to reproduce.

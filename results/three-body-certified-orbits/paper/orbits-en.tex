@@ -1,0 +1,407 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[english]{babel}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage[margin=2.6cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{graphicx}
+\usepackage[hidelinks]{hyperref}
+\setlength{\emergencystretch}{2em}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Fix}{\operatorname{Fix}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\Suv}{\v{S}uvakov}
+\newcommand{\Dmi}{Dmitra\v{s}inovi\'c}
+
+\title{Computer-assisted proofs of existence and linear stability\\
+for four periodic orbits of the equal-mass three-body problem}
+\author{Marcos Martinez Jaime\\[2pt]\small Independent researcher}
+\date{December 2026\\[2pt]\small Preprint, not peer reviewed}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We prove, by computer-assisted arguments based on interval arithmetic, that four periodic orbits of the planar three-body problem with equal masses and zero angular momentum exist and are linearly (elliptically) stable. The orbits come from the recent catalogue of Hristov, Hristova and Tanikawa. One is \Suv's stable choreography $8^7$, which occupies two rows of the catalogue; for it we also prove that the three bodies move on a single curve. The other three are orbits of the moth type, labelled VIIb.7.A, VIIb.9.A and VIIb.10.A by \Dmi{} et al. Until now their stability rested on floating-point computations only, and VIIb.10.A is not listed among the linearly stable orbits of \Dmi{} et al.\ (2018). The proofs combine a reversible shooting formulation, the Krawczyk operator applied in dimension up to $375$ through multiple shooting, Taylor--Lohner enclosures of the variational equations in multiple-precision interval arithmetic, and a stability criterion on a $4\times4$ block of the monodromy matrix obtained by symplectic reduction. As a control, the same code reproduces the linear stability of the figure-eight, with enclosures about $10^{17}$ times narrower than those of Kapela and Sim\'o (2007). Source code, certificates and independent checks are public.
+\end{abstract}
+
+\section{Introduction}
+
+The search for periodic orbits of the three-body problem has changed character in the last fifteen years. After the figure-eight choreography, found numerically by Moore~\cite{Moore93} and proved to exist by Chenciner and Montgomery~\cite{CM00}, \Suv{} and \Dmi{}~\cite{SD13} reported thirteen new families of periodic orbits with zero angular momentum, and later searches raised the count to hundreds~\cite{LL17} and beyond. In 2025 Hristov, Hristova and Tanikawa~\cite{HHT} published an extensive search aimed specifically at \emph{stable} orbits of the equal-mass, zero-angular-momentum problem, with initial conditions and periods given to $100$ digits and stability angles to $40$ digits.
+
+All of these results are numerical. The rigorous side is much thinner. Kapela and Zgliczy\'nski~\cite{KZ03} proved the existence of choreographies with interval methods; Kapela and Sim\'o~\cite{KS07} proved the linear stability of the figure-eight and later~\cite{KS17} its KAM stability. To our knowledge, the only other rigorous certifications of orbits from the catalogue~\cite{HHT} are recent public deposits that cover $17$ of its rows (Section~\ref{sec:priority}).
+
+In this paper we prove existence and linear stability for four further orbits of~\cite{HHT}. None of them was covered by previous rigorous work.
+
+\begin{theorem}[Main result]\label{thm:main}
+Each of the following periodic orbits of the planar equal-mass three-body problem exists, has zero angular momentum, has no collisions, and is linearly stable in the sense of Definition~\ref{def:stab}:
+\begin{enumerate}
+\item \Suv's choreography $8^7$ (rows $6$ and $7$ of~\cite{HHT}); moreover, it is a choreography: the three bodies travel along one closed curve, shifted in time by one third of the period;
+\item the moth-type orbit VIIb.7.A of~\cite{D18} (row $8$ of~\cite{HHT});
+\item the moth-type orbit VIIb.9.A of~\cite{D18} (row $13$);
+\item the moth-type orbit VIIb.10.A of~\cite{D18} (row $15$).
+\end{enumerate}
+Each orbit is the unique solution with initial data of the form~\eqref{eq:ic} in an explicit box around the catalogue value. Certified enclosures of periods, energies, minimal distances and stability angles are given in Tables~\ref{tab:orbits} and~\ref{tab:spectrum}.
+\end{theorem}
+
+The stability of the orbit of row $15$ deserves a comment. Table~II of~\cite{D18} does not list VIIb.10.A among the linearly stable orbits; its stability was claimed, numerically, only in~\cite{HHT}. We confirm it rigorously. The margin is small but comfortable for the method: the largest stability trace satisfies $2-T_1\ge 0.0170$.
+
+We do not prove KAM (nonlinear) stability, nor that the periods are minimal. The identification of rows $6$ and $7$ of the catalogue as the same orbit is numerical (Section~\ref{sec:results}). The orbits themselves are not new; they were found between 2014 and 2018~\cite{Suv14,SS16,D18,LL17}.
+
+The method follows the strategy of~\cite{KS07}: a reversible shooting map, the Krawczyk operator, and an enclosure of the monodromy matrix. Two ingredients were needed beyond it. The moth orbits pass through close binary encounters (minimal mutual distance down to $1.15\cdot10^{-3}$), and single shooting fails there however much the precision is raised; we therefore use multiple shooting with up to $32$ pieces, which turns Krawczyk into a problem of dimension $375$. And to keep the spectral enclosure sharp across many pieces we enclose the product of the piece derivatives as a product of midpoint matrices plus a rigorous error bound.
+
+The paper is organised as follows. Section~\ref{sec:setting} fixes notation and the notion of stability. Section~\ref{sec:method} describes the proof method and proves the lemmas on which it rests. Section~\ref{sec:results} states the certified results, Section~\ref{sec:checks} the independent checks, and Section~\ref{sec:limits} what failed and why. Section~\ref{sec:priority} discusses prior work.
+
+\section{Setting}\label{sec:setting}
+
+Consider three bodies of unit mass in the plane, with gravitational constant $G=1$. Write $q=(q_1,q_2,q_3)\in(\R^2)^3$ for the positions and $v=(v_1,v_2,v_3)$ for the velocities, so that the state is $x=(q,v)\in\R^{12}$. The equations of motion are Hamiltonian, with
+\[
+H(q,v)=\frac12\sum_{i=1}^3|v_i|^2-\sum_{i<j}\frac{1}{|q_i-q_j|},
+\]
+and symplectic matrix $J=\begin{psmallmatrix}0&I_6\\-I_6&0\end{psmallmatrix}$. We write $\varphi_t$ for the flow. Besides $H$, the system has the first integrals $P=\sum v_i$ (linear momentum) and $L=\sum q_i\times v_i$ (angular momentum), and the centre of mass $\sum q_i - tP$ moves uniformly.
+
+\paragraph{Initial conditions.} The catalogue~\cite{HHT} uses ``Euler half-twist'' initial data,
+\begin{equation}\label{eq:ic}
+q_1=(-1,0),\quad q_2=(0,0),\quad q_3=(1,0),\qquad v_1=v_3=(v_x,v_y),\quad v_2=-2(v_x,v_y),
+\end{equation}
+for which $P=0$, $L=0$, the centre of mass is at the origin, and $H=3(v_x^2+v_y^2)-\tfrac52$. We denote this state by $x_0(v_x,v_y)$. The problem is invariant under the scaling $q\mapsto\lambda q$, $v\mapsto\lambda^{-1/2}v$, $t\mapsto\lambda^{3/2}t$, so periods are compared through the scale-invariant period $T^*=T|E|^{3/2}$, where $E$ is the energy.
+
+\paragraph{Linear stability.} Let $x^*$ lie on a $T$-periodic orbit and let $M=D\varphi_T(x^*)$ be its monodromy matrix. The integrals and symmetries force the eigenvalue $1$ with algebraic multiplicity at least $8$: translations and boosts contribute $4$, rotations and angular momentum $2$, and the flow direction and energy $2$.
+
+\begin{definition}\label{def:stab}
+A periodic orbit with zero angular momentum is \emph{linearly stable} (or \emph{elliptic}) if the eigenvalue $1$ of $M$ has algebraic multiplicity exactly $8$ and the remaining four eigenvalues are distinct and lie on the unit circle. We then write them $e^{\pm 2\pi i\omega_1}$, $e^{\pm2\pi i\omega_2}$ with $0<\omega_1<\omega_2<\tfrac12$, and set $T_k=2\cos2\pi\omega_k$.
+\end{definition}
+
+This is the notion used in~\cite[\S4]{HHT} and, via its trace formulation, in~\cite{KS07}. Distinct eigenvalues on the unit circle are semisimple, so the linearised dynamics transverse to the trivial directions is a pair of rotations.
+
+\section{Method}\label{sec:method}
+
+All statements below are verified with interval arithmetic. We use the Taylor--Lohner integrators for $C^0$ and $C^1$ sets of the CAPD::DynSys library~\cite{CAPD,Loh87,WZ11}, in either double-precision intervals or MPFR intervals~\cite{MPFR} with directed rounding. The decimal values of the catalogue are converted to intervals with outward rounding. Floating-point computations are used only to \emph{choose} objects (approximate zeros, preconditioning matrices, bases); every such choice is then verified with intervals.
+
+\subsection{Reversible shooting}
+
+Let $\sigma$ exchange bodies $1$ and $3$, and define $R(q,v)=(-\sigma q,\sigma v)$. Then $R$ is a linear involution, and it reverses time: $\varphi_t\circ R=R\circ\varphi_{-t}$. Its fixed set is
+\[
+\Fix(R)=\{q_1=-q_3,\ q_2=0,\ v_1=v_3\},
+\]
+and the initial state~\eqref{eq:ic} belongs to it.
+
+\begin{lemma}\label{lem:rev}
+If $x_0\in\Fix(R)$ and $\varphi_\tau(x_0)\in\Fix(R)$ for some $\tau>0$, then $\varphi_{2\tau}(x_0)=x_0$.
+\end{lemma}
+
+\begin{proof}
+Let $y=\varphi_\tau(x_0)$. Then $\varphi_\tau(y)=\varphi_\tau(Ry)=R\varphi_{-\tau}(y)=Rx_0=x_0$.
+\end{proof}
+
+Membership in $\Fix(R)$ is a priori six conditions, but three suffice along our orbits. Let $y=(q,v)=\varphi_\tau(x_0)$. Since $P=0$ and the centre of mass stays at the origin, $q_1+q_3=0$ implies $q_2=0$. Then $L=q_1\times(v_1-v_3)$, and $L=0$ together with $(v_1-v_3)\cdot q_1=0$ gives $v_1=v_3$ as long as $q_1\ne0$. With $P=0$ this is all of $\Fix(R)$. We therefore solve
+\[
+F(v_x,v_y,\tau)=G\bigl(\varphi_\tau(x_0(v_x,v_y))\bigr)=0,\qquad
+G(y)=\bigl(x_1+x_3,\ y_1+y_3,\ (v_1-v_3)\cdot q_1\bigr),
+\]
+where $q_i=(x_i,y_i)$. The condition $q_1\ne0$ holds on the certified orbits, since the integration excludes collisions.
+
+\paragraph{Krawczyk operator.} For a box $X\subset\R^3$, a point $u_0\in X$ and an invertible matrix $C$, let
+\[
+K(X)=u_0-CF(u_0)+\bigl(I-C\,DF(X)\bigr)(X-u_0),
+\]
+where $DF(X)$ is an interval enclosure of $DF$ on $X$. If $K(X)\subset\operatorname{int}X$, then $F$ has a unique zero in $X$~\cite{Kra69,Neu90}. We take $u_0$ from a Newton iteration in floating point, $C\approx DF(u_0)^{-1}$, and $X$ a cube of radius $\rho$ around $u_0$. The $C^1$ enclosure of the flow over $X$ also gives a rigorous lower bound for the minimal distance between bodies on $[0,T]$, which excludes collisions.
+
+\subsection{Multiple shooting}
+
+Close encounters destroy single shooting: the wrapping effect inflates the enclosure by many orders of magnitude while the bodies pass each other (Section~\ref{sec:limits}). For rows $8$, $13$ and $15$ we split the half-period into $N\in\{16,32\}$ equal pieces. The unknowns are $U=(v_x,v_y,\tau,x_1,\dots,x_{N-1})$ with $x_k\in\R^{12}$, and the equations are
+\[
+\varphi_{\tau/N}(x_0(v_x,v_y))-x_1=0,\qquad \varphi_{\tau/N}(x_{k-1})-x_k=0\ \ (2\le k\le N-1),\qquad G\bigl(\varphi_{\tau/N}(x_{N-1})\bigr)=0.
+\]
+This is a square system of dimension $3+12(N-1)$, that is $183$ for $N=16$ and $375$ for $N=32$. Krawczyk is applied to it directly. Each piece is integrated over its own $12$-dimensional box, so wrapping no longer accumulates across encounters. A zero of this system yields a zero of $F$, and Lemma~\ref{lem:rev} applies. Since $N$ is a power of $2$, the division $\tau/N$ is exact.
+
+\subsection{Monodromy matrix}
+
+Let $x_0^*$ be the certified initial state and $D=D\varphi_\tau(x_0^*)$.
+
+\begin{lemma}\label{lem:mono}
+The monodromy matrix is $M=R\,D^{-1}R\,D$, and $D^{-1}=-J D^{\mathsf T} J$.
+\end{lemma}
+
+\begin{proof}
+With $y=\varphi_\tau(x_0^*)\in\Fix(R)$, differentiating $\varphi_\tau=R\circ\varphi_{-\tau}\circ R$ at $y$ gives $D\varphi_\tau(y)=R\,D\varphi_{-\tau}(y)R=R\,D^{-1}R$, and $M=D\varphi_\tau(y)\,D$. The second identity holds because $D$ is symplectic, $D^{\mathsf T}JD=J$, and $J^{-1}=-J$.
+\end{proof}
+
+Only half a period is integrated, and no interval matrix is inverted. In multiple shooting, $D=D_{N-1}\cdots D_0$ is a product of the piece derivatives. The naive interval product overestimates badly. Instead we write $D_k=M_k+E_k$, with $M_k$ the midpoint matrix and $E_k$ an interval error, and bound
+\[
+D-\prod_k M_k=\sum_{k}T_kE_kB_k,\qquad B_k=M_{k-1}\cdots M_0,\quad T_k=\prod_{j>k}(M_j+E_j),
+\]
+using rigorous upper bounds for the $\infty$-norms. The result, $(\prod M_k)_{ij}+[-\varepsilon,\varepsilon]$, is intersected with the naive enclosure. This bound was re-derived independently and tested in exact rational arithmetic on $300$ cases, some chosen adversarially. It was never violated (Section~\ref{sec:checks}).
+
+\subsection{Symplectic reduction and the stability criterion}
+
+Let $r$ be the infinitesimal rotation and $f$ the vector field at $x_0^*$, and let
+\[
+\mathcal K=\ker\bigl(d c_x,\,dc_y,\,dP_x,\,dP_y,\,dH,\,dL\bigr)\subset\R^{12},
+\]
+where $c$ is the centre of mass.
+
+\begin{lemma}\label{lem:red}
+$M$ preserves the flag $\operatorname{span}\{r,f\}\subset\mathcal K\subset\R^{12}$. The quotient $W=\mathcal K/\operatorname{span}\{r,f\}$ is a $4$-dimensional symplectic space. The map $\widehat M$ induced by $M$ on $W$ is symplectic, and the eigenvalues of $M$ are those of $\widehat M$ together with $1$, repeated $8$ times.
+\end{lemma}
+
+\begin{proof}
+The integrals are conserved, so $dI(Mx)=dI(x)$ for $I\in\{P,H,L\}$. For the centre of mass, $dc(M\xi)=dc(\xi)+T\,dP(\xi)$. Hence $M\mathcal K\subset\mathcal K$, and $M$ induces the identity plus a nilpotent map on $\R^{12}/\mathcal K$, which contributes $6$ eigenvalues equal to $1$. By periodicity $Mf=f$, and since rotations commute with the flow, $Mr(x_0^*)=r(\varphi_T(x_0^*))=r(x_0^*)$; this contributes $2$ more. The subspace $\mathcal K$ is the symplectic orthogonal of the span of the Hamiltonian vector fields of $c,P,H,L$. Its intersection with that span is $\operatorname{span}\{r,f\}$, because translations and boosts are not in $\mathcal K$. So $W$ is symplectic, of dimension $6-2=4$, and $\widehat M$ is symplectic because $M$ is.
+\end{proof}
+
+Since $\widehat M$ is symplectic, its characteristic polynomial is reciprocal: $\lambda^4-s_1\lambda^3+s_2\lambda^2-s_1\lambda+1$, where $s_1=\tr\widehat M$ and $s_2$ is the sum of the principal $2\times2$ minors. Dividing by $\lambda^2$ and setting $x=\lambda+\lambda^{-1}$ gives
+\[
+p(x)=x^2-s_1x+(s_2-2).
+\]
+
+\begin{lemma}\label{lem:crit}
+Suppose that, on enclosures of $s_1$ and $s_2$,
+\[
+\Delta=s_1^2-4(s_2-2)>0,\qquad p(2)>0,\qquad p(-2)>0,\qquad |s_1|<4.
+\]
+Then $p$ has two real roots $T_1>T_2$ in $(-2,2)$, and the orbit is linearly stable, with $T_k=2\cos2\pi\omega_k$.
+\end{lemma}
+
+\begin{proof}
+$\Delta>0$ gives two distinct real roots. Because $p(\pm2)>0$ and the vertex $s_1/2$ lies in $(-2,2)$, both roots lie in $(-2,2)$. Each root $x$ of $p$ corresponds to the pair $\lambda=e^{\pm i\theta}$ with $2\cos\theta=x$, which is non-real because $x\ne\pm2$. The four multipliers are therefore distinct, lie on the unit circle, and differ from $1$, so the multiplicity of $1$ is exactly $8$ by Lemma~\ref{lem:red}.
+\end{proof}
+
+This criterion is equivalent to Theorem~6.1 of~\cite{KS07}. In practice we build a basis $B=[r,f,w_1,\dots,w_4,z_1,\dots,z_6]$ in which $B^{-1}MB$ is block upper triangular, with $\widehat M$ as the central $4\times4$ block. The vectors $r$ and $f$ are evaluated with intervals over the existence box. The $w_k$ are images, under an interval enclosure of the exact projector onto $\mathcal K$ at $x_0^*$, of numerically chosen vectors. The $z_k$ are fixed. The interval matrix $B$ therefore contains the exact basis at $x_0^*$, and the central block of the interval product $B^{-1}MB$ contains $\widehat M$. We also check two consistency conditions that the exact matrix satisfies: the coefficient $s_3$ of $\lambda$ meets the enclosure of $s_1$, and $\det\widehat M$ contains $1$. The blocks that must vanish contain $0$.
+
+\subsection{Choreography}
+
+Let $R'(q,v)=(-\sigma'q,\sigma'v)$, where $\sigma'$ exchanges bodies $2$ and $3$. Its fixed set is $\{q_1=0,\ q_2=-q_3,\ v_2=v_3\}$.
+
+\begin{lemma}\label{lem:coreo}
+If $x_0\in\Fix(R)$ and $\varphi_s(x_0)\in\Fix(R')$, then $x(t+2s)=R'R\,x(t)$ for all $t$, where $R'R$ permutes the bodies cyclically. Consequently the orbit has period $6s$ and is a choreography: each body follows the same curve, shifted by $2s$.
+\end{lemma}
+
+\begin{proof}
+By reversibility $x(-t)=Rx(t)$ and $x(s+t)=R'x(s-t)$. Hence $x(t+2s)=R'x(-t)=R'Rx(t)$. The map $R'R$ acts on positions and velocities by the permutation $\sigma'\sigma$, which is a $3$-cycle, so $(R'R)^3=\mathrm{id}$.
+\end{proof}
+
+We prove by Krawczyk a zero of $(v_x,v_y,s)\mapsto G'(\varphi_s(x_0(v_x,v_y)))$ near $s\approx T/6$, where $G'$ is the analogue of $G$ for $\Fix(R')$. We then check with intervals that $(v_x,v_y,3s)$ lies in the uniqueness box of the existence proof. By uniqueness, the certified orbit is the choreography. This is a reverser variant of the argument of~\cite[Thm.~4.5]{KS07}.
+
+\subsection{Acceptance}\label{sec:accept}
+
+A run is accepted, and the program returns exit code $0$, only if Krawczyk closes, all inequalities of Lemma~\ref{lem:crit} hold, the catalogue values $(v_x,v_y,T,\omega_1,\omega_2)$ lie in the certified enclosures, and the two consistency conditions hold. Each accepted run writes a JSON certificate with the existence box, the enclosures of the period, energy, minimal distance, $12\times12$ monodromy and reduced block, $s_1$, $s_2$, $\Delta$, $p(\pm2)$, $T_k$ and $\omega_k$, and the full command line and timings.
+
+\section{Results}\label{sec:results}
+
+Table~\ref{tab:runs} lists the parameters of the accepted runs, Table~\ref{tab:orbits} the certified orbital data, and Table~\ref{tab:spectrum} the spectral data. All numbers are taken from the certificates. Interval end points are rounded outward. A digit string followed by ``$\dots$'' lists only digits shared by both end points of the enclosure, so every printed digit is correct.
+
+\begin{table}[ht]
+\centering\small
+\caption{Accepted runs. $N=1$ means single shooting. ``Ratio'' is $\max|K-u_0|/\rho$ (Krawczyk closes when it is $<1$). $d_{\min}$ is a rigorous lower bound on the distance between any two bodies over one period.}
+\label{tab:runs}
+\begin{tabular}{lcccccccr}
+\toprule
+Row & Arithmetic & Order & $N$ & Dim. & $\rho$ & Ratio & $d_{\min}\ge$ & CPU \\
+\midrule
+6  & MPFR 128 & 30 & 1  & 3   & $1.5\cdot10^{-23}$ & 0.324 & 0.352 & 10 min \\
+7  & MPFR 128 & 30 & 1  & 3   & $3.7\cdot10^{-25}$ & 0.343 & 0.483 & 10 min \\
+8  & MPFR 192 & 40 & 16 & 183 & $1.7\cdot10^{-44}$ & 0.029 & $5.88\cdot10^{-3}$ & 1.0 h \\
+13 & MPFR 128 & 30 & 32 & 375 & $1.1\cdot10^{-24}$ & 0.014 & $6.72\cdot10^{-3}$ & 27 min \\
+15 & MPFR 192 & 40 & 32 & 375 & $2.4\cdot10^{-42}$ & 0.013 & $1.15\cdot10^{-3}$ & 1.6 h \\
+\midrule
+1 (eight) & MPFR 128 & 30 & 1 & 3 & $1.6\cdot10^{-31}$ & 0.265 & 0.689 & 1.4 min \\
+1 (eight) & double  & 20 & 1 & 3 & $6.6\cdot10^{-10}$ & 0.359 & 0.689 & 7 s \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[ht]
+\centering\small
+\caption{Certified initial velocities, periods and energies. $T^*=T|E|^{3/2}$.}
+\label{tab:orbits}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{l>{$}l<{$}>{$}l<{$}>{$}l<{$}>{$}l<{$}>{$}l<{$}}
+\toprule
+Row & v_x & v_y & T & E & T^* \\
+\midrule
+6  & 0.25543093565075946\dots & 0.51638583901511426\dots & 35.043087021667389223\dots & -1.5043021071317022\dots & 64.6554223318\dots\\
+7  & 0.41035499598374823\dots & 0.55198543567240787\dots & 57.545253939833802961\dots & -1.0807625682301601\dots & 64.6554223318\dots\\
+8  & 0.40949459130364840\dots & 0.36282316546933995\dots & 33.867750721443277860\dots & -1.6020205908755977\dots & 68.6733913870\dots\\
+13 & 0.47635276422315939\dots & 0.37894344972637217\dots & 53.471491431130890737\dots & -1.3884697177792946\dots & 87.4836543742\dots\\
+15 & 0.39604946505582118\dots & 0.35294139301592749\dots & 46.134073552227263069\dots & -1.6557315829749234\dots & 98.2894043536\dots\\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\begin{table}[ht]
+\centering\small
+\caption{Certified stability data. The margins are lower bounds for the distance of the traces $T_1,T_2$ to the boundary $\pm2$ of the stability region.}
+\label{tab:spectrum}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{l>{$}l<{$}>{$}l<{$}>{$}c<{$}>{$}c<{$}>{$}l<{$}>{$}l<{$}}
+\toprule
+Row & T_1 & T_2 & 2-T_1 & T_2+2 & \omega_1 & \omega_2\\
+\midrule
+6 & [1.08706250886, 1.08706255746] & [-0.27757722332, -0.27757717773] & 0.912 & 1.722 & 0.15854346\dots & 0.27216042\dots\\
+7 & [1.08706253280, 1.08706253352] & [-0.27757720085, -0.27757720021] & 0.912 & 1.722 & 0.158543465\dots & 0.272160427\dots\\
+8 & [1.94893438116525, 1.94893438116529] & [-0.34423076365222, -0.34423076365218] & 0.0510 & 1.655 & 0.0360423293353\dots & 0.27753009627215\dots\\
+13 & [1.8647919746, 1.8684118764] & [0.4167464550, 0.4201060561] & 0.131 & 2.416 & [0.0580, 0.0589] & [0.21631, 0.21660]\\
+15 & [1.98298297417953, 1.98298297417954] & [-1.84092729107039, -1.84092729107038] & 0.0170 & 0.159 & 0.0207764037014846\dots & 0.4360943281401209\dots\\
+\midrule
+1 (eight) & [1.99719996418407, 1.99719996418408] & [-0.59519333503743, -0.59519333503742] & 0.0028 & 1.404 & 0.0084227247081313\dots & 0.298092529004750\dots\\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\begin{theorem}[\Suv's choreography $8^7$]\label{thm:k7}
+Row $6$ of~\cite{HHT} defines a periodic orbit with no collisions. It is linearly stable, it is a choreography, and
+\begin{gather*}
+T\in[35.043087021667382,\ 35.04308702166739],\qquad T^*=64.6554223318\dots,\\
+\omega_1=0.15854346\dots,\qquad \omega_2=0.27216042\dots.
+\end{gather*} The same holds for row $7$, with the enclosures of Tables~\ref{tab:orbits} and~\ref{tab:spectrum}.
+\end{theorem}
+
+Rows $6$ and $7$ describe the same orbit in two normalisations. Their values of $T^*$ agree to at least $47$ digits, they have the same stability angles, and they have the same syzygy word $(213)^{14}$; \cite[\S5.3]{HHT} notes that $286$ solutions appear as two adjacent rows of the catalogue. A floating-point integration of row $7$ passes, after rescaling by $s=1.3918895\dots$, within $10^{-11}$ of the initial condition of row $6$. We certified both rows independently; the identification itself is not interval-certified. The orbit is \Suv's stable $k=7$ satellite of the figure-eight~\cite{Suv14}, entries $7$ and $8$ of~\cite[Table~1]{SS16}, and ``NC1 ($8^7$)'' in~\cite{D18}.
+
+\begin{theorem}[VIIb.7.A, row $8$]\label{thm:r8}
+The orbit of row $8$ exists and is linearly stable. Its period $T$, the minimal mutual distance $d_{\min}$ and the stability angles satisfy
+\begin{gather*}
+T\in[33.867750721443272,\ 33.867750721443279],\qquad d_{\min}\ge5.88\cdot10^{-3},\\
+\omega_1\in[0.03604232933536071,\ 0.03604232933536992],\\
+\omega_2\in[0.27753009627215397,\ 0.27753009627215586].
+\end{gather*}
+\end{theorem}
+
+\begin{theorem}[VIIb.9.A, row $13$]\label{thm:r13}
+The orbit of row $13$ exists and is linearly stable. Its period, minimal mutual distance and stability traces satisfy
+\begin{gather*}
+T\in[53.471491431130886,\ 53.47149143113089],\qquad d_{\min}\ge6.72\cdot10^{-3},\\
+T_1\in[1.8647919746,\ 1.8684118764],\qquad T_2\in[0.4167464550,\ 0.4201060561].
+\end{gather*}
+\end{theorem}
+
+The traces of row $13$ are certified to only about three digits. This suffices for the criterion of Lemma~\ref{lem:crit}, but these enclosures should not be read as a measurement of the angles.
+
+\begin{theorem}[VIIb.10.A, row $15$]\label{thm:r15}
+The orbit of row $15$ exists and is linearly stable. Its period, minimal mutual distance and stability angles satisfy
+\begin{gather*}
+T\in[46.13407355222726,\ 46.134073552227264],\qquad d_{\min}\ge1.15\cdot10^{-3},\\
+\omega_1\in[0.020776403701484668,\ 0.02077640370148467],\\
+\omega_2\in[0.43609432814012095,\ 0.436094328140121].
+\end{gather*}
+In particular $2-T_1\ge0.0170$.
+\end{theorem}
+
+Theorem~\ref{thm:main} is the combination of Theorems~\ref{thm:k7}--\ref{thm:r15}.
+
+\paragraph{Control: the figure-eight.} The figure-eight (row $1$) is certified in double, hybrid and MPFR arithmetic. Its stability angles are
+\begin{gather*}
+\omega_1\in[8.4227247081313778,\ 8.4227247081313794]\cdot10^{-3},\\
+\omega_2\in[0.29809252900475008,\ 0.29809252900475014].
+\end{gather*}
+These contain the values of~\cite{HHT} and lie inside the trace enclosures of~\cite[Table~4]{KS07}. The width of the enclosure of $T_1$ drops from $8.6\cdot10^{-6}$ in~\cite{KS07} to $9.2\cdot10^{-23}$. Unlike in 2007, the proof also succeeds in double precision. Its choreography property is certified as well. Row $2$, already certified by others, was re-certified as a timing data point.
+
+\section{Independent checks}\label{sec:checks}
+
+A separate review, carried out in two rounds with its own code, found no fatal or major problem. It performed the following checks.
+
+\begin{itemize}
+\item \emph{Integrator.} An independent Taylor integrator in \texttt{\_\_float128}, of orders $24$ and $30$ with exact automatic differentiation, uses neither CAPD nor the reversing symmetry. For rows $1$, $6$, $7$, $8$, $13$ and $15$ it integrates the full period. All $144$ entries of the resulting monodromy matrix, as well as $T_1$, $T_2$, $\omega_1$ and $\omega_2$, fall inside the certified enclosures.
+\item \emph{Characteristic polynomial.} The characteristic polynomial of the full monodromy factors as $(\lambda-1)^8$ times a quartic that does not vanish at $1$. The remainders of the division are below $3\cdot10^{-28}$ for rows $1$, $6$ and $7$, and the quartic is reciprocal to within $5\cdot10^{-23}$ for rows $8$, $13$ and $15$.
+\item \emph{Choreography.} A floating-point check confirms $\min_P|x(T/3)-Px(0)|<10^{-31}$, with $P$ a cyclic permutation, for rows $1$, $6$ and $7$. For rows $8$, $13$ and $15$ the same quantity is of order $1$, so these orbits are not choreographies.
+\item \emph{Re-runs.} Rows $6$ and $13$ and the choreography run of row $6$ were repeated with rebuilt binaries. The JSON output is bit-identical except for command lines and timings.
+\item \emph{Midpoint-product bound.} The error bound of the multiple-shooting monodromy was re-derived and tested in exact rational arithmetic on $300$ cases, including adversarial ones. It was never violated.
+\end{itemize}
+
+The review also raised five minor points, none of which affects a result. First, CAPD's evaluation over a time interval could leave a tiny gap if the right end point fell strictly inside a step of non-zero width. This cannot happen here, because CAPD truncates step sizes to $5$ mantissa bits and step sums are exact, but the code does not check it. Second, in choreography mode the radius of the uniqueness box is passed on the command line rather than read from the existence certificate; it matches in all three runs. Third, the certificate of row $8$ was produced by an earlier version of the multiple-shooting program, which is kept in the repository. Fourth, in choreography mode exit code $0$ does not require the catalogue values to lie in the box. Fifth, we read the theorem numbering of~\cite{KS07} in the authors' preprint.
+
+\paragraph{Trust base.} The proofs rely on CAPD::DynSys~6.1.0 (commit \texttt{37057e5}), MPFR, GMP, the filib interval library, the \texttt{g++} compiler and IEEE~754 rounding modes. We did not audit this code. The CAPD conventions we relied on (Hessian normalisation, and the behaviour of the time map in non-rigorous mode) were tested separately.
+
+\section{What failed, and why}\label{sec:limits}
+
+\begin{itemize}
+\item \emph{Close encounters.} In single shooting the enclosure blows up across near-collisions. For row $8$, whose encounter distance is $5.9\cdot10^{-3}$, even a point enclosure inflates by a factor of about $10^{23}$, and runs at $192$ and $256$ bits failed or did not finish. Multiple shooting removes the problem.
+\item \emph{Existence without stability.} At $128$ bits, multiple shooting certifies existence for rows $8$ and $15$, but the product of the piece derivatives is then too wide for the spectral criterion. At $192$ bits it is not.
+\item \emph{Long orbits.} For row $71$ ($T\approx126$, no close encounters), existence is certified both with single shooting and with $N=32$, but stability is not. The interval product of midpoint matrices loses too much precision.
+\item \emph{Very close encounters.} For row $59$ ($d_{\min}\approx4.9\cdot10^{-5}$), even a short piece fails. This would require Levi-Civita regularisation~\cite{LC06}, which our code does not implement.
+\end{itemize}
+
+\paragraph{Scope.} The catalogue contains $278$ rows with $\min(\omega_1,\omega_2)>10^{-2}$. They represent $187$ distinct orbits, of which $177$ are not covered by any rigorous certification we know of. Over the four orbits certified here, plus row $2$, the median cost was about $31$\,s of CPU per unit of period. Extrapolating linearly gives roughly $485$ CPU hours for the remaining set (range $283$--$1948$\,h), with $168$ of the $177$ orbits needing over an hour each. Moreover, $47\%$ of them have an encounter closer than $10^{-3}$. We consider a full sweep infeasible with the present code. It would need regularisation, block linear algebra for large $N$, and an automatic choice of precision.
+
+\section{Relation to prior work}\label{sec:priority}
+
+We searched arXiv, Zenodo, GitHub and the gallery at \url{threebodyorbits.com}, the citations of the key papers in OpenAlex, and the reference lists of~\cite{HHT,D18,SS16,LL17}. The search was closed on 7 December 2026. We found the following rigorous certifications of orbits in the catalogue~\cite{HHT}.
+\begin{itemize}
+\item Kapela and Sim\'o~\cite{KS07,KS17} treat the figure-eight (row $1$): linear stability, then KAM stability.
+\item A Zenodo deposit by Sonny~\cite{Sonny} certifies $34$ orbits with Arb and Krawczyk, with KAM stability for nine of them. Thirteen of these orbits are in the catalogue.
+\item Zenodo deposits by D.~Nguyen~\cite{Nguyen} cover rows $4$ and $88$, with linear and KAM stability.
+\item A Zenodo deposit by T.~Takimoto~\cite{Takimoto} proves existence for brake orbits from a different catalogue; none of them is in~\cite{HHT}.
+\end{itemize}
+Matching was done by content: we opened the deposited files and checked whether $(v_x,v_y,T)$ fell in their certified boxes, and compared $T^*$ and syzygy words. Together these works cover the $17$ rows $1$, $2$, $3$, $4$, $5$, $9$, $10$, $11$, $16$, $18$, $19$, $29$, $67$, $68$, $86$, $87$, $88$. None of rows $6$, $7$, $8$, $13$, $15$ is among them.
+
+We did not consult Google Scholar or ResearchGate directly, D.~Rose's PhD thesis (Sydney, 2016), A.~Hudomal's MSc thesis (2015), or the full text of~\cite{Suv14}. Zenodo search is based on metadata, so an unindexed deposit could have been missed. We therefore claim the first rigorous proofs \emph{known to us}, not the absence of others.
+
+The orbits of rows $8$, $13$ and $15$ are VIIb.7.A, VIIb.9.A and VIIb.10.A in~\cite{D18}, and numbers $8$, $13$ and $15$ of class I.A in~\cite{LL17}. We matched them by recomputing $T^*$ and the syzygy words from the catalogue data, and by integrating the initial conditions of the Belgrade gallery. Before this work, the stability of rows $8$ and $13$ was known only from floating-point computations~\cite{D18,HHT}, and that of row $15$ only from~\cite{HHT}.
+
+\section*{Data and code availability}
+
+The C++ sources (with SHA-256 hashes and every earlier version that produced a certificate), all certificates and logs, the independent checks, the failed attempts, and build instructions are in the directory \nolinkurl{results/three-body-certified-orbits/verification/} of the repository \url{https://github.com/martinezmarcos/open-conjectures}. The catalogue files of~\cite{HHT} are not redistributed. They can be downloaded from \url{https://db2.fmi.uni-sofia.bg/3bodystab971/} and checked against the SHA-256 hashes given in the repository. The figure-eight certifies in about $10$\,s; row $13$ takes about $30$\,min.
+
+\section*{Acknowledgements}
+
+The computations, the adversarial review and the literature search were carried out with the assistance of Claude (Anthropic), an AI system, using separate agents for each task. This manuscript has not been peer reviewed.
+
+\begin{thebibliography}{99}\small
+
+\bibitem{CAPD} T.~Kapela, M.~Mrozek, D.~Wilczak, P.~Zgliczy\'nski, \emph{CAPD::DynSys: a flexible C++ toolbox for rigorous numerical analysis of dynamical systems}, Commun.\ Nonlinear Sci.\ Numer.\ Simul.\ \textbf{101} (2021) 105578. Code: \url{https://github.com/CAPDGroup/CAPD}, commit \texttt{37057e5}.
+
+\bibitem{CM00} A.~Chenciner, R.~Montgomery, \emph{A remarkable periodic solution of the three-body problem in the case of equal masses}, Ann.\ of Math.\ \textbf{152} (2000) 881--901.
+
+\bibitem{D18} V.~\Dmi, A.~Hudomal, M.~Shibayama, A.~Sugita, \emph{Linear stability of periodic three-body orbits with zero angular momentum and topological dependence of Kepler's third law: a numerical test}, J.\ Phys.\ A \textbf{51} (2018) 315101, arXiv:1705.03728.
+
+\bibitem{HHT} I.~Hristov, R.~Hristova, K.~Tanikawa, \emph{An extensive search for stable periodic orbits of the equal-mass zero angular momentum three-body problem}, New Astronomy \textbf{125} (2026) 102528, arXiv:2510.22802. Data: \url{https://db2.fmi.uni-sofia.bg/3bodystab971/}.
+
+\bibitem{KS07} T.~Kapela, C.~Sim\'o, \emph{Computer assisted proofs for nonsymmetric planar choreographies and for stability of the Eight}, Nonlinearity \textbf{20} (2007) 1241--1255.
+
+\bibitem{KS17} T.~Kapela, C.~Sim\'o, \emph{Rigorous KAM results around arbitrary periodic orbits for Hamiltonian systems}, Nonlinearity \textbf{30} (2017) 965--986, arXiv:1105.3235.
+
+\bibitem{KZ03} T.~Kapela, P.~Zgliczy\'nski, \emph{The existence of simple choreographies for the $N$-body problem---a computer-assisted proof}, Nonlinearity \textbf{16} (2003) 1899--1918.
+
+\bibitem{Kra69} R.~Krawczyk, \emph{Newton-Algorithmen zur Bestimmung von Nullstellen mit Fehlerschranken}, Computing \textbf{4} (1969) 187--201.
+
+\bibitem{LC06} T.~Levi-Civita, \emph{Sur la r\'esolution qualitative du probl\`eme restreint des trois corps}, Acta Math.\ \textbf{30} (1906) 305--327.
+
+\bibitem{LL17} X.~Li, S.~Liao, \emph{More than six hundred new families of Newtonian periodic planar collisionless three-body orbits}, Sci.\ China Phys.\ Mech.\ Astron.\ \textbf{60} (2017) 129511, arXiv:1705.00527.
+
+\bibitem{Loh87} R.~J.~Lohner, \emph{Enclosing the solutions of ordinary initial and boundary value problems}, in: Computer Arithmetic: Scientific Computation and Programming Languages, Teubner, Stuttgart, 1987, 255--286.
+
+\bibitem{Moore93} C.~Moore, \emph{Braids in classical dynamics}, Phys.\ Rev.\ Lett.\ \textbf{70} (1993) 3675--3679.
+
+\bibitem{MPFR} L.~Fousse, G.~Hanrot, V.~Lef\`evre, P.~P\'elissier, P.~Zimmermann, \emph{MPFR: a multiple-precision binary floating-point library with correct rounding}, ACM Trans.\ Math.\ Software \textbf{33} (2007) 13.
+
+\bibitem{Neu90} A.~Neumaier, \emph{Interval Methods for Systems of Equations}, Cambridge University Press, 1990.
+
+\bibitem{Nguyen} D.~Nguyen, Zenodo deposits, doi:10.5281/zenodo.24237402, 10.5281/zenodo.24399059, 10.5281/zenodo.24517889 (2026).
+
+\bibitem{SD13} M.~\Suv, V.~\Dmi, \emph{Three classes of Newtonian three-body planar periodic orbits}, Phys.\ Rev.\ Lett.\ \textbf{110} (2013) 114301.
+
+\bibitem{Sonny} Sonny, Zenodo deposits, doi:10.5281/zenodo.24593127, 10.5281/zenodo.24634224 (2026).
+
+\bibitem{SS16} M.~\Suv, M.~Shibayama, \emph{Three topologically nontrivial choreographic motions of three bodies}, Celest.\ Mech.\ Dyn.\ Astron.\ \textbf{124} (2016) 155--162.
+
+\bibitem{Suv14} M.~\Suv, \emph{Numerical search for periodic solutions in the vicinity of the figure-eight orbit: slaloming around singularities on the shape sphere}, Celest.\ Mech.\ Dyn.\ Astron.\ \textbf{119} (2014) 369--377.
+
+\bibitem{Takimoto} T.~Takimoto, Zenodo deposit, doi:10.5281/zenodo.23830274 (2026).
+
+\bibitem{WZ11} D.~Wilczak, P.~Zgliczy\'nski, \emph{$C^r$-Lohner algorithm}, Schedae Informaticae \textbf{20} (2011) 9--46.
+
+\end{thebibliography}
+\end{document}
