@@ -1,6 +1,6 @@
 # Proof: smallest divisor of σ(n) that does not divide n (OEIS A193574)
 
-**Status: proved.** Elementary and self-contained. Checked by computation for n ≤ 10⁷; the computation is not used in the proof.
+**Status: proved.** Elementary and self-contained. Checked by two independent computations, for n ≤ 10⁷ and n ≤ 10⁸; the computations are not used in the proof. An adversarial review ([REVIEW.md](REVIEW.md)) found no mathematical errors (only minor wording and labelling issues, now fixed) and supplied the short proof below.
 
 ## Statement
 
@@ -43,7 +43,18 @@ For a prime power, σ(q^e)/q^e = (1 − q^(−e−1))/(1 − 1/q) < q/(q−1). M
 
 f(3) = 15/4 ≤ 4. For j ≥ 2, f(j+2) = f(j+1)·p_{j+2}/(p_{j+2} − 1) ≤ (5/4)·f(j+1) < 2·f(j+1).
 
-## Proof of the theorem
+## Short proof of the theorem
+
+Let a(n) > n. By Lemma 1, p := a(n) is prime, and p > n.
+
+- σ(n) = ∏ σ(qᵢ^eᵢ) over the prime powers exactly dividing n. Since p is prime, p | σ(q^e) for one of them, so p ≤ σ(q^e).
+- For every prime power, σ(q^e) = q^e·(1 − q^(−e−1))/(1 − 1/q) < 2q^e.
+- **n is a prime power.** If n ≠ q^e, then n/q^e ≥ 2 and p ≤ σ(q^e) < 2q^e ≤ n, contradicting p > n.
+- **m = 1.** Write σ(n) = m·p. Then m·p = σ(n) < 2n < 2p, so m = 1, that is, a(n) = σ(n). ∎
+
+The argument shows more: if a prime p > n divides σ(n), then n is a prime power and σ(n) = p.
+
+## Second proof of the theorem (the original argument; uses Lemmas 2–4)
 
 Let a(n) > n. By Lemma 1, p := a(n) is prime. Write σ(n) = m·p. Since p > n:
 
@@ -75,7 +86,7 @@ Hence m = 1, that is, a(n) = σ(n). ∎
 
 - Lemma 1 is Hoft's comment (1) in the OEIS entry. The prime-power case is given here in full.
 - The corollary contains Hoft's comment (2) and shows that the values a(n) > n are exactly the primes σ(p^(2k)) with 2k+1 prime, plus a(2) = 3. His subsequences A000668, A053183, A076481, A086122, A102170, A190527, A194257 and A286301 are the special cases with a fixed exponent or a fixed base.
-- The values n ≤ 10⁴ with a(n) > n are 2, 4, 9, 16, 25, 64, 289, 729, 1681, 2401, 3481, 4096, 5041 and 7921. There are 69 such n up to 10⁷. Whether there are infinitely many is open: it amounts to infinitely many primes of the form (p^q − 1)/(p − 1) with q prime, which includes the Mersenne primes.
+- The values n ≤ 10⁴ with a(n) > n are 2, 4, 9, 16, 25, 64, 289, 729, 1681, 2401, 3481, 4096, 5041 and 7921. There are 69 such n up to 10⁷. Whether there are infinitely many is open: it amounts to infinitely many primes of the form (p^q − 1)/(p − 1) with both p and q prime, which contains the question of infinitely many Mersenne primes (p = 2).
 
 ## Verification
 

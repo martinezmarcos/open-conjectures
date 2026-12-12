@@ -21,5 +21,5 @@ Marcos Martinez Jaime, <a href="https://github.com/martinezmarcos/open-conjectur
 ## 3. Reason for change (box at the bottom)
 
 ```
-Proof of Hoft's conjecture (4): a(n) > n implies a(n) = sigma(n). Elementary proof: a(n) = p is then prime; writing sigma(n) = m*p gives m < sigma(n)/n, while omega(n) <= bigomega(m) + 1, and comparing with prod p_i/(p_i - 1) over the first primes leaves only m = 1. Consequently a(n) > n iff sigma(n) is prime iff n = 2 or n = p^(2k) with 2k+1 prime and sigma(p^(2k)) prime. Checked numerically for n <= 10^7. Editors may prefer to change "Conjecture:" in comment (4) to point to the proof; I left the signed comment untouched.
+Proof of Hoft's conjecture (4): a(n) > n implies a(n) = sigma(n). Elementary proof: a(n) = p is then prime; p divides sigma(q^e) for some prime power q^e exactly dividing n, and sigma(q^e) < 2*q^e, so n = q^e; then sigma(n) < 2n < 2p gives sigma(n) = p. Consequently a(n) > n iff sigma(n) is prime iff n = 2 or n = p^(2k) with 2k+1 prime and sigma(p^(2k)) prime. Checked numerically for n <= 10^8 by two independent programs. Editors may prefer to change "Conjecture:" in comment (4) to point to the proof; I left the signed comment untouched.
 ```

@@ -23,7 +23,7 @@
 \maketitle
 
 \begin{abstract}
-For $n\ge2$ let $a(n)$ be the smallest divisor of $\sigma(n)$ that does not divide $n$ (OEIS A193574). It was conjectured in 2017, and verified for $n\le 2\cdot10^7$, that $a(n)>n$ implies $a(n)=\sigma(n)$. We prove this conjecture. The proof is elementary: if $a(n)>n$, then $a(n)$ is a prime $p$, and writing $\sigma(n)=mp$ one has $m<\sigma(n)/n$, while the number of distinct prime factors of $n$ is at most $\Omega(m)+1$. Comparing the abundancy $\sigma(n)/n$ with Mertens-type products over the first primes leaves only $m=1$. As a consequence, $a(n)>n$ holds if and only if $\sigma(n)$ is prime, that is, if and only if $n=2$ or $n=p^{2k}$ with $p$ prime, $2k+1$ prime and $\sigma(p^{2k})$ prime.
+For $n\ge2$ let $a(n)$ be the smallest divisor of $\sigma(n)$ that does not divide $n$ (OEIS A193574). It was conjectured in 2017, and verified for $n\le 2\cdot10^7$, that $a(n)>n$ implies $a(n)=\sigma(n)$. We prove this conjecture. The proof is elementary and short: if $a(n)>n$, then $a(n)$ is a prime $p$; since $p$ divides $\sigma(q^e)$ for some prime power $q^e$ exactly dividing $n$, and $\sigma(q^e)<2q^e$, the integer $n$ must be a prime power, and then $\sigma(n)<2n<2p$ forces $\sigma(n)=p$. As a consequence, $a(n)>n$ holds if and only if $\sigma(n)$ is prime, that is, if and only if $n=2$ or $n=p^{2k}$ with $p$ prime, $2k+1$ prime and $\sigma(p^{2k})$ prime.
 \end{abstract}
 
 \section{Introduction}
@@ -56,15 +56,9 @@ For $n\ge2$ the following are equivalent:
 In that case $a(n)=\sigma(n)$.
 \end{corollary}
 
-The values $n\le10^4$ with $a(n)>n$ are 2, 4, 9, 16, 25, 64, 289, 729, 1681, 2401, 3481, 4096, 5041 and 7921; there are $69$ of them up to $10^7$. Whether there are infinitely many is a question about primes of the form $(p^{q}-1)/(p-1)$ with $q$ prime, which is open (it includes the Mersenne primes, $p=2$).
+The values $n\le10^4$ with $a(n)>n$ are 2, 4, 9, 16, 25, 64, 289, 729, 1681, 2401, 3481, 4096, 5041 and 7921; there are $69$ of them up to $10^7$ and $138$ up to $10^8$. Whether there are infinitely many is the question whether there are infinitely many primes of the form $(p^{q}-1)/(p-1)$ with \emph{both} $p$ and $q$ prime. This is open; it contains the question of the infinitude of Mersenne primes ($p=2$).
 
 \section{Lemmas}
-
-We write $\omega(m)$ for the number of distinct prime factors of $m$ and $\Omega(m)$ for the number of prime factors counted with multiplicity. Let $p_1=2,p_2=3,p_3=5,\dots$ be the primes, and
-\[
-f(k)=\prod_{i=1}^{k}\frac{p_i}{p_i-1}\qquad(k\ge0),
-\]
-so that $f(0)=1$, $f(1)=2$, $f(2)=3$, $f(3)=15/4$, $f(4)=35/8$. The function $f$ is strictly increasing.
 
 \begin{lemma}\label{lem:prime}
 Let $n\ge2$. If $a(n)>n$, then $a(n)$ is prime.
@@ -84,55 +78,41 @@ Therefore $a$ is prime.
 Lemma~\ref{lem:prime} is observation~(1) of Hoft in the OEIS entry. We include a complete proof because the prime-power case requires the argument above.
 \end{remark}
 
-\begin{lemma}\label{lem:abundancy}
-For every $n\ge2$,
-\[
-\frac{\sigma(n)}{n}<\prod_{q\mid n}\frac{q}{q-1}\le f(\omega(n)),
-\]
-where the product runs over the distinct primes $q$ dividing $n$.
+\begin{lemma}\label{lem:local}
+For every prime power $q^e$ with $e\ge1$, $q^e<\sigma(q^e)<2q^e$.
 \end{lemma}
 
 \begin{proof}
-For a prime power, $\sigma(q^e)/q^e=(1-q^{-e-1})/(1-q^{-1})<q/(q-1)$. Multiply over the prime powers exactly dividing $n$. The second inequality holds because $x\mapsto x/(x-1)$ is decreasing and the $i$-th smallest prime factor of $n$ is at least $p_i$.
+$\sigma(q^e)=q^e(1-q^{-e-1})/(1-q^{-1})<q^e\cdot q/(q-1)\le 2q^e$, and $\sigma(q^e)\ge q^e+1$.
 \end{proof}
 
 \begin{lemma}\label{lem:omega}
-For every $n\ge2$, $\omega(n)\le\Omega(\sigma(n))$.
+For every $n\ge2$, $\omega(n)\le\Omega(\sigma(n))$, where $\omega$ and $\Omega$ count prime factors without and with multiplicity.
 \end{lemma}
 
 \begin{proof}
 If $n=\prod_{i=1}^{\omega(n)}q_i^{e_i}$, then $\sigma(n)=\prod_i\sigma(q_i^{e_i})$, and each factor satisfies $\sigma(q_i^{e_i})\ge q_i+1\ge3$, so each contributes at least one prime factor.
 \end{proof}
 
-\begin{lemma}\label{lem:f}
-For every $j\ge2$, $f(j+1)\le 2^j$.
-\end{lemma}
-
-\begin{proof}
-For $j=2$, $f(3)=15/4\le4$. For $j\ge2$, $f(j+2)=f(j+1)\cdot p_{j+2}/(p_{j+2}-1)\le\frac54 f(j+1)<2f(j+1)$, and the claim follows by induction.
-\end{proof}
-
 \section{Proof of Theorem~\ref{thm:main}}\label{sec:proof}
 
-Let $n\ge2$ with $a(n)>n$. By Lemma~\ref{lem:prime}, $p:=a(n)$ is prime. Write $\sigma(n)=mp$ with $m\ge1$. Since $p>n$,
-\begin{equation}\label{eq:m}
-m=\frac{\sigma(n)}{p}<\frac{\sigma(n)}{n}.
-\end{equation}
-Moreover $\Omega(\sigma(n))=\Omega(m)+1$, so Lemma~\ref{lem:omega} gives $\omega(n)\le\Omega(m)+1$. By Lemma~\ref{lem:abundancy} and the monotonicity of $f$,
-\begin{equation}\label{eq:key}
-m<\frac{\sigma(n)}{n}<f(\omega(n))\le f(\Omega(m)+1).
-\end{equation}
-We show that~\eqref{eq:key} forces $m=1$, which is the claim $a(n)=\sigma(n)$.
+Let $n\ge2$ with $a(n)>n$. By Lemma~\ref{lem:prime}, $p:=a(n)$ is prime, and $p>n$.
 
-\emph{Case $\Omega(m)\ge2$.} Then $m\ge2^{\Omega(m)}\ge f(\Omega(m)+1)$ by Lemma~\ref{lem:f}, contradicting~\eqref{eq:key}.
+Write $n=\prod_i q_i^{e_i}$ with distinct primes $q_i$ and $e_i\ge1$. Since $\sigma(n)=\prod_i\sigma(q_i^{e_i})$ and $p$ is prime, $p$ divides $\sigma(q^e)$ for some prime power $q^e$ exactly dividing $n$; in particular $p\le\sigma(q^e)$.
 
-\emph{Case $m$ prime, $m\ge3$.} Then $f(\Omega(m)+1)=f(2)=3\le m$, again contradicting~\eqref{eq:key}.
+Suppose $n\ne q^e$. Then $n/q^e\ge2$, and by Lemma~\ref{lem:local}
+\[
+p\le\sigma(q^e)<2q^e\le n,
+\]
+contradicting $p>n$. Hence $n=q^e$ is a prime power. Write $\sigma(n)=mp$ with $m\ge1$. By Lemma~\ref{lem:local},
+\[
+mp=\sigma(n)<2n<2p,
+\]
+so $m=1$, that is, $a(n)=p=\sigma(n)$. \qed
 
-\emph{Case $m=2$.} Then $\sigma(n)=2p$ and $\omega(n)\le\Omega(2p)=2$.
-If $\omega(n)=1$, say $n=q^e$, then $\sigma(n)/n<q/(q-1)\le2=m$, contradicting~\eqref{eq:m}.
-If $\omega(n)=2$, say $n=q_1^{e_1}q_2^{e_2}$, then $2p=\sigma(q_1^{e_1})\,\sigma(q_2^{e_2})$ with both factors at least $3$. Since $p>n\ge 2$ is an odd prime, the only factorizations of $2p$ into two factors greater than $1$ are $2\cdot p$ and $p\cdot 2$, so one factor equals $2$, a contradiction.
-
-Hence $m=1$, so $\sigma(n)=p=a(n)$. \qed
+\begin{remark}
+The argument shows slightly more: if a prime $p>n$ divides $\sigma(n)$, then $n$ is a prime power and $\sigma(n)=p$. Theorem~\ref{thm:main} follows from this and Lemma~\ref{lem:prime}. A longer proof, which bounds $\sigma(n)/n$ by $\prod_{i\le k}p_i/(p_i-1)$ over the first $k=\Omega(\sigma(n)/p)+1$ primes, is given in the accompanying file \texttt{PROOF.md}.
+\end{remark}
 
 \section{Proof of Corollary~\ref{cor:char}}
 
@@ -154,12 +134,12 @@ Corollary~\ref{cor:char} recovers Hoft's observation~(2) in the OEIS entry, that
 
 \section*{Computational check}
 
-A short script (Node.js, built-in modules only) computes $a(n)$ for $2\le n\le10^7$ and confirms Theorem~\ref{thm:main} and both equivalences of Corollary~\ref{cor:char} in that range, the first OEIS terms, and Lemma~\ref{lem:f} for $j\le60$ in exact arithmetic. It finds $69$ values of $n\le10^7$ with $a(n)>n$. The computation is not used in the proof. Code and output:
+Two independent scripts (Node.js, built-in modules only) compute $a(n)$ and confirm Theorem~\ref{thm:main} and the equivalences of Corollary~\ref{cor:char}: one for $2\le n\le10^7$, the other, written separately for an adversarial review, for $2\le n\le10^8$. They find $69$ and $138$ values of $n$ with $a(n)>n$, respectively, and no exceptions. The computation is not used in the proof. Code and output:
 \url{https://github.com/martinezmarcos/open-conjectures/tree/main/results/oeis-a193574-sigma-divisor}.
 
 \section*{Acknowledgements}
 
-The proof and the verification code were developed with the assistance of Claude (Anthropic), an AI system. All steps were checked by the author. This manuscript has not been peer reviewed.
+The proof and the verification code were developed with the assistance of AI systems, including Claude (Anthropic). The short argument of Section~\ref{sec:proof} was found during an independent, AI-assisted adversarial review of a longer first proof. All steps were checked by the author. This manuscript has not been peer reviewed.
 
 \begin{thebibliography}{9}\small
 
