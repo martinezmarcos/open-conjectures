@@ -1,0 +1,18 @@
+fine 1 pass 1.1787 64,48,32,19,6
+fine 2 pass 1.1420 65,52,39,26,13,4
+fine 3 pass 1.1420 65,52,39,26,13,4
+split 1 pass 1.3973 74,61,48,32,16,3
+split 2 pass 1.3768 77,64,55,46,30,17,5
+split 3 pass 1.3768 77,64,55,46,30,17,5
+middle 1 pass 5.6294 77,64,51,40
+middle 2 pass 5.5850 77,68,59,50,41
+middle 3 pass 5.5850 77,68,59,50,41
+high 1 fail 768.0000 77
+high 2 fail 768.0000 77
+high 3 fail 768.0000 77
+top 1 fail 4096.0000 -
+top 2 fail 4096.0000 -
+top 3 fail 4096.0000 -
+moving band 1 accepted 40 last 39
+moving band 2 accepted 40 last 39
+moving band 3 accepted 40 last 39

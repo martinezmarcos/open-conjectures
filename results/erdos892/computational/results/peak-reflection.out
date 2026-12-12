@@ -1,0 +1,7 @@
+prefix 1 points 2 lengths 1 through 128 max count 2 equal
+prefix 2 points 8 lengths 1 through 32768 max count 6 equal
+prefix 3 points 46 lengths 1 through 2147483648 max count 38 equal
+prefix 4 points 1108 lengths 1 through 9223372036854775808 max count 1062 equal
+{ cases: 90, worst: 2.3248884839818027e-15 }
+moving 1 steps [ 2, 6 ] points 5 lengths 1 through 2147483648 equal
+moving 2 steps [ 6, 57, 3020 ] points 35 lengths 1 through 170141183460469231731687303715884105728 equal
