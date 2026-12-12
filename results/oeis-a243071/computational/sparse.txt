@@ -1,0 +1,21 @@
+{ tests: 24752 }
+{
+  r: 2,
+  N: 16384,
+  lastPrime: 180503,
+  count: 8589219,
+  lookups: 18422091,
+  matches: 38163,
+  balanced: 39,
+  hits: []
+}
+{
+  r: 3,
+  N: 512,
+  lastPrime: 3671,
+  count: 12810,
+  lookups: 233444897,
+  matches: 736,
+  balanced: 2,
+  hits: []
+}

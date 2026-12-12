@@ -1,0 +1,36 @@
+{ K: 256, P: 1619, lookups: 801990, matches: 0, valid: 0, hits: [] }
+{ K: 512, P: 3671, lookups: 5545280, matches: 0, valid: 0, hits: [] }
+{ K: 768, P: 5849, lookups: 17247817, matches: 0, valid: 0, hits: [] }
+{ K: 1024, P: 8161, lookups: 38694134, matches: 0, valid: 0, hits: [] }
+{
+  K: 1280,
+  P: 10459,
+  lookups: 72542056,
+  matches: 2,
+  valid: 0,
+  hits: []
+}
+{
+  K: 1536,
+  P: 12907,
+  lookups: 121365476,
+  matches: 5,
+  valid: 0,
+  hits: []
+}
+{
+  K: 1792,
+  P: 15331,
+  lookups: 187673095,
+  matches: 8,
+  valid: 0,
+  hits: []
+}
+{
+  K: 2048,
+  P: 17863,
+  lookups: 273925350,
+  matches: 13,
+  valid: 0,
+  hits: []
+}

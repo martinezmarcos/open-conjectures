@@ -16,6 +16,7 @@ Curated by [martinezmarcos](https://github.com/martinezmarcos) with Claude (Anth
 | [Erdős #892 (Q3): exact threshold for nested clusters of density peaks](results/erdos892/nested-clusters/) | 🟡 partial: sharp criterion $`Q(A,B)\ge1`$ for an explicit family, incl. the critical case; window and cell-counting conditions shown insufficient. Preprint, unrefereed | [Erdős #892](https://www.erdosproblems.com/892) |
 | [Existence and linear stability of four periodic three-body orbits, incl. Šuvakov’s k = 7 choreography](results/three-body-certified-orbits/) | ✅ proved (interval arithmetic; 4 orbits, no prior rigorous proof found) | [Hristov–Hristova–Tanikawa 2026](https://arxiv.org/abs/2510.22802) |
 | [Least number with B_r squarefree factorizations (OEIS A402360)](results/a402360-bell-primorial/) | 🟡 partial: verified for r ≤ 21; any counterexample needs r ≥ 22 and 8 ≤ m ≤ r−7 distinct primes. Unreviewed draft | [OEIS A402360](https://oeis.org/A402360) |
+| [Fixed points of A243071 / A163511 (OEIS A364294)](results/oeis-a243071/) | 🟡 partial: effective finiteness for each fixed number of distinct primes (Matveev), O(N^ε) fixed points per interval, prime powers/squares/cubes excluded, none below 2⁵². Unreviewed draft | [OEIS A364294](https://oeis.org/A364294) |
 
 
 ## Conventions

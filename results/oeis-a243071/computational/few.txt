@@ -1,0 +1,83 @@
+45 81607986 0 []
+46 82367334 0 []
+47 86207613 0 []
+48 87945434 0 []
+49 81337182 1 []
+50 69753247 0 []
+51 56326989 0 []
+52 42997859 0 []
+53 26584784 0 []
+54 16981581 0 []
+55 8101251 0 []
+56 2801712 0 []
+57 522094 0 []
+58 17365 0 []
+59 size
+60 size
+61 size
+62 size
+63 size
+64 size
+65 size
+66 size
+67 size
+68 size
+69 size
+70 size
+71 size
+72 size
+73 size
+74 size
+75 size
+76 size
+77 size
+78 size
+79 size
+80 size
+81 size
+82 size
+83 size
+84 size
+85 size
+86 size
+87 size
+88 size
+89 size
+90 size
+91 size
+92 size
+93 size
+94 size
+95 size
+96 size
+97 size
+98 size
+99 size
+100 size
+101 size
+102 size
+103 size
+104 size
+105 size
+106 size
+107 size
+108 size
+109 size
+110 size
+111 size
+112 size
+113 size
+114 size
+115 size
+116 size
+117 size
+118 size
+119 size
+120 size
+121 size
+122 size
+123 size
+124 size
+125 size
+126 size
+127 size

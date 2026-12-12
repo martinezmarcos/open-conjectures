@@ -1,0 +1,8 @@
+recursion agrees 1..311 3->3 9->5 15->13 25->11
+{
+  tested: 2147483647,
+  div: 41120017,
+  smooth: 80216,
+  size: 913,
+  hits: [ 3 ]
+}
