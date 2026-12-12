@@ -1,0 +1,596 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{iftex}
+\ifPDFTeX\usepackage[utf8]{inputenc}\fi
+\usepackage[english]{babel}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage[margin=2.6cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{graphicx}
+\usepackage[hidelinks]{hyperref}
+\setlength{\emergencystretch}{2em}
+\linespread{1.16}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\UU}{\mathcal U}
+\newcommand{\NN}{\mathbb N}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\lcm}{\operatorname{lcm}}
+\newcommand{\rough}{\operatorname{rough}}
+\newcommand{\smooth}{\operatorname{sm}}
+\newcommand{\pr}{\mathbb P}
+\allowdisplaybreaks[1]
+\title{Nested clusters of prescribed density peaks\\ for primitive sets}
+\author{Marcos Martinez Jaime\\[2pt]\small Independent researcher}
+\date{December 2026\\[2pt]\small Preprint, not peer reviewed}
+\begin{document}
+\maketitle
+\begin{abstract}
+Erd\H{o}s asked at which prescribed powers of two a single primitive set can have density bounded away from zero. We consider short arithmetic progressions repeated periodically inside a succession of intervals approaching a common endpoint. We obtain an exact transition, including equality. For two positive parameters $A,B$ describing the losses of density between and within the progressions, the critical quantity is $A+B$ when $A\le B$ and $\sqrt{2(A^2+B^2)}$ when $A>B$. The proof estimates the multiples forced into later intervals and constructs a primitive set using two simultaneous divisor conditions. The examples also show that a uniform bound on counts in translated intervals, even together with two local counting tests, does not suffice.
+\end{abstract}
+
+\noindent\textbf{2020 Mathematics Subject Classification.} 11B83 (primary); 11N25, 11K65 (secondary).\\
+\textbf{Keywords.} primitive sets, divisibility, Erd\H{o}s problems, density of integer sequences, prime factors.
+
+\section{The family and the result}
+
+A set $\mathcal A\subset\NN=\{1,2,\ldots\}$ is primitive if no two distinct members divide one another. Write $\mathcal A(X)=|\mathcal A\cap[1,X]|$. For $E\subset\NN$ let $\PP(E)$ mean that there are a primitive set $\mathcal A$ and $c>0$ such that
+\[
+ \mathcal A(2^n)\ge c2^n\qquad(n\in E).
+\]
+The problem of characterizing these $E$ appears in Erd\H{o}s~\cite[p.~101]{Er80} and is the last question of Problem 892 in Bloom's collection~\cite{Bloom}. We solve it for the following family. All logarithms are natural except $\log_2$. Put $R(X)=\sqrt{\log X}\log\log X$ for $X>1$.
+
+Fix $A,B>0$ and choose either $z_r=1$ for all $r$ or $z_r=\sqrt{2\log r}$ for all $r\ge2$. At level $r$ use the notation
+\begin{equation}\label{parameters}
+\begin{gathered}
+ H=H_r=2^{2^r},\qquad L=\log H,\qquad P=\sqrt H,\qquad
+ a=A z_r,\quad b=B z_r,\\
+ w=\lfloor P e^{-aR(H)/2}\rfloor,\qquad D=\lceil e^{bR(H)/2}\rceil,\\
+ V_r=\{H+\ell P+kD: 0\le\ell<P,\quad 0\le kD<w,\quad \ell,k\in\mathbb Z\}.
+\end{gathered}
+\end{equation}
+Thus $V_r$ uses the first $w$ positions of each period $P$, taking every $D$-th position there. For sufficiently large $i_0$ define
+\begin{equation}\label{groups}
+ T_i=H_{2i}^{8},\qquad S_{i,r}=T_i-V_r,\qquad
+ E=\bigcup_{i\ge i_0}\ \bigcup_{r=i}^{2i} S_{i,r}.
+\end{equation}
+We call $S_{i,r}$ a block and the blocks with the same $i$ a group. In order of increasing exponents the index $r$ decreases within a group.
+
+\begin{theorem}\label{main}
+Let $E$ be given by \eqref{parameters}--\eqref{groups}, and put
+\[
+ Q=Q(A,B)=
+ \begin{cases}
+ \sqrt{2(A^2+B^2)}, & A>B,\\
+ A+B,& A\le B.
+ \end{cases}
+\]
+\begin{enumerate}
+\item If $z_r=1$, then $\PP(E)$ fails for every $A,B>0$.
+\item If $z_r=\sqrt{2\log r}$, then $\PP(E)$ holds if and only if $Q\ge1$.
+\item In either case $E$ satisfies all three counting conditions \eqref{window}, \eqref{directed} and \eqref{origin} below.
+\end{enumerate}
+\end{theorem}
+
+For instance, in part 2, $(A,B)=(0.7,0.2)$ gives $Q^2=1.06$, whereas $(0.2,0.7)$ gives $Q^2=0.81$. In both cases a block has $(1+o(1))H\exp(-0.9z_rR(H)/2)$ exponents. The order of the two losses matters.
+
+\subsection{Three candidate conditions}
+
+We ask whether the following bounds together could suffice for $\PP(E)$. We make no assumption of their necessity. First, for positive integers $X$ let $N_E(X)=\sup_{u\in\mathbb Z_{\ge0}}|E\cap[u,u+X)|$. The window condition is
+\begin{equation}\label{window}
+ \exists\eta>0\quad N_E(X)\le X\exp(-\eta R(X))
+ \quad\text{for all sufficiently large }X.
+\end{equation}
+
+The other two conditions limit the contribution of points concentrated in a few cells. In their definitions $X=2^h$, $2^j\le h<2^{j+1}$, with $h,j$ integers and $j\ge3$. For integers $u\ge0$, $1\le d\le X$, partition $[u,u+X]\cap\mathbb Z$ from the left into consecutive cells $J$ of $W$ integers, truncating the last cell if needed. Put
+\[
+ W=\lfloor X^{1/(j+2)^2}\rfloor,\qquad
+ C_h(u,d)=\sum_J\min\{|E\cap J|,\lceil W/d\rceil\},
+ \qquad \sigma(X,d)=\frac{2\log d}{R(X)}.
+\]
+Fix $K\ge2$ and $0<\kappa\le1$. Given $t\in\NN$, let $b_j(t)$ be the minimum of $j$ and the scores $\sigma(X,d)$ for all triples $(u,h,d)$ at index $j$ satisfying
+\[
+ u\ge16X,\qquad 3X/2\le t-u\le KX,\qquad C_h(u,d)\ge\kappa X/d.
+\]
+Let $b_j^0$ be the analogous minimum with $u=X$, only the condition on $C_h$ retained, and no $t$. An empty collection gives $j$. The two conditions, for every fixed $K,\kappa$, are
+\begin{align}
+ &\exists C\ge0\qquad \sup_{t\in\NN}\sum_{j\ge3}\exp(-(b_j(t)+C)^2/2)<\infty,\label{directed}\\
+ &\exists C\ge0\qquad \sum_{j\ge3}\exp(-(b_j^0+C)^2/2)<\infty.\label{origin}
+\end{align}
+In fact our examples satisfy both with $C=0$. Replacing the cell condition by the existence of $\kappa X/d$ or more points mutually separated by at least $d$ gives weaker tests, since at most $\lceil W/d\rceil$ such points fit in a cell.
+
+\subsection{Context and proof strategy}
+
+Erd\H{o}s, Sárközy and Szemerédi studied harmonic sums of primitive sequences~\cite{ESS67} and divisibility in sets of positive upper logarithmic density~\cite{ESS68}. In their Debrecen survey~\cite[pp.~37--41]{ESS70} they discuss the related problem of domination by a primitive sequence. They record the insufficiency of two global estimates for that problem and use control of small prime factors at many cutoffs to restrict multipliers. Martin and Pomerance~\cite{MP} give a construction for smoothly varying counting functions.
+
+For prescribed powers of two, Davis~\cite{Davis} discusses the obstruction from long runs of consecutive exponents and gives sufficient sparsity conditions on translated intervals. Those runs can coexist with convergence of $\sum_{n\in E}1/n$. Our blocks have gaps tending to infinity and satisfy even \eqref{window}--\eqref{origin}. We use the method of controlling prime factors of quotients for the construction. For the obstruction we send harmonic mass to a later interval by multiplication and estimate the cost of prime factors shared by two multipliers. The same two numerical parameters govern both arguments.
+
+
+\section{Geometry and counting conditions}
+
+Constants in $O$ and $\ll$ may depend on $A,B$ and fixed auxiliary parameters. All limiting estimates for a block are uniform in $i$ with $i\le r\le2i$. We use $H_{r+1}=H_r^2$ and $T_{i+1}=T_i^4$. In both regimes
+\[
+ (1+z_r)^3\log L=o(\sqrt L),\quad
+ \log w=L/2-aR(H)/2+o(1),\quad
+ \log D=bR(H)/2+o(1).
+\]
+Indeed $L=2^r\log 2$, and the quantities being rounded tend to infinity. Thus $D=o(w)$ and $w=o(P)$, with $P$ integral. Each block $S=S_{i,r}$ has
+\begin{equation}\label{card}
+ |S|=P\lceil w/D\rceil=(1+o(1))H e^{-(a+b)R(H)/2},
+ \qquad S\subset(T_i-2H,T_i-H].
+\end{equation}
+Different periods give gaps at least $P-w>D$ eventually. For any $m$ in this block and $n$ in a later block of the group,
+\begin{equation}\label{distance}
+ H/2\le H-2\sqrt H\le n-m\le2H.
+\end{equation}
+The whole group lies in $(T_i-2H_{2i},T_i]$. In a later group $n\ge2m$, so the groups are disjoint and $E$ is infinite. In particular the gap after a block is at least $H/2$.
+
+The distinction between blocks and groups is useful. Within a block, a large gap rules out most potential quotients. Between groups, the earlier exponent is small compared with the distance to the later one. The main difficulty lies between different blocks of one group. A later exponent then sees every source of a given block at roughly the same distance, regardless of how far it lies from the ends of its own block.
+\begin{remark}[An explicit geometric cutoff]
+For either choice of $z_r$ it suffices for the spacing assertions to take $r\ge8$ with
+\[
+ 32(A+B)^2r^3\le2^r,\qquad A^2 2^{r-1}\ge4.
+\]
+Both inequalities persist as $r$ increases. Indeed $z_r\le\sqrt{2r}$ and $R(H)\le r2^{r/2}$ give $(a+b)R(H)\le2^r/4\le L/2$. The ratio of the unrounded width to the unrounded step is therefore at least $e^{L/4}$. Also $aR(H)\ge2$, so $w\le P/e$. These bounds imply $w\ge D$ and $P-w>D$ even after rounding. The analytic estimates below may require a larger starting index.
+\end{remark}
+
+\subsection{Counts at three resolutions}
+For the uniform probability $\lambda$ on $S$, any interval $J$ of length $V$ satisfies
+\begin{equation}\label{resolutions}
+ \frac{H\lambda(J)}{V}\ll
+ \begin{cases}
+ 1 & V\ge P,\\
+ e^{aR(H)/2} & D\le V<P,\\
+ e^{(a+b)R(H)/2} & 1\le V<D .
+ \end{cases}
+\end{equation}
+The first line counts at most $2+V/P$ periods, the second uses at most $1+V/D$ points, and the last follows from \eqref{card}. This estimate still holds if the mass of each point moves by a bounded distance. Enlarge $J$ by that distance at each end and use the fact that the bound improves as the length increases.
+
+\subsection{Why the tests pass}
+There are at most $r+1$ copies of level $r$. All blocks with $H\le\sqrt X$ together have $O(\sqrt X(1+\log\log X)^2)$ points. For any fixed $K'\ge4$ those with $\sqrt X<H\le K'X$ have in total
+\[
+ O_{K'}\big(X(1+\log\log X)^2 e^{-c_1R(X)}\big)
+\]
+points for some $c_1>0$, since $R(\sqrt X)\asymp R(X)$ and $D\ge e^{c_2 R(H)}$ for some $c_2>0$. A window of length $X$ meets at most one block with $H>4X$, by the gap following the earlier of any two. This block adds at most $1+Xe^{-c_2R(X)}$. Decreasing the exponent constant gives \eqref{window}. In particular $\sum_{n\in E}1/n<\infty$ by summing over dyadic intervals.
+
+In \eqref{directed} and \eqref{origin}, indices with score above $\sqrt j$ cost at most $e^{-j/2}$ each. For the other indices a minimizing triple has
+\[
+ \log d\le \tfrac12\sqrt j R(X)=o\big(\log X/(j+2)^2\big),
+ \qquad d=X^{o(1)}=o(W).
+\]
+A group meeting $[X,2X]$ has $T_i\asymp X$ and contains at most $2H_{2i}=O(X^{1/8})$ points. At most one group can meet this interval for large $X$, and its contribution is $o(X/d)$. This proves \eqref{origin}.
+
+For \eqref{directed} fix $t$. Distinguish the last block whose least point is at most $t$, if one exists. It depends on $t$ alone. All contributing points lie in $[t-KX,t-X/2]$. Every other contributing block has $H\le2KX$, by its distance to the following block. The ones with $H\le\sqrt X$ give $o(X/d)$ even before capping. For $\sqrt X<H\le2KX$, at most $O(P(1+w/W))$ cells meet the block, since the occupied part of each period has length at most $w$. Its capped contribution divided by $X/d$ is therefore
+\[
+ \ll PW/X+(H/X)e^{-aR(H)/2}.
+\]
+Even summed over $O_K((1+\log\log X)^2)$ blocks this tends to zero, since $W=X^{o(1)}$. The cap of a sum is at most the sum of the capped counts. Consequently a qualifying triple must take at least $\kappa X/(2d)$ points from the distinguished block once $j$ is large, uniformly in $t$.
+
+Writing $r_*$ for its level, the count forces $H_{r_*}\ge\sqrt X$ and $\kappa X/(2d)\le1+X/D_{r_*}$, where $D_{r_*}$ is its step. Thus $j\le r_*+1$ and $d\gg_\kappa D_{r_*}$. In particular
+\[
+ b_j(t)\gg_{B,\kappa} R(H_{r_*})/R(X)\gg 2^{(r_*-j)/2}.
+\]
+The sum of $\exp(-c_3 2^{r_*-j})$ over $j\le r_*+1$ is bounded independently of $r_*$. Together with the large scores and the finitely many small indices this proves \eqref{directed}, and hence part 3 of Theorem~\ref{main}.
+
+\section{Prime factor estimates}
+Throughout, $p$ denotes a prime. We use the prime number theorem and Mertens' estimate in the forms
+\[
+ \pi(X)\sim X/\log X,\qquad \sum_{p\le X}1/p=\log\log X+c_4+o(1)
+\]
+of Hardy and Wright~\cite[Theorems 6 and 427]{HW}. Partial summation gives
+\begin{equation}\label{top}
+ \sum_{v<p\le2v}\frac{\log_2 p}{p}=1+o(1),\qquad
+ \sum_{p\le v}\frac{\log p}{p-1}\ll\log v.
+\end{equation}
+Indeed $\sum_{p\le v}\log p=v+o(v)$, and integrating against $1/p$ on the first interval gives $\log 2+o(1)$ before the change of base. The first estimate is uniform whenever the lower bound for $v$ tends to infinity.
+
+\begin{lemma}\label{mean}
+Let $f$ be completely multiplicative, $f(1)=1$, $0\le f(p)\le3/2$. For $X\ge3$,
+\begin{equation}\label{moment}
+ \frac1X\sum_{d\le X}f(d)\ll \exp\left(\sum_{p\le X}\frac{f(p)-1}{p}\right).
+\end{equation}
+The same upper bound holds for $\sum_{X/2<d\le X} f(d)/d$.
+\end{lemma}
+\begin{proof}
+The Euler product gives $\sum_{d\le X}f(d)/d$ at most a constant times $\log X$ times the right side of \eqref{moment}. The quadratic remainders in $-\log(1-f(p)/p)$ sum to $O(1)$ uniformly. Write
+\[
+ \sum_{d\le X} f(d)\log d
+ =\sum_{m\le X}f(m)\sum_{p^k\le X/m} f(p)^k\log p.
+\]
+The inner sum up to $y$ is $O(y)$. For $k=1$ this follows from the prime number theorem. For $2\le k\le\log_2 y$ the bound for each $k$ is $O((3/2)^k y^{1/k})=O(y^{0.6})$, by convexity of $k\log(3/2)+(\log y)/k$ and the endpoint values. The whole display is thus $\ll X\sum_{m\le X}f(m)/m$. Divide by $(\log X)/2$ above $\sqrt X$, and use $\sqrt X\sum f(m)/m$ below it. The harmonic version follows by $1/d<2/X$.
+\end{proof}
+
+For a set of primes $\mathcal B$ put $Y_{\mathcal B}(d)=\sum_{p\in\mathcal B}v_p(d)$, counting multiplicity, and $U_{\mathcal B}=\sum_{p\in\mathcal B}1/p$. Write $\Omega(d;v)=Y_{\{p\le v\}}(d)$. Let $I_s=(2^{s-1},2^s]$ and use the measure $\mu(d)=1/(d\log 2)$ on the positive integers. We have $\mu(I_s)=1+O(2^{-s})$.
+
+
+\section{Multiples in a later block}\label{negative}
+
+Assume $\PP(E)$ with witnesses $\mathcal A,c$. We will obtain a contradiction for constant $z_r$ and for growing $z_r$ with $Q<1$. Denote by $\UU$ all multiples of elements of $\mathcal A$, including the elements themselves, and put
+\[
+ f(s)=\mu(\UU\cap I_s),\qquad 0\le f(s)\le2 .
+\]
+In each block $S$ we need a probability distribution on indices $s$ at which $\mathcal A$ itself has positive harmonic mass. Choose a fixed integer $d_0$ with $2^{-d_0}<c/2$. For each $m\in S$, more than $c2^{m-1}$ members of $\mathcal A$ lie in $(2^{m-d_0},2^m]$. Thus there is an $s\in[m-d_0+1,m]$ with
+\begin{equation}\label{alpha}
+ \mu(\mathcal A\cap I_s)\ge\alpha:=c/(2d_0).
+\end{equation}
+Move the uniform mass of $m$ to one such $s$. Write $\lambda_s$ for the resulting weights and $F_S^{\,0}=\sum_s\lambda_s f(s)$. The bounds \eqref{resolutions} still hold. For any chosen index $n$ of a later block in this group and any such $s$, we have $H/3\le n-s\le3H$ by \eqref{distance}.
+
+\subsection{Two ranges of primes}
+Define
+\begin{equation}\label{xy}
+ x=\max(a,(a+b)/2),\quad y=a+b-x,\quad x_0=x/z_r,\quad y_0=y/z_r .
+\end{equation}
+Thus $x\ge y>0$, $x\ge a$ and $2(x_0^2+y_0^2)=Q^2$. Fix $0<\delta<1/4$. In the growing case choose it so small that
+\begin{equation}\label{delta}
+ q_\delta^2=2x_0^2+\frac{y_0^2}{1/2-\delta}<1.
+\end{equation}
+This is possible precisely because we are proving the negative direction with strict inequality. For constant $z_r$ use the same definition of $q_\delta$, with no restriction on its size.
+
+Use the coordinate $\xi(p)=\log\log_2 p$. Divide the intervals
+\[
+ [L/2,L-\log 64),\qquad [\delta L,L/2)
+\]
+respectively into $k_1=\lceil(x+2)\sqrt L\rceil$ and $k_2=\lceil(y+2)\sqrt L\rceil$ equal subintervals. Order the resulting bands $\mathcal B_j$ from large to small primes, $1\le j\le k=k_1+k_2$. Put
+\[
+ Z_j=U_{\mathcal B_j},\quad \theta_j=1/Z_j,\quad V=\sum_{j=1}^k\theta_j,\quad
+ T(d)=\sum_{j=1}^k\theta_j(Y_{\mathcal B_j}(d)-Z_j).
+\]
+By Mertens' estimate each $Z_j$ differs from the band width by $o(1)$ uniformly, since $\xi(p)=\log\log p-\log\log 2$ and the lowest endpoint tends to infinity. In particular $Z_j\gg_\delta\sqrt L/(1+z_r)$. We have
+\begin{align}
+ \sum_j\theta_j^2&=O_\delta((1+z_r)^3/\sqrt L)=o(1),\notag\\
+ V&=\frac{k_1^2}{L/2-\log64}+\frac{k_2^2}{(1/2-\delta)L}+o(1)
+   =q_\delta^2 z_r^2+O_\delta(1+z_r). \label{energy}
+\end{align}
+For the first equality in the second line, replacing each $Z_j$ by the width costs $O(\sum_j\theta_j^2)$. The ceiling errors in $k_1,k_2$ contribute $O_\delta((1+z_r)/\sqrt L)$ before the final expansion.
+
+Choose one prime in each band independently with probability $1/(pZ_j)$, and denote their product by $q_0$. Its probability is $W_0/q_0$, where $W_0=\prod_j Z_j^{-1}$. The widths eventually exceed $\log 2$, so the upper bounds for $\log_2 p$ decrease at least geometrically with ratio $1/2$. Thus $\log_2 q_0\le H/32$. Add one more prime $p$ with
+\[
+ H/8\le\log_2 p\le4H,\qquad q=pq_0 .
+\]
+We call $p$ the top prime. In particular the factorization into the indicated positions is unique.
+
+The top prime adjusts the product to the destination shell. The other primes serve a different purpose. When we square the incoming mass, agreeing in a prime position is expensive because the divisibility conditions then overlap. The first position of disagreement will let us average the source distribution at the corresponding resolution in \eqref{resolutions}.
+\subsection{A transfer estimate}
+For real $t\in I_n$ and integers $d\in I_n$ define
+\[
+ c_q(t)= W_0(\log_2 p)\sum_s\lambda_s\ind_{\{t/q\in I_s\}},
+ \qquad G(d)=\sum_{q\mid d} c_q(d),
+\]
+where the sum only uses the indicated multipliers. All integrals below are on $I_n$ unless otherwise specified.
+
+\begin{lemma}\label{transfer}
+For each fixed $\varepsilon>0$ and all large $r$ there is a function $0\le G^*\le G$ such that
+\begin{align}
+ \int G^*\dd\mu &\ge1-\varepsilon,\qquad
+ \int_{\UU\setminus\mathcal A}G^*\dd\mu\ge F_S^{\,0}-\varepsilon,\label{first}\\
+ \int (G^*)^2\dd\mu &\le \exp\big(q_\delta^2 z_r^2/2+O_{\delta,\varepsilon}(1+z_r)\big).
+ \label{second}
+\end{align}
+For two source blocks with disjoint prime ranges, including the top ranges, and the same destination,
+\begin{equation}\label{mixed}
+ \int G_1^*G_2^*\dd\mu\le1+o(1)
+\end{equation}
+uniformly as the smaller level tends to infinity.
+\end{lemma}
+
+\begin{proof}
+\emph{Mass and truncation.} For fixed $s,q_0,t$ the condition $t/(pq_0)\in I_s$ allows a whole factor-two interval for $p$ inside the top range. Indeed its endpoints have logarithms to base two within one of $n-s-\log_2 q_0$. By \eqref{top}, uniformly in real $t\in I_n$,
+\begin{equation}\label{point}
+ \sum_q c_q(t)/q=1+o(1).
+\end{equation}
+For fixed integer $a'\in I_s$, summing the mass of the products $a'q\in I_n$ gives likewise $(1+o(1))\lambda_s\mu(a')$, using $\mu(a'q)=\mu(a')/q$ for point masses. Products of members of $\UU$ lie in $\UU\setminus\mathcal A$ since $q>1$.
+
+More explicitly, for any set $\mathcal D_0$ of positive integers the untruncated identity is
+\[
+ \int_{\mathcal D_0\cap I_n}G\dd\mu
+ =\sum_s\lambda_s\sum_{a'\in I_s}\mu(a')
+ \sum_{\substack{q=pq_0\\a'q\in I_n\cap\mathcal D_0}}
+ \frac{W_0\log_2 p}{q}.
+\]
+The inner sum is $1+o(1)$ if $\mathcal D_0=\NN$, or if $\mathcal D_0=\UU\setminus\mathcal A$ and $a'\in\UU$.
+
+Let $G^*=G\ind_{\{T\le V+C_\varepsilon(1+z_r)\}}$. We have $T(a'q)=T(a')+V$. Lemma~\ref{mean} with weights $\exp(\theta_j/(1+z_r))$ on band $j$ and $1$ elsewhere gives
+\[
+ \int_{I_s}\exp(T/(1+z_r))\dd\mu
+ \ll\exp(O(V/(1+z_r)^2))\ll_\delta 1.
+\]
+All primes in the bands lie below $2^s$, and the weights are eventually below $3/2$. Markov's inequality makes the discarded source mass smaller than $\varepsilon/3$ in each shell by choosing $C_\varepsilon$ large (with $\delta$ fixed). The outgoing mass calculation gives \eqref{first}.
+
+\emph{Mixed moment.} For any subinterval $J\subset I_n$ and positive integer $l$, comparison of a decreasing function with its integral gives
+\[
+ \sum_{d\in J,\ l\mid d}\mu(d)=\frac1l\int_J\frac{\dd t}{t\log 2}+O(2^{-n}).
+\]
+The error is uniform in $l$, since the discrepancy in counting multiples on any interval is bounded by two. Each $c_q$ has at most three constant pieces, as $t/q$ varies by a factor two. It is $O(H)$ and $q\le 2^{5H}\le 2^{n/8}$ for large $i$. For disjoint prime ranges the common multiple condition has modulus $qq'$. Thus dropping both truncations, the sum of all errors is $O(n^2 2^{-3n/4})$. The main integral is the integral of the product of the two sums in \eqref{point} against $\dd t/(t\log 2)$, proving \eqref{mixed}.
+
+\emph{The square.} First bound $\int G^2 e^{-T}\dd\mu$. Write $l=\lcm(q,q')$ and let $J$ denote the band positions where the two prime choices coincide. For $d=lm$ we have
+\[
+ T(d)=T(m)+2V-\sum_{j\in J}\theta_j .
+\]
+Put $c_q^+=\sup_{I_n} c_q$. Lemma~\ref{mean} on $I_n/l$ applies since $l\le2^{n/4}$ and all band primes are below $2^{3n/4}$. It gives
+\begin{equation}\label{tilt}
+ \int G^2 e^{-T}\dd\mu\ll
+ \exp\left(\sum_j Z_j(e^{-\theta_j}-1+\theta_j)-2V\right)\mathcal D,
+\quad
+ \mathcal D=\sum_{q,q'}\frac{c_q^+c_{q'}^+}{qq'}(q,q') e^{\sum_{j\in J}\theta_j},
+\end{equation}
+where $(q,q')$ is the greatest common divisor. We show that
+\begin{equation}\label{pair}
+ \mathcal D\ll \prod_j(1+\rho_j),\qquad \rho_j=e^{\theta_j}/Z_j.
+\end{equation}
+
+For fixed lower product $q_0$ the sum over the top prime in $c_q^+/q$ is $O(W_0/q_0)$. Taking the supremum merely widens each allowed prime interval to a ratio at most four, and the $\lambda_s$ sum to one. Hence $\sum_q c_q^+/q\ll1$. Fix a first product with $c_q^+>0$. For the second product, a repeated band prime contributes $\rho_j$ because the gcd cancels that prime in the denominator. An unrestricted nonrepeated choice has total weight at most one. If the top primes differ, the top sum just estimated gives \eqref{pair} for this part.
+
+
+If the top prime is repeated, it leaves a factor at most $4H$ after cancellation. Suppose that $j$ is the first unequal band, in descending order. Fix all other choices. For the coefficient of the second product to receive mass from $s'$, the variable prime $p'$ of band $j$ must satisfy
+\[
+ |\log_2 p'-(c_5-s')|\le 2,\qquad c_5=n-\log_2(q'/p'),
+\]
+for a real $c_5$ independent of $p',s'$. Split this band by $2^v\le\log_2 p'<2^{v+1}$, $v$ integral. Each $s'$ costs $O(2^{-v})$ in reciprocal prime sum by \eqref{top}. The indices $s'$ in play lie in an interval of length at most $2^v+4$. In the first range $2^v\ge P/2$, while in the second $2^v\ge H^\delta/2>D$ eventually. By \eqref{resolutions}, enlarging the interval to length at least $P$ in the first case, the total after division by $Z_j$ and summing over $O(Z_j)$ slices is
+\[
+ \sum_{p'\in\mathcal B_j}\frac{1}{p'Z_j}
+ \sum_{\substack{s'\\|\log_2 p'-(c_5-s')|\le2}}\lambda_{s'}
+ \ll H^{-1}\begin{cases}
+ 1 & j\le k_1,\\
+ \exp(aR(H)/2)& j>k_1 .
+ \end{cases}
+\]
+If every position coincides, the possible $s'$ lie in an interval of bounded length; the last line of \eqref{resolutions} gives $O(H^{-1}e^{(a+b)R(H)/2})$.
+
+Let $D_j'=\prod_{l<j}\rho_l$. Including the forced repetitions before $j$ and bounding all later choices by the product on the right of \eqref{pair}, it remains to bound
+\[
+ \sum_{j\le k_1}D_j'+e^{aR(H)/2}\sum_{k_1<j\le k}D_j'
+       + e^{(a+b)R(H)/2}D_{k+1}'.
+\]
+Uniformly $\log(1/\rho_j)\ge\tfrac12\log L-O_\delta(\log(2+z_r))$. Since $(1+z_r)\log(2+z_r)=o(\log L)$, the definitions of $k_1,k_2$ imply
+\[
+ D_{k_1+1}'\le e^{-(x+1)R(H)/2},\qquad
+ D_{k+1}'\le e^{-(x+y+2)R(H)/2}.
+\]
+Each sum is bounded by twice its first term for large $r$. Since $x\ge a$ and $x+y=a+b$, this proves \eqref{pair}, including full coincidence.
+
+Finally $\sum\log(1+\rho_j)\le V+o(1)$ by \eqref{energy}, and $\sum Z_j(e^{-\theta_j}-1+\theta_j)\le V/2$. Removing the weight in \eqref{tilt} on the retained support adds $V+C_\varepsilon(1+z_r)$ to the exponent. The result is $V/2+O_{\delta,\varepsilon}(1+z_r)$, proving \eqref{second}.
+\end{proof}
+
+The factor $1/2$ in the exponent of \eqref{second} is essential. Without the weight $e^{-T}$, the product in \eqref{pair} alone would give an exponent of order $V$. More explicitly, the three contributions to the coefficient of $V$ are
+\[
+ \underbrace{1/2-2}_{\text{weighted lcm sum}}
+ +\underbrace{1}_{\text{shared primes}}
+ +\underbrace{1}_{\text{removing the weight}}=1/2 .
+\]
+The loss for the truncation in \eqref{first} is fixed before the number of blocks tends to infinity.
+
+\subsection{Accumulation across a group}
+
+Choose a fixed integer $b_0$ with $2^{-b_0}<\delta/2$. In one group take the levels $2i,2i-b_0,\ldots$ down to $i$, in that order. Their prime ranges are disjoint for large $i$. Indeed $\log H_{r-b_0}=2^{-b_0} L$ and the smaller level's largest $\log_2 p$ is at most $4H_{r-b_0}<H_r^\delta$. The number of retained levels is $\asymp_\delta i$.
+
+Fix a small $\varepsilon>0$. The upper bound in \eqref{second} is uniformly $o(i)$ over the group. In the constant case it is bounded; in the growing case it is at most $(2i)^{q_\delta^2}\exp(O_{\delta,\varepsilon}(\sqrt{\log i}))$ by \eqref{delta}. Choose an integer $M_i=o(i)$ such that this upper bound divided by $M_i$ tends to zero, for instance the ceiling of the geometric mean of $i$ and a uniform bound at least one.
+
+Average the $G^*$ from any $M_i$ retained blocks into the shell of a chosen index $n$ in a subsequent block. By \eqref{first}--\eqref{mixed}, the average $\bar G$ satisfies
+\[
+ \int(\bar G-1)^2\dd\mu\le 2\varepsilon+o(1).
+\]
+Indeed the diagonal terms cost $o(1)$, the mixed terms at most $1+o(1)$ in total, and $\mu(I_n)=1+o(1)$. By \eqref{alpha}, \eqref{first} and Cauchy--Schwarz, for small enough $\varepsilon$ and then large $i$ we obtain
+\[
+ f(n)\ge \alpha+\int_{\UU\setminus\mathcal A}\bar G\dd\mu-3\sqrt\varepsilon
+ \ge \alpha/2+\frac1{M_i}\sum_S F_S^{\,0}.
+\]
+Partition the retained blocks into consecutive batches of $M_i$, ignoring a final remainder. Average the inequality first over the chosen indices of each block of the next batch, with their weights $\lambda_n$, and then over that batch. Its mean of $F_S^{\,0}$ exceeds the preceding mean by at least $\alpha/2$. This is impossible since these means are at most two and the number of batches tends to infinity. This proves part 1 and the negative direction of part 2.
+
+
+\section{Two divisor conditions for the construction}
+
+From now on $z_r=\sqrt{2\log r}$ and $Q\ge1$. For a block $S=S_{i,r}$ use the two prime ranges
+\[
+ \mathcal B_1=(2^w,2^{H/4}]\cap\{\text{primes}\},\qquad
+ \mathcal B_2=[2,2^w]\cap\{\text{primes}\}.
+\]
+In this section $U_j=U_{\mathcal B_j}$, $Y_j=Y_{\mathcal B_j}$ for $j=1,2$. By Mertens and \eqref{parameters},
+\begin{equation}\label{means}
+ U_1+U_2=L+O(1),\qquad U_j=L/2+O((1+z_r)R(H)).
+\end{equation}
+For an integer $d$, write $d=\smooth(d)\rough(d)$, where $\smooth(d)$ is the product of all prime powers in $d$ with prime at most $2^w$. The cutoff depends on $S$.
+
+Define $\mathcal F_S$ by requiring \emph{both} of the following properties of $d$.
+\begin{enumerate}
+\item There are $m\in S$ and $e\mid\rough(d)$ with
+\[
+ m-1-wL^2\le\log_2 e\le m,\qquad Y_1(e)\ge U_1+4\sqrt L .
+\]
+\item There are $m\in S$ and $e\mid d$ with
+\[
+ m-1<\log_2 e\le m,\qquad Y_1(e)+Y_2(e)\ge U_1+U_2+4\sqrt L .
+\]
+\end{enumerate}
+The witnesses may differ. Each property persists under taking multiples, since $d\mid d'$ implies $\rough(d)\mid\rough(d')$. It will suffice to avoid this one set in every later block of the group, independently of the individual choices in $S$.
+
+\subsection{Cost in a later block}
+
+\begin{lemma}\label{upper}
+If $n$ is an exponent in a later block of the same group, then for constants $c_6,c_7>0$,
+\begin{equation}\label{expbound}
+ 2^{-n}|\mathcal F_S\cap I_n|\ll L^{-2}+e^{-c_6 R(H)}
+       +\exp(-Q^2 z_r^2/2-c_7z_r).
+\end{equation}
+\end{lemma}
+\begin{proof}
+We measure subsets of $I_n$ by counting them relative to $2^n$. For $d$ uniform up to any integer $X$, \eqref{top} gives
+\begin{equation}\label{small}
+ \EE\log_2\smooth(d)
+ \le\sum_{p\le2^w}(\log_2 p)\sum_{k\ge1}p^{-k}\ll w.
+\end{equation}
+We may exclude $d$ with $\log_2\smooth(d)>wL^2$ at cost $O(L^{-2})$. Set $X_j=(Y_j(d)-U_j)/\sqrt L$. We claim that apart from a further cost $O(e^{-c_6R(H)})$, membership in $\mathcal F_S$ forces
+\begin{equation}\label{constraints}
+ X_1\ge a+2,\qquad X_1+X_2\ge a+b+2 .
+\end{equation}
+
+Suppose first that $X_1<a+2$. The first witness gives $q=\rough(d)/e$, a divisor of $d$ with $Y_2(q)=0$ and $Y_1(q)\le(a-2)\sqrt L$. Moreover
+\[
+ \log_2 q\in\bigcup_{m\in S}
+ [n-m-2-wL^2,n-m+2+wL^2].
+\]
+Within each of the $P$ periods the centers span at most $w$, so $O(PwL^2)$ unit intervals suffice. By \eqref{distance} and $wL^2=o(H)$ we may use intervals lying above $H/4$. On each, the sum of $1/q$ for these $q$ is at most
+\begin{align*}
+ &\ll L^{(a-2)\sqrt L/2}\exp\big(-U_2+(L^{-1/2}-1)U_1\big)\\
+ &\ll H^{-1}\exp\big(O(\sqrt L)+(a-2)R(H)/2\big).
+\end{align*}
+This is the harmonic estimate of Lemma~\ref{mean} with weights zero on $\mathcal B_2$, $L^{-1/2}$ on $\mathcal B_1$ and one elsewhere. A negative bound for $Y_1(q)$ means the sum is empty. Each $q$ accounts for mass at most $1/q$ among multiples up to $2^n$. Multiplying by $O(PwL^2)=O(HL^2e^{-aR(H)/2})$ gives the claimed exponential saving.
+
+If $X_1+X_2<a+b+2$, use the second witness and $q=d/e$. Now $\log_2 q$ lies within one of $n-m$, and $(Y_1+Y_2)(q)\le(a+b-2)\sqrt L$. There are $O(|S|)$ unit intervals. With weight $L^{-1/2}$ on both prime ranges the bound per interval is
+\[
+ \ll H^{-1}\exp\big(O(\sqrt L)+(a+b-2)R(H)/2\big).
+\]
+Equation \eqref{card} gives the same saving. This proves \eqref{constraints} outside the stated exceptions.
+
+Use $x,y$ from \eqref{xy}. Since $x\ge y$ and either $x=a$ or $x=y$,
+\begin{equation}\label{support}
+ xX_1+yX_2=(x-y)X_1+y(X_1+X_2)
+ \ge (x-y)a+y(a+b)+2x=x^2+y^2+2x.
+\end{equation}
+For $d$ uniform up to $2^n$, use Lemma~\ref{mean} with logarithmic weights $2x/\sqrt L$ and $2y/\sqrt L$. The weights themselves tend to one. With $x_1=x,x_2=y$ we obtain
+\[
+ \log\EE e^{2xX_1+2yX_2}
+ \le O(1)+\sum_{j=1}^2 U_j(e^{2x_j/\sqrt L}-1-2x_j/\sqrt L)
+ =x^2+y^2+O(1).
+\]
+Indeed the variance replacement and the Taylor remainders in \eqref{means} cost $O((1+z_r)^3\log L/\sqrt L)=o(1)$. Markov's inequality and \eqref{support} give a bound $\ll\exp(-x^2-y^2-4x)$. Since $x^2+y^2=Q^2z_r^2/2$ and $x=x_0z_r$, this proves the lemma.
+\end{proof}
+
+The linear term in $z_r$ is important. For $Q=1$ the last term of \eqref{expbound} becomes
+\[
+ r^{-1}\exp(-4x_0\sqrt{2\log r}).
+\]
+Its series converges by the integral test with $v=\sqrt{\log r}$. The other terms are summable as well. Thus the sum of the costs over all earlier blocks of a group is $o(1)$ uniformly in the destination, since every such $r$ is at least $i$.
+
+\subsection{Positive mass in the source}
+\begin{lemma}\label{source}
+There is a constant $\rho>0$ such that, for all sufficiently large $i$ and every $m\in S_{i,r}$, at least $\rho 2^m$ odd members of $I_m$ belong to $\mathcal F_{S_{i,r}}$.
+\end{lemma}
+\begin{proof}
+For uniform odd $d\in I_m$, the pair $(X_1,X_2)$ defined above converges in distribution to independent normal variables of mean zero and variance $1/2$. We give the argument since the ranges depend on the source.
+
+First use indicators of divisibility by odd primes and center each by $1/p$. Passing back to multiplicities costs $O(1)$ in mean before division by $\sqrt L$: the probability of divisibility by $p^k$ is at most $4/p^k$ and $\sum_p\sum_{k\ge2}p^{-k}<\infty$. Omitting 2 changes the centering by at most $1/2$.
+
+For fixed real coefficients $t_1,t_2$, compare each moment of order $k$ of the linear combination of the two centered indicator sums with that for independent Bernoulli variables of means $1/p$. Counting odd multiples of the product of distinct primes gives the reciprocal of that product with error $O(2^{-m})$ in probability. After expanding and reducing repeated indicators, the error in the moment before scaling is
+\[
+ O_{k,t_1,t_2}\left(2^{kH/4-m}\right)=o(1),
+\]
+uniformly since $m\ge T_i-2H_{2i}$ and $H\le H_{2i}$.
+
+In the independent model a singleton prime index contributes zero. For each multiplicity at least two, the sum of absolute moments over primes is $O_k(L)$ for fixed coefficients, by \eqref{means}. Terms with fewer than $k/2$ distinct indices therefore vanish after scaling by $L^{-k/2}$. For $k=2l$ the pairings give
+\[
+ \frac{(2l)!}{2^l l!}
+ \left(\frac{t_1^2+t_2^2}{2}\right)^l+o(1).
+\]
+Indeed the sum of variances is $(t_1^2+t_2^2)L/2+o(L)$, and imposing distinct primes on the pairs changes the normalized sum by $o(1)$ since $\sum_p p^{-2}<\infty$.
+
+For completeness, Taylor expansion of the characteristic function of the scaled linear combination through degree $2l-1$ gives a limiting absolute remainder at most $((t_1^2+t_2^2)/4)^l/l!$, tending to zero. This proves convergence of the joint characteristic functions to the specified Gaussian one. The discarded terms do not affect the limit by the mean bound and $|e^{iu}-e^{iv}|\le|u-v|$. We use the continuity theorem in $\mathbb R^2$ and the continuity-set characterization of weak convergence~\cite[\S29]{Bill}: pointwise convergence to the characteristic function of a probability law implies convergence of probabilities on sets with boundary of limiting measure zero.
+
+In particular $X_1>5,\ X_2>1$ has limiting probability strictly positive. By \eqref{small}, the additional restriction $\log_2\smooth(d)\le wL^2$ loses only $O(L^{-2})$ even after conditioning on odd $d\in I_m$, a fraction $1/4$ of the integers up to $2^m$. Now $\rough(d)$ and $d$ themselves give the two witnesses. All limits hold along any sequence of permitted $m,r,i$ with $i\to\infty$, proving uniformity.
+\end{proof}
+
+\section{Assembly of the primitive set}
+
+\subsection{Uniform control of smaller cutoffs}
+Write $Z(d,x)=\Omega(d;\exp(\exp x))-x$ for $x\ge0$. Here $x$ denotes a variable cutoff.
+
+\begin{lemma}\label{maximal}
+For every $\varepsilon>0$ there are constants $C,x_*$ such that for uniform $d\le X$ and $2\le L\le\log\log X$, except with probability at most $\varepsilon$, both inequalities hold:
+\begin{align}
+ |Z(d,x)|&\le C\sqrt L &&(0\le x\le L),\label{reg1}\\
+ |Z(d,x)|&\le 2x^{2/3} &&(x_*\le x\le\log\log X).\label{reg2}
+\end{align}
+\end{lemma}
+\begin{proof}
+By Lemma~\ref{mean}, the increment $Z(d,x+V)-Z(d,x)$ for $0\le x\le x+V\le\log\log X$ has absolute value exceeding $y>0$ with probability
+\begin{equation}\label{increment}
+ \ll \exp\big(-c_8\min(y^2/(1+V),y)\big).
+\end{equation}
+Indeed the reciprocal sum on the corresponding primes is $V+O(1)$. Weights $e^{\pm t}$ on them give centered exponential moments bounded by $O(\exp(C_8t^2(1+V)))$ for $0<t\le1/4$, absorbing the bounded centering error. Take $t=\min(1/4,y/(2C_8(1+V)))$ and use Markov's inequality. The same argument gives \eqref{increment} for $Z(d,V)$ itself.
+
+Fix $u\ge1$. Subdivide $[0,L]$ at each level $0\le l\le\lceil\log_2 L\rceil$ into $2^l$ equal intervals of length $V_l=L2^{-l}$. Require each absolute increment to be at most
+\[
+ C_9\big(\sqrt{V_l(u+l)}+u+l\big).
+\]
+As $V_l\ge1/2$, a large absolute $C_9$ makes the total failure probability $\ll\sum_l2^l e^{-2(u+l)}\ll e^{-u}$. Control $Z(d,0)$ at cost $O(e^{-u})$ as well. A prefix ending at a finest grid point is a disjoint union of at most one interval of each level. Adding the bounds gives
+\[
+ O\big(\sqrt{Lu}+u\log(2L)+\log^2(2L)\big)=O_u(\sqrt L).
+\]
+Between grid points monotonicity of the uncentered count costs at most one more. This gives \eqref{reg1} by choosing $u$ large. For \eqref{reg2} apply \eqref{increment} to $Z(d,x)$ at integer $x$ and at the right endpoint with $y=x^{2/3}$. The tail of $\sum e^{-c x^{1/3}}$ tends to zero. The same monotonicity argument gives the factor two for sufficiently large $x_*$.
+\end{proof}
+
+\subsection{Removing the remaining divisibilities}
+
+Take $i$ sufficiently large. In $I_m$ for $m\in S_{i,r}$ start with the odd integers of Lemma~\ref{source}. Impose \eqref{reg1} and \eqref{reg2} with $X=2^m$, $L=\log H_r$ and $\varepsilon=\rho/4$. Here $L\le\log\log(2^m)$ since $m/H_r\to\infty$. Exclude every $\mathcal F_{S'}$ for earlier blocks $S'$ of this same group. By \eqref{expbound} and its summability, at least $\rho 2^m/2$ candidates remain, uniformly once the starting group is large. No candidate divides one from a later block in its group, by upward closure.
+
+Consider a pair of candidates $d\in I_m$, $d'\in I_n$ with $m<n$ and $d'=dq$. Then $q\le2^{n-m+1}$. Suppose for a cutoff $v\le 2^{n-m+1}$ we have $\Omega(q;v)\le U$. For $J\ge2$ apply Lemma~\ref{mean} with weight $J^{-1/2}$ on primes up to $v$. The number of possible targets, divided by $2^n$, is at most
+\begin{equation}\label{quotients}
+ \ll \exp\big(-(1-J^{-1/2})\log\log v+\tfrac12 U\log J\big),
+\end{equation}
+since each quotient has at most $2^m$ possible sources.
+
+For two exponents in the same block, $D\le s=n-m\le H$. Take $v=2^{s/2}$ and $J=L$. Since $0\le\log\log v\le L$ eventually, subtracting the counts in \eqref{reg1} gives $U=2C\sqrt L$. Thus \eqref{quotients} is
+\[
+ \ll s^{-1}\exp(O(\sqrt L)+C R(H)).
+\]
+Each occupied range $2^l\le s<2^{l+1}$ contains at most $1+2^l/D\le3\cdot2^l/D$ sources. Summing over $O(L)$ ranges costs
+\[
+ \ll L\exp\big(O(\sqrt L)+(C-b/2)R(H)\big)=o(1),
+\]
+because $b=B\sqrt{2\log r}\to\infty$, even for arbitrarily small fixed $B>0$.
+
+For an earlier group, $n\ge2m$. Take $v=2^{m/2}$ and $J=\log m$. Subtracting the counts at this common cutoff using \eqref{reg2} gives $U=O((\log m)^{2/3})$. Now \eqref{quotients} is $m^{-1+o(1)}\le m^{-1/2}$ uniformly in $n$. All earlier groups of index at least $i_1$ together cost at most a constant times
+\[
+ \sum_{j\ge i_1} 2H_{2j}(T_j/2)^{-1/2}=o_{i_1\to\infty}(1).
+\]
+
+Fix $i_1$ so that both losses together are below $\rho/4$ on the tail. Form the entire candidate set there and delete simultaneously every member with a smaller candidate divisor. The estimates concern all candidates before deletion and thus require no ordering of the choices. Distinct integers of the same $I_n$ cannot divide each other. The survivors are primitive and number at least $\rho 2^n/4$ in each required shell on the tail. They are odd and larger than two. Adjoining 2 preserves primitivity and gives a positive minimum density over the omitted finite prefix. This finishes the proof of Theorem~\ref{main}.
+
+\section{A Gaussian interpretation of the threshold}
+
+This calculation explains the choice \eqref{xy}. It is independent of the proof on integers. Take $0=t_0<t_1<\cdots<t_k=1$, $0=d_0\le d_1\le\cdots\le d_k$, and independent centered normal increments $G_j$ of variances $v_j=t_j-t_{j-1}$. Let $g$ be the least concave majorant of $(t_j,d_j)$ with the endpoints fixed. It joins each current point to the last subsequent point of maximum slope from it. Indeed each segment lies above all intervening data, the slopes decrease, and any concave majorant must lie above these chords. Write $s_j$ for the slope on the $j$-th interval and $I=\sum v_js_j^2$.
+
+For $z>0$ consider the event $\sum_{j\le l}G_j\ge zd_l$ for all $l$. Since the slopes are nonnegative and drop only at contact points, summation by parts gives $\sum s_jG_j\ge zI$ on the event, with equality for the vector $(zv_js_j)_j$. Cauchy--Schwarz therefore gives minimum squared standardized norm $z^2 I$. The normal exponential moment at parameter $z$ gives the upper bound in
+\[
+ \frac{(2\pi)^{-k/2}e^{-\sqrt k-k/2}}{(1+z\sqrt I)^k}e^{-z^2 I/2}
+ \le\pr\left(\sum_{j\le l}G_j\ge zd_l\ \ (1\le l\le k)\right)
+ \le e^{-z^2 I/2}.
+\]
+For the lower bound add the box $[0,(1+z\sqrt I)^{-1}]^k$ in standardized coordinates to the minimizing vector. All points remain feasible, and the squared norm increases by at most $2\sqrt k+k$. Integration proves the claim.
+
+For the two constraints at $(1/2,A)$ and $(1,A+B)$, the slopes are $2A,2B$ when $A>B$ and are both $A+B$ otherwise. Thus $I=Q^2$. In the arithmetic problem the large primes alone must accommodate the loss $a$ between periods, whereas both ranges can contribute to the total loss $a+b$. The supporting functional in \eqref{support} is exactly the Gaussian one with this scaling. At equality the arithmetic proof uses the fixed positive displacement in the divisor conditions. Neither a Gaussian approximation for growing deviations nor the polynomial factor in the lower bound is used.
+
+\section*{Code availability}
+
+A short script that checks the explicit geometric cutoff of Section~2 and, independently, the Gaussian model of the last section is in the directory \nolinkurl{results/erdos892/nested-clusters/verification/} of the repository \url{https://github.com/martinezmarcos/open-conjectures}, together with a detailed verification report. These computations are illustrative only; no proof in this paper depends on them.
+
+\section*{Acknowledgements}
+
+The results, the proofs and their adversarial verification were developed with the assistance of Claude (Anthropic), an AI system. The author is responsible for the content. This manuscript has not been peer reviewed.
+
+\clearpage
+\begin{thebibliography}{99}
+\raggedright
+\bibitem{Bill} P. Billingsley, \emph{Probability and Measure}, 3rd ed., Wiley, New York, 1995.
+\bibitem{Bloom} T. F. Bloom, \emph{Erd\H{o}s Problem \#892}, \url{https://www.erdosproblems.com/892}, accessed 12 December 2026.
+\bibitem{Davis} C. Davis, \emph{Erd\H{o}s's primitive sequence problem}, online research report and accompanying proof, \emph{Primitive sets with density at prescribed dyadic scales},
+\url{https://itsdavis.com/solved-conjectures/docs/research-results/erdos-primitive-sequence/}, \url{https://itsdavis.com/solved-conjectures/docs/research-results/erdos-primitive-sequence/prescribed-scales/}, accessed 12 December 2026.
+\bibitem{Er80} P. Erd\H{o}s, A survey of problems in combinatorial number theory, \emph{Ann. Discrete Math.} \textbf{6} (1980), 89--115.
+\bibitem{ESS67} P. Erd\H{o}s, A. Sárközy and E. Szemerédi, On a theorem of Behrend, \emph{J. Austral. Math. Soc.} \textbf{7} (1967), 9--16.
+\bibitem{ESS68} P. Erd\H{o}s, A. Sárközy and E. Szemerédi, On the solvability of certain equations in sequences of positive upper logarithmic density, \emph{J. London Math. Soc.} \textbf{43} (1968), 71--78.
+\bibitem{ESS70} P. Erd\H{o}s, A. Sárközy and E. Szemerédi, On divisibility properties of sequences of integers, in \emph{Number Theory (Debrecen, 1968)}, Colloq. Math. Soc. János Bolyai \textbf{2}, North-Holland, Amsterdam, 1970, 35--49.
+\bibitem{HW} G. H. Hardy and E. M. Wright, \emph{An Introduction to the Theory of Numbers}, 4th ed., Clarendon Press, Oxford, 1960.
+\bibitem{MP} G. Martin and C. Pomerance, Primitive sets with large counting functions, \emph{Publ. Math. Debrecen} \textbf{79} (2011), 521--530.
+\end{thebibliography}
+\end{document}
+

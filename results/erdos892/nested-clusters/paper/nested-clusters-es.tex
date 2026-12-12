@@ -1,0 +1,598 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{iftex}
+\ifPDFTeX\usepackage[utf8]{inputenc}\fi
+\usepackage[spanish,es-noquoting,es-noshorthands,es-nodecimaldot]{babel}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage[margin=2.6cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{graphicx}
+\usepackage[hidelinks]{hyperref}
+\setlength{\emergencystretch}{2em}
+\linespread{1.16}
+\newtheorem{theorem}{Teorema}
+\newtheorem{lemma}[theorem]{Lema}
+\newtheorem{proposition}[theorem]{Proposición}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definición}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Observación}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\UU}{\mathcal U}
+\newcommand{\NN}{\mathbb N}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\lcm}{\operatorname{lcm}}
+\newcommand{\rough}{\operatorname{rough}}
+\newcommand{\smooth}{\operatorname{sm}}
+\newcommand{\pr}{\mathbb P}
+\allowdisplaybreaks[1]
+\title{Grupos anidados de máximos de densidad\\ prescritos para conjuntos primitivos}
+\author{Marcos Martinez Jaime\\[2pt]\small Investigador independiente}
+\date{Diciembre de 2026\\[2pt]\small Prepublicación, sin revisión por pares}
+\begin{document}
+\maketitle
+\begin{abstract}
+Erd\H{o}s preguntó en qué potencias de dos prescritas puede un mismo conjunto primitivo tener densidad acotada inferiormente por una constante positiva. Estudiamos progresiones aritméticas cortas que se repiten periódicamente en una sucesión de intervalos que se acercan a un extremo común. Obtenemos una transición exacta, incluido el caso de igualdad. Para dos parámetros positivos $A,B$ que describen las pérdidas de densidad entre las progresiones y dentro de ellas, la cantidad crítica es $A+B$ si $A\le B$ y $\sqrt{2(A^2+B^2)}$ si $A>B$. Estimamos los múltiplos que necesariamente aparecen en intervalos posteriores y construimos un conjunto primitivo mediante dos condiciones simultáneas sobre divisores. Los ejemplos muestran también que una cota uniforme para los recuentos en intervalos trasladados, aun junto con dos criterios locales de recuento, no es suficiente.
+\end{abstract}
+
+\noindent\textbf{Clasificación MSC 2020.} 11B83 (principal); 11N25, 11K65 (secundarias).\\
+\textbf{Palabras clave.} conjuntos primitivos, divisibilidad, problemas de Erd\H{o}s, densidad de sucesiones de enteros, factores primos.
+
+\section{La familia y el resultado}
+
+Un conjunto $\mathcal A\subset\NN=\{1,2,\ldots\}$ es primitivo si ningún elemento divide a otro distinto. Escribimos $\mathcal A(X)=|\mathcal A\cap[1,X]|$. Para $E\subset\NN$, denotamos por $\PP(E)$ la existencia de un conjunto primitivo $\mathcal A$ y de una constante $c>0$ tales que
+\[
+ \mathcal A(2^n)\ge c2^n\qquad(n\in E).
+\]
+El problema de caracterizar estos conjuntos $E$ aparece en Erd\H{o}s~\cite[p.~101]{Er80} y es la última pregunta del problema 892 de la colección de Bloom~\cite{Bloom}. Lo resolvemos para la familia siguiente. Usamos logaritmos naturales salvo en $\log_2$. Sea $R(X)=\sqrt{\log X}\log\log X$ para $X>1$.
+
+Fijemos $A,B>0$ y elijamos $z_r=1$ para todo $r$ o bien $z_r=\sqrt{2\log r}$ para todo $r\ge2$. En el nivel $r$ usamos la notación
+\begin{equation}\label{parameters}
+\begin{gathered}
+ H=H_r=2^{2^r},\qquad L=\log H,\qquad P=\sqrt H,\qquad
+ a=A z_r,\quad b=B z_r,\\
+ w=\lfloor P e^{-aR(H)/2}\rfloor,\qquad D=\lceil e^{bR(H)/2}\rceil,\\
+ V_r=\{H+\ell P+kD: 0\le\ell<P,\quad 0\le kD<w,\quad \ell,k\in\mathbb Z\}.
+\end{gathered}
+\end{equation}
+Así, $V_r$ utiliza las primeras $w$ posiciones de cada período $P$ y en ellas toma una posición de cada $D$. Para $i_0$ suficientemente grande definimos
+\begin{equation}\label{groups}
+ T_i=H_{2i}^{8},\qquad S_{i,r}=T_i-V_r,\qquad
+ E=\bigcup_{i\ge i_0}\ \bigcup_{r=i}^{2i} S_{i,r}.
+\end{equation}
+Llamamos bloque a $S_{i,r}$ y grupo al conjunto de bloques con el mismo $i$. En orden creciente de los exponentes, el índice $r$ decrece dentro de cada grupo.
+
+\begin{theorem}\label{main}
+Sea $E$ el conjunto definido por \eqref{parameters}--\eqref{groups} y sea
+\[
+ Q=Q(A,B)=
+ \begin{cases}
+ \sqrt{2(A^2+B^2)}, & A>B,\\
+ A+B,& A\le B.
+ \end{cases}
+\]
+\begin{enumerate}
+\item Si $z_r=1$, entonces $\PP(E)$ no se cumple para ningún par $A,B>0$.
+\item Si $z_r=\sqrt{2\log r}$, entonces $\PP(E)$ se cumple si y solo si $Q\ge1$.
+\item En ambos casos $E$ satisface las tres condiciones de recuento \eqref{window}, \eqref{directed} y \eqref{origin} que se definen a continuación.
+\end{enumerate}
+\end{theorem}
+
+Por ejemplo, en el apartado 2, para $(A,B)=(0.7,0.2)$ se obtiene $Q^2=1.06$, mientras que para $(0.2,0.7)$ se obtiene $Q^2=0.81$. En ambos casos un bloque tiene $(1+o(1))H\exp(-0.9z_rR(H)/2)$ exponentes. Importa el orden de las dos pérdidas.
+
+\subsection{Tres condiciones candidatas}
+
+Preguntamos si las siguientes cotas, tomadas en conjunto, podrían bastar para obtener $\PP(E)$. No presuponemos su necesidad. Primero, para $X$ entero positivo sea $N_E(X)=\sup_{u\in\mathbb Z_{\ge0}}|E\cap[u,u+X)|$. La condición sobre intervalos es
+\begin{equation}\label{window}
+ \exists\eta>0\quad N_E(X)\le X\exp(-\eta R(X))
+ \quad\text{para todo }X\text{ suficientemente grande}.
+\end{equation}
+
+Las otras dos condiciones limitan la contribución de los puntos concentrados en pocas celdas. En sus definiciones $X=2^h$, $2^j\le h<2^{j+1}$, con $h,j$ enteros y $j\ge3$. Para enteros $u\ge0$, $1\le d\le X$, dividimos $[u,u+X]\cap\mathbb Z$ desde la izquierda en celdas consecutivas $J$ de $W$ enteros, acortando la última si hace falta. Definimos
+\[
+ W=\lfloor X^{1/(j+2)^2}\rfloor,\qquad
+ C_h(u,d)=\sum_J\min\{|E\cap J|,\lceil W/d\rceil\},
+ \qquad \sigma(X,d)=\frac{2\log d}{R(X)}.
+\]
+Fijemos $K\ge2$ y $0<\kappa\le1$. Dado $t\in\NN$, sea $b_j(t)$ el mínimo entre $j$ y los valores $\sigma(X,d)$ de todas las ternas $(u,h,d)$ de índice $j$ que cumplen
+\[
+ u\ge16X,\qquad 3X/2\le t-u\le KX,\qquad C_h(u,d)\ge\kappa X/d.
+\]
+Sea $b_j^0$ el mínimo análogo con $u=X$, conservando solo la condición sobre $C_h$ y sin utilizar $t$. Una colección vacía da el valor $j$. Las dos condiciones, para cada par fijo $K,\kappa$, son
+\begin{align}
+ &\exists C\ge0\qquad \sup_{t\in\NN}\sum_{j\ge3}\exp(-(b_j(t)+C)^2/2)<\infty,\label{directed}\\
+ &\exists C\ge0\qquad \sum_{j\ge3}\exp(-(b_j^0+C)^2/2)<\infty.\label{origin}
+\end{align}
+De hecho, nuestros ejemplos satisfacen ambas con $C=0$. Si se sustituye la condición sobre las celdas por la existencia de al menos $\kappa X/d$ puntos separados entre sí por una distancia de al menos $d$, los criterios se debilitan, pues en cada celda caben a lo sumo $\lceil W/d\rceil$ de esos puntos.
+
+\subsection{Antecedentes y estrategia de la demostración}
+
+Erd\H{o}s, Sárközy y Szemerédi estudiaron sumas armónicas de sucesiones primitivas~\cite{ESS67} y cuestiones de divisibilidad en conjuntos de densidad logarítmica superior positiva~\cite{ESS68}. En su artículo panorámico de Debrecen~\cite[pp.~37--41]{ESS70} tratan el problema afín de la dominación por una sucesión primitiva. Señalan la insuficiencia de dos estimaciones globales para ese problema y utilizan el control de los factores primos pequeños a distintas escalas para restringir los multiplicadores. Martin y Pomerance~\cite{MP} dan una construcción para funciones de recuento de variación regular.
+
+Para potencias de dos prescritas, Davis~\cite{Davis} analiza el obstáculo que presentan los tramos largos de exponentes consecutivos y da condiciones suficientes de dispersión en intervalos trasladados. Esos tramos son compatibles con la convergencia de $\sum_{n\in E}1/n$. En nuestros bloques las distancias entre exponentes sucesivos tienden a infinito y se cumplen incluso \eqref{window}--\eqref{origin}. Para la construcción controlamos los factores primos de los cocientes. Para demostrar la imposibilidad, trasladamos masa armónica a un intervalo posterior mediante multiplicación y estimamos el coste de los factores primos comunes a dos multiplicadores. Los mismos dos parámetros numéricos gobiernan ambos argumentos.
+
+
+\section{Geometría y condiciones de recuento}
+
+Las constantes en $O$ y $\ll$ pueden depender de $A,B$ y de los parámetros auxiliares fijos. Las estimaciones asintóticas para un bloque son uniformes en $i$ con $i\le r\le2i$. Usamos $H_{r+1}=H_r^2$ y $T_{i+1}=T_i^4$. En ambos regímenes
+\[
+ (1+z_r)^3\log L=o(\sqrt L),\quad
+ \log w=L/2-aR(H)/2+o(1),\quad
+ \log D=bR(H)/2+o(1).
+\]
+En efecto, $L=2^r\log 2$ y las cantidades que se redondean tienden a infinito. Por tanto $D=o(w)$ y $w=o(P)$, con $P$ entero. Cada bloque $S=S_{i,r}$ satisface
+\begin{equation}\label{card}
+ |S|=P\lceil w/D\rceil=(1+o(1))H e^{-(a+b)R(H)/2},
+ \qquad S\subset(T_i-2H,T_i-H].
+\end{equation}
+Dos períodos distintos dan distancias de al menos $P-w>D$ para $r$ grande. Si $m$ pertenece a este bloque y $n$ a un bloque posterior del grupo, entonces
+\begin{equation}\label{distance}
+ H/2\le H-2\sqrt H\le n-m\le2H.
+\end{equation}
+El grupo completo se encuentra en $(T_i-2H_{2i},T_i]$. En un grupo posterior se tiene $n\ge2m$, de modo que los grupos son disjuntos y $E$ es infinito. En particular la distancia al bloque siguiente es al menos $H/2$.
+
+La distinción entre bloques y grupos es útil. Dentro de un bloque, la gran separación descarta la mayoría de los posibles cocientes. Entre grupos, el exponente anterior es pequeño en comparación con la distancia al posterior. La dificultad principal aparece entre bloques distintos del mismo grupo. En ese caso, la distancia de un exponente posterior a todos los orígenes de un bloque dado es del mismo orden, independientemente de su posición dentro de su propio bloque.
+
+\begin{remark}[Una cota inicial explícita para la geometría]
+Para ambas elecciones de $z_r$ basta, para las afirmaciones sobre la separación, tomar $r\ge8$ con
+\[
+ 32(A+B)^2r^3\le2^r,\qquad A^2 2^{r-1}\ge4.
+\]
+Ambas desigualdades se mantienen al aumentar $r$. En efecto, $z_r\le\sqrt{2r}$ y $R(H)\le r2^{r/2}$ dan $(a+b)R(H)\le2^r/4\le L/2$. Por tanto, antes del redondeo, el cociente entre la anchura y el paso es al menos $e^{L/4}$. Además $aR(H)\ge2$, luego $w\le P/e$. Estas cotas implican $w\ge D$ y $P-w>D$ incluso tras el redondeo. Las estimaciones analíticas posteriores pueden requerir un índice inicial mayor.
+\end{remark}
+
+\subsection{Recuentos a tres escalas}
+Para la probabilidad uniforme $\lambda$ sobre $S$, todo intervalo $J$ de longitud $V$ satisface
+\begin{equation}\label{resolutions}
+ \frac{H\lambda(J)}{V}\ll
+ \begin{cases}
+ 1 & V\ge P,\\
+ e^{aR(H)/2} & D\le V<P,\\
+ e^{(a+b)R(H)/2} & 1\le V<D .
+ \end{cases}
+\end{equation}
+La primera línea cuenta a lo sumo $2+V/P$ períodos, la segunda utiliza a lo sumo $1+V/D$ puntos y la última se deduce de \eqref{card}. La cota sigue siendo válida si la masa de cada punto se desplaza una distancia acotada. Basta ampliar $J$ por esa distancia en ambos extremos y observar que la cota mejora al aumentar la longitud.
+
+\subsection{Verificación de las condiciones}
+Hay a lo sumo $r+1$ copias del nivel $r$. Los bloques con $H\le\sqrt X$ contienen en total $O(\sqrt X(1+\log\log X)^2)$ puntos. Para cada $K'\ge4$ fijo, los que cumplen $\sqrt X<H\le K'X$ contienen en total
+\[
+ O_{K'}\big(X(1+\log\log X)^2 e^{-c_1R(X)}\big)
+\]
+puntos para cierto $c_1>0$, pues $R(\sqrt X)\asymp R(X)$ y $D\ge e^{c_2 R(H)}$ para cierto $c_2>0$. Un intervalo de longitud $X$ corta a lo sumo un bloque con $H>4X$, por la distancia que sigue al primero de dos de ellos. Este bloque aporta a lo sumo $1+Xe^{-c_2R(X)}$ puntos. Reduciendo la constante del exponente resulta \eqref{window}. En particular $\sum_{n\in E}1/n<\infty$ por suma en intervalos diádicos.
+
+En \eqref{directed} y \eqref{origin}, los índices con valor superior a $\sqrt j$ aportan a lo sumo $e^{-j/2}$ cada uno. Para los demás índices, una terna que realiza el mínimo satisface
+\[
+ \log d\le \tfrac12\sqrt j R(X)=o\big(\log X/(j+2)^2\big),
+ \qquad d=X^{o(1)}=o(W).
+\]
+Un grupo que corta $[X,2X]$ cumple $T_i\asymp X$ y contiene a lo sumo $2H_{2i}=O(X^{1/8})$ puntos. Para $X$ grande, a lo sumo un grupo puede cortar dicho intervalo y su contribución es $o(X/d)$. Esto prueba \eqref{origin}.
+
+Para \eqref{directed} fijemos $t$. Distingamos el último bloque cuyo mínimo no supera $t$, si existe. Solo depende de $t$. Todos los puntos que contribuyen están en $[t-KX,t-X/2]$. Cualquier otro bloque que contribuya cumple $H\le2KX$, por la distancia al bloque siguiente. Los de tamaño $H\le\sqrt X$ aportan $o(X/d)$ aun sin truncar el recuento. Si $\sqrt X<H\le2KX$, a lo sumo $O(P(1+w/W))$ celdas cortan el bloque, ya que la parte ocupada de cada período tiene longitud a lo sumo $w$. Su contribución truncada dividida por $X/d$ es por tanto
+\[
+ \ll PW/X+(H/X)e^{-aR(H)/2}.
+\]
+Incluso sumando sobre $O_K((1+\log\log X)^2)$ bloques, esta expresión tiende a cero, pues $W=X^{o(1)}$. El recuento truncado de una suma no supera la suma de los recuentos truncados. Por consiguiente, para $j$ grande, toda terna admisible debe tomar al menos $\kappa X/(2d)$ puntos del bloque distinguido, uniformemente en $t$.
+
+Si $r_*$ es su nivel, el recuento obliga a que $H_{r_*}\ge\sqrt X$ y $\kappa X/(2d)\le1+X/D_{r_*}$, donde $D_{r_*}$ es su paso. Luego $j\le r_*+1$ y $d\gg_\kappa D_{r_*}$. En particular
+\[
+ b_j(t)\gg_{B,\kappa} R(H_{r_*})/R(X)\gg 2^{(r_*-j)/2}.
+\]
+La suma de $\exp(-c_3 2^{r_*-j})$ para $j\le r_*+1$ está acotada independientemente de $r_*$. Junto con los valores grandes y el número finito de índices pequeños, esto prueba \eqref{directed} y por tanto el apartado 3 del Teorema~\ref{main}.
+
+\section{Estimaciones sobre factores primos}
+En lo que sigue $p$ denota un primo. Usamos el teorema de los números primos y la estimación de Mertens en las formas
+\[
+ \pi(X)\sim X/\log X,\qquad \sum_{p\le X}1/p=\log\log X+c_4+o(1)
+\]
+de Hardy y Wright~\cite[teoremas 6 y 427]{HW}. Por sumación parcial se obtiene
+\begin{equation}\label{top}
+ \sum_{v<p\le2v}\frac{\log_2 p}{p}=1+o(1),\qquad
+ \sum_{p\le v}\frac{\log p}{p-1}\ll\log v.
+\end{equation}
+En efecto, $\sum_{p\le v}\log p=v+o(v)$, y la integración con peso $1/p$ sobre el primer intervalo da $\log 2+o(1)$ antes del cambio de base. La primera estimación es uniforme siempre que la cota inferior de $v$ tienda a infinito.
+
+\begin{lemma}\label{mean}
+Sea $f$ completamente multiplicativa, con $f(1)=1$, $0\le f(p)\le3/2$. Para $X\ge3$,
+\begin{equation}\label{moment}
+ \frac1X\sum_{d\le X}f(d)\ll \exp\left(\sum_{p\le X}\frac{f(p)-1}{p}\right).
+\end{equation}
+La misma cota superior vale para $\sum_{X/2<d\le X} f(d)/d$.
+\end{lemma}
+\begin{proof}
+El producto de Euler acota $\sum_{d\le X}f(d)/d$ por una constante por $\log X$ por el miembro derecho de \eqref{moment}. Los restos cuadráticos en $-\log(1-f(p)/p)$ suman $O(1)$ uniformemente. Escribimos
+\[
+ \sum_{d\le X} f(d)\log d
+ =\sum_{m\le X}f(m)\sum_{p^k\le X/m} f(p)^k\log p.
+\]
+La suma interior hasta $y$ es $O(y)$. Para $k=1$ esto se deduce del teorema de los números primos. Para $2\le k\le\log_2 y$ la cota para cada $k$ es $O((3/2)^k y^{1/k})=O(y^{0.6})$, por convexidad de $k\log(3/2)+(\log y)/k$ y los valores en los extremos. La expresión completa es por tanto $\ll X\sum_{m\le X}f(m)/m$. Dividimos por $(\log X)/2$ por encima de $\sqrt X$ y usamos $\sqrt X\sum f(m)/m$ por debajo. La versión armónica se sigue de $1/d<2/X$.
+\end{proof}
+
+Para un conjunto de primos $\mathcal B$ ponemos $Y_{\mathcal B}(d)=\sum_{p\in\mathcal B}v_p(d)$, con multiplicidad, y $U_{\mathcal B}=\sum_{p\in\mathcal B}1/p$. Escribimos $\Omega(d;v)=Y_{\{p\le v\}}(d)$. Sea $I_s=(2^{s-1},2^s]$ y usemos la medida $\mu(d)=1/(d\log 2)$ sobre los enteros positivos. Tenemos $\mu(I_s)=1+O(2^{-s})$.
+
+
+\section{Múltiplos en un bloque posterior}\label{negative}
+
+Supongamos que $\mathcal A,c$ satisfacen $\PP(E)$. Obtendremos una contradicción para $z_r$ constante y para $z_r$ creciente con $Q<1$. Denotemos por $\UU$ el conjunto de todos los múltiplos de los elementos de $\mathcal A$, incluidos los propios elementos, y pongamos
+\[
+ f(s)=\mu(\UU\cap I_s),\qquad 0\le f(s)\le2 .
+\]
+En cada bloque $S$ necesitamos una distribución de probabilidad sobre índices $s$ en los que la propia $\mathcal A$ tenga masa armónica positiva. Elijamos un entero fijo $d_0$ con $2^{-d_0}<c/2$. Para cada $m\in S$, más de $c2^{m-1}$ elementos de $\mathcal A$ están en $(2^{m-d_0},2^m]$. Por consiguiente existe $s\in[m-d_0+1,m]$ con
+\begin{equation}\label{alpha}
+ \mu(\mathcal A\cap I_s)\ge\alpha:=c/(2d_0).
+\end{equation}
+Trasladamos la masa uniforme de $m$ a uno de esos $s$. Sean $\lambda_s$ los pesos resultantes y $F_S^{\,0}=\sum_s\lambda_s f(s)$. Siguen siendo válidas las cotas \eqref{resolutions}. Si $n$ es un índice elegido en un bloque posterior del mismo grupo, para todo $s$ de este tipo se tiene $H/3\le n-s\le3H$ por \eqref{distance}.
+
+\subsection{Dos rangos de primos}
+Definimos
+\begin{equation}\label{xy}
+ x=\max(a,(a+b)/2),\quad y=a+b-x,\quad x_0=x/z_r,\quad y_0=y/z_r .
+\end{equation}
+Entonces $x\ge y>0$, $x\ge a$ y $2(x_0^2+y_0^2)=Q^2$. Fijemos $0<\delta<1/4$. En el caso creciente, elijámoslo suficientemente pequeño para que
+\begin{equation}\label{delta}
+ q_\delta^2=2x_0^2+\frac{y_0^2}{1/2-\delta}<1.
+\end{equation}
+Esto es posible precisamente porque demostramos la parte negativa con desigualdad estricta. Para $z_r$ constante usamos la misma definición de $q_\delta$, sin restringir su tamaño.
+
+En la coordenada $\xi(p)=\log\log_2 p$ dividimos los intervalos
+\[
+ [L/2,L-\log 64),\qquad [\delta L,L/2)
+\]
+en $k_1=\lceil(x+2)\sqrt L\rceil$ y $k_2=\lceil(y+2)\sqrt L\rceil$ subintervalos iguales, respectivamente. Ordenamos las bandas resultantes $\mathcal B_j$ de mayor a menor tamaño de los primos, $1\le j\le k=k_1+k_2$. Ponemos
+\[
+ Z_j=U_{\mathcal B_j},\quad \theta_j=1/Z_j,\quad V=\sum_{j=1}^k\theta_j,\quad
+ T(d)=\sum_{j=1}^k\theta_j(Y_{\mathcal B_j}(d)-Z_j).
+\]
+Por la estimación de Mertens cada $Z_j$ difiere de la anchura de su banda en $o(1)$ uniformemente, pues $\xi(p)=\log\log p-\log\log 2$ y el extremo inferior mínimo tiende a infinito. En particular $Z_j\gg_\delta\sqrt L/(1+z_r)$. Se tiene
+\begin{align}
+ \sum_j\theta_j^2&=O_\delta((1+z_r)^3/\sqrt L)=o(1),\notag\\
+ V&=\frac{k_1^2}{L/2-\log64}+\frac{k_2^2}{(1/2-\delta)L}+o(1)
+   =q_\delta^2 z_r^2+O_\delta(1+z_r). \label{energy}
+\end{align}
+Para la primera igualdad de la segunda línea, sustituir cada $Z_j$ por la anchura cuesta $O(\sum_j\theta_j^2)$. Los errores de redondeo en $k_1,k_2$ aportan $O_\delta((1+z_r)/\sqrt L)$ antes del desarrollo final.
+
+Elegimos de forma independiente un primo en cada banda con probabilidad $1/(pZ_j)$ y denotamos su producto por $q_0$. Su probabilidad es $W_0/q_0$, donde $W_0=\prod_j Z_j^{-1}$. Las anchuras superan finalmente $\log 2$, por lo que las cotas superiores de $\log_2 p$ decrecen al menos geométricamente con razón $1/2$. Por tanto $\log_2 q_0\le H/32$. Añadimos otro primo $p$ con
+\[
+ H/8\le\log_2 p\le4H,\qquad q=pq_0 .
+\]
+Llamaremos a $p$ el primo superior. En particular la factorización en las posiciones indicadas es única.
+
+El primo superior ajusta el producto al intervalo de destino. Los demás primos cumplen otra función. Al elevar al cuadrado la masa de llegada, la coincidencia en una posición es costosa porque se solapan las condiciones de divisibilidad. La primera posición en la que las elecciones difieren permitirá promediar la distribución de origen a la escala correspondiente de \eqref{resolutions}.
+
+\subsection{Una estimación de transferencia}
+Para $t\in I_n$ real y $d\in I_n$ entero definimos
+\[
+ c_q(t)= W_0(\log_2 p)\sum_s\lambda_s\ind_{\{t/q\in I_s\}},
+ \qquad G(d)=\sum_{q\mid d} c_q(d),
+\]
+donde la suma solo utiliza los multiplicadores indicados. Todas las integrales que siguen se toman sobre $I_n$ salvo indicación contraria.
+
+\begin{lemma}\label{transfer}
+Para cada $\varepsilon>0$ fijo y todo $r$ suficientemente grande existe una función $0\le G^*\le G$ tal que
+\begin{align}
+ \int G^*\dd\mu &\ge1-\varepsilon,\qquad
+ \int_{\UU\setminus\mathcal A}G^*\dd\mu\ge F_S^{\,0}-\varepsilon,\label{first}\\
+ \int (G^*)^2\dd\mu &\le \exp\big(q_\delta^2 z_r^2/2+O_{\delta,\varepsilon}(1+z_r)\big).
+ \label{second}
+\end{align}
+Para dos bloques de origen con rangos de primos disjuntos, incluidos los superiores, y el mismo destino, se cumple
+\begin{equation}\label{mixed}
+ \int G_1^*G_2^*\dd\mu\le1+o(1)
+\end{equation}
+uniformemente cuando el menor de los niveles tiende a infinito.
+\end{lemma}
+
+\begin{proof}
+\emph{Masa y truncamiento.} Fijados $s,q_0,t$, la condición $t/(pq_0)\in I_s$ permite un intervalo completo de razón dos para $p$ dentro del rango superior. En efecto, los logaritmos en base dos de los extremos distan a lo sumo uno de $n-s-\log_2 q_0$. Por \eqref{top}, uniformemente para todo $t\in I_n$ real,
+\begin{equation}\label{point}
+ \sum_q c_q(t)/q=1+o(1).
+\end{equation}
+Para cada entero fijo $a'\in I_s$, al sumar la masa de los productos $a'q\in I_n$ se obtiene análogamente $(1+o(1))\lambda_s\mu(a')$, pues las masas puntuales cumplen $\mu(a'q)=\mu(a')/q$. Los productos de elementos de $\UU$ pertenecen a $\UU\setminus\mathcal A$ ya que $q>1$.
+
+Más precisamente, para cualquier conjunto $\mathcal D_0$ de enteros positivos, la identidad sin truncar es
+\[
+ \int_{\mathcal D_0\cap I_n}G\dd\mu
+ =\sum_s\lambda_s\sum_{a'\in I_s}\mu(a')
+ \sum_{\substack{q=pq_0\\a'q\in I_n\cap\mathcal D_0}}
+ \frac{W_0\log_2 p}{q}.
+\]
+La suma interior es $1+o(1)$ si $\mathcal D_0=\NN$, o si $\mathcal D_0=\UU\setminus\mathcal A$ y $a'\in\UU$.
+
+Sea $G^*=G\ind_{\{T\le V+C_\varepsilon(1+z_r)\}}$. Se tiene $T(a'q)=T(a')+V$. El Lema~\ref{mean} con pesos $\exp(\theta_j/(1+z_r))$ en la banda $j$ y $1$ fuera de las bandas da
+\[
+ \int_{I_s}\exp(T/(1+z_r))\dd\mu
+ \ll\exp(O(V/(1+z_r)^2))\ll_\delta 1.
+\]
+Todos los primos de las bandas son menores que $2^s$ y los pesos son menores que $3/2$ para $r$ grande. Por la desigualdad de Markov, eligiendo $C_\varepsilon$ suficientemente grande (con $\delta$ fijo), la masa descartada en cada intervalo de origen es menor que $\varepsilon/3$. El cálculo de la masa de salida da \eqref{first}.
+
+\emph{Momento mixto.} Para cualquier subintervalo $J\subset I_n$ y entero positivo $l$, la comparación de una función decreciente con su integral da
+\[
+ \sum_{d\in J,\ l\mid d}\mu(d)=\frac1l\int_J\frac{\dd t}{t\log 2}+O(2^{-n}).
+\]
+El error es uniforme en $l$, pues la discrepancia al contar múltiplos en cualquier intervalo está acotada por dos. Cada $c_q$ tiene a lo sumo tres tramos constantes, pues $t/q$ varía en un intervalo de razón dos. Es $O(H)$ y $q\le 2^{5H}\le 2^{n/8}$ para $i$ grande. Para rangos de primos disjuntos la condición de múltiplo común tiene módulo $qq'$. Al suprimir ambos truncamientos, la suma de los errores es $O(n^2 2^{-3n/4})$. La integral principal es la del producto de las dos sumas de \eqref{point} respecto de $\dd t/(t\log 2)$, lo que prueba \eqref{mixed}.
+
+\emph{El cuadrado.} Acotamos primero $\int G^2 e^{-T}\dd\mu$. Escribimos $l=\lcm(q,q')$ y denotamos por $J$ las posiciones en las que coinciden los primos de las dos elecciones en las bandas. Para $d=lm$ se cumple
+\[
+ T(d)=T(m)+2V-\sum_{j\in J}\theta_j .
+\]
+Sea $c_q^+=\sup_{I_n} c_q$. Podemos aplicar el Lema~\ref{mean} en $I_n/l$ porque $l\le2^{n/4}$ y todos los primos de las bandas son menores que $2^{3n/4}$. Obtenemos
+\begin{equation}\label{tilt}
+ \int G^2 e^{-T}\dd\mu\ll
+ \exp\left(\sum_j Z_j(e^{-\theta_j}-1+\theta_j)-2V\right)\mathcal D,
+\quad
+ \mathcal D=\sum_{q,q'}\frac{c_q^+c_{q'}^+}{qq'}(q,q') e^{\sum_{j\in J}\theta_j},
+\end{equation}
+donde $(q,q')$ es el máximo común divisor. Probaremos que
+\begin{equation}\label{pair}
+ \mathcal D\ll \prod_j(1+\rho_j),\qquad \rho_j=e^{\theta_j}/Z_j.
+\end{equation}
+
+Para un producto inferior $q_0$ fijo, la suma sobre el primo superior en $c_q^+/q$ es $O(W_0/q_0)$. Tomar el supremo solo amplía cada intervalo de primos permitido hasta una razón a lo sumo cuatro, y los $\lambda_s$ suman uno. Así $\sum_q c_q^+/q\ll1$. Fijemos un primer producto con $c_q^+>0$. En el segundo producto, repetir un primo de la banda $j$ aporta $\rho_j$ porque el máximo común divisor cancela ese primo en el denominador. Las elecciones sin repetición en esa posición tienen peso total a lo sumo uno. Si los primos superiores son distintos, la suma anterior sobre el primo superior da \eqref{pair} para esta parte.
+
+
+Si el primo superior se repite, queda un factor a lo sumo $4H$ tras la cancelación. Supongamos que $j$ es la primera banda con elecciones distintas, en orden descendente. Fijemos las demás elecciones. Para que el coeficiente del segundo producto reciba masa de $s'$, el primo variable $p'$ de la banda $j$ debe cumplir
+\[
+ |\log_2 p'-(c_5-s')|\le 2,\qquad c_5=n-\log_2(q'/p'),
+\]
+para cierto $c_5$ real independiente de $p',s'$. Dividimos la banda mediante $2^v\le\log_2 p'<2^{v+1}$, con $v$ entero. Cada $s'$ cuesta $O(2^{-v})$ en la suma de recíprocos de primos por \eqref{top}. Los índices $s'$ que intervienen están en un intervalo de longitud a lo sumo $2^v+4$. En el primer rango $2^v\ge P/2$, mientras que en el segundo $2^v\ge H^\delta/2>D$ para $r$ grande. Por \eqref{resolutions}, ampliando el intervalo en el primer caso hasta longitud al menos $P$, el total tras dividir por $Z_j$ y sumar sobre $O(Z_j)$ tramos es
+\[
+ \sum_{p'\in\mathcal B_j}\frac{1}{p'Z_j}
+ \sum_{\substack{s'\\|\log_2 p'-(c_5-s')|\le2}}\lambda_{s'}
+ \ll H^{-1}\begin{cases}
+ 1 & j\le k_1,\\
+ \exp(aR(H)/2)& j>k_1 .
+ \end{cases}
+\]
+Si coinciden todas las posiciones, los posibles $s'$ están en un intervalo de longitud acotada y la última línea de \eqref{resolutions} da $O(H^{-1}e^{(a+b)R(H)/2})$.
+
+Sea $D_j'=\prod_{l<j}\rho_l$. Incluyendo las repeticiones forzadas antes de $j$ y acotando las elecciones posteriores por el producto del lado derecho de \eqref{pair}, queda por acotar
+\[
+ \sum_{j\le k_1}D_j'+e^{aR(H)/2}\sum_{k_1<j\le k}D_j'
+       + e^{(a+b)R(H)/2}D_{k+1}'.
+\]
+Uniformemente $\log(1/\rho_j)\ge\tfrac12\log L-O_\delta(\log(2+z_r))$. Como $(1+z_r)\log(2+z_r)=o(\log L)$, las definiciones de $k_1,k_2$ implican
+\[
+ D_{k_1+1}'\le e^{-(x+1)R(H)/2},\qquad
+ D_{k+1}'\le e^{-(x+y+2)R(H)/2}.
+\]
+Cada suma está acotada por el doble de su primer término para $r$ grande. Como $x\ge a$ y $x+y=a+b$, queda probado \eqref{pair}, incluido el caso de coincidencia total.
+
+Por último $\sum\log(1+\rho_j)\le V+o(1)$ por \eqref{energy}, y $\sum Z_j(e^{-\theta_j}-1+\theta_j)\le V/2$. Al eliminar el peso en \eqref{tilt} sobre el soporte conservado se suma $V+C_\varepsilon(1+z_r)$ al exponente. El resultado es $V/2+O_{\delta,\varepsilon}(1+z_r)$, lo que prueba \eqref{second}.
+\end{proof}
+
+El factor $1/2$ del exponente de \eqref{second} es esencial. Sin el peso $e^{-T}$, el producto de \eqref{pair} por sí solo daría un exponente de orden $V$. Más precisamente, las tres contribuciones al coeficiente de $V$ son
+\[
+ \underbrace{1/2-2}_{\text{suma ponderada sobre mcm}}
+ +\underbrace{1}_{\text{primos comunes}}
+ +\underbrace{1}_{\text{retirada del peso}}=1/2 .
+\]
+La pérdida por truncamiento en \eqref{first} se fija antes de hacer tender a infinito el número de bloques.
+
+\subsection{Acumulación dentro de un grupo}
+
+Elijamos un entero fijo $b_0$ con $2^{-b_0}<\delta/2$. Dentro de un grupo tomamos los niveles $2i,2i-b_0,\ldots$ hasta llegar a la cota inferior $i$, en ese orden. Sus rangos de primos son disjuntos para $i$ grande. En efecto, $\log H_{r-b_0}=2^{-b_0} L$ y el mayor $\log_2 p$ del nivel menor es a lo sumo $4H_{r-b_0}<H_r^\delta$. El número de niveles conservados es $\asymp_\delta i$.
+
+Fijemos $\varepsilon>0$ pequeño. La cota superior de \eqref{second} es $o(i)$ uniformemente en el grupo. En el caso constante está acotada y en el creciente es a lo sumo $(2i)^{q_\delta^2}\exp(O_{\delta,\varepsilon}(\sqrt{\log i}))$ por \eqref{delta}. Elijamos un entero $M_i=o(i)$ tal que dicha cota dividida por $M_i$ tienda a cero, por ejemplo el techo de la media geométrica de $i$ y una cota uniforme mayor o igual que uno.
+
+Promediemos los $G^*$ de cualesquiera $M_i$ bloques conservados sobre el intervalo de un índice elegido $n$ de un bloque posterior. Por \eqref{first}--\eqref{mixed}, la media $\bar G$ satisface
+\[
+ \int(\bar G-1)^2\dd\mu\le 2\varepsilon+o(1).
+\]
+En efecto, los términos diagonales cuestan $o(1)$, los mixtos a lo sumo $1+o(1)$ en total y $\mu(I_n)=1+o(1)$. Por \eqref{alpha}, \eqref{first} y Cauchy--Schwarz, para $\varepsilon$ suficientemente pequeño y luego $i$ grande, obtenemos
+\[
+ f(n)\ge \alpha+\int_{\UU\setminus\mathcal A}\bar G\dd\mu-3\sqrt\varepsilon
+ \ge \alpha/2+\frac1{M_i}\sum_S F_S^{\,0}.
+\]
+Dividimos los bloques conservados en tandas consecutivas de $M_i$, omitiendo el resto final. Promediamos la desigualdad primero sobre los índices elegidos de cada bloque de la tanda siguiente, con pesos $\lambda_n$, y luego sobre esa tanda. Su media de $F_S^{\,0}$ supera la media anterior en al menos $\alpha/2$. Esto es imposible, pues las medias no superan dos y el número de tandas tiende a infinito. Quedan probados el apartado 1 y la parte negativa del apartado 2.
+
+
+\section{Dos condiciones sobre divisores para la construcción}
+
+En adelante $z_r=\sqrt{2\log r}$ y $Q\ge1$. Para un bloque $S=S_{i,r}$ usamos los dos rangos de primos
+\[
+ \mathcal B_1=(2^w,2^{H/4}]\cap\{\text{primos}\},\qquad
+ \mathcal B_2=[2,2^w]\cap\{\text{primos}\}.
+\]
+En esta sección $U_j=U_{\mathcal B_j}$, $Y_j=Y_{\mathcal B_j}$ para $j=1,2$. Por la estimación de Mertens y \eqref{parameters},
+\begin{equation}\label{means}
+ U_1+U_2=L+O(1),\qquad U_j=L/2+O((1+z_r)R(H)).
+\end{equation}
+Para un entero $d$, escribimos $d=\smooth(d)\rough(d)$, donde $\smooth(d)$ es el producto de todas las potencias primas de la factorización de $d$ con primo a lo sumo $2^w$. El punto de corte depende de $S$.
+
+Definimos $\mathcal F_S$ exigiendo que $d$ cumpla \emph{ambas} propiedades siguientes.
+\begin{enumerate}
+\item Existen $m\in S$ y $e\mid\rough(d)$ tales que
+\[
+ m-1-wL^2\le\log_2 e\le m,\qquad Y_1(e)\ge U_1+4\sqrt L .
+\]
+\item Existen $m\in S$ y $e\mid d$ tales que
+\[
+ m-1<\log_2 e\le m,\qquad Y_1(e)+Y_2(e)\ge U_1+U_2+4\sqrt L .
+\]
+\end{enumerate}
+Los testigos pueden ser distintos. Cada propiedad se conserva al tomar múltiplos, pues $d\mid d'$ implica $\rough(d)\mid\rough(d')$. Bastará evitar este conjunto en cada bloque posterior del grupo, independientemente de las elecciones individuales en $S$.
+
+\subsection{Coste en un bloque posterior}
+
+\begin{lemma}\label{upper}
+Si $n$ es un exponente de un bloque posterior del mismo grupo, para ciertas constantes $c_6,c_7>0$ se tiene
+\begin{equation}\label{expbound}
+ 2^{-n}|\mathcal F_S\cap I_n|\ll L^{-2}+e^{-c_6 R(H)}
+       +\exp(-Q^2 z_r^2/2-c_7z_r).
+\end{equation}
+\end{lemma}
+\begin{proof}
+Medimos los subconjuntos de $I_n$ mediante su cardinal dividido por $2^n$. Para $d$ uniforme hasta cualquier entero $X$, por \eqref{top} se tiene
+\begin{equation}\label{small}
+ \EE\log_2\smooth(d)
+ \le\sum_{p\le2^w}(\log_2 p)\sum_{k\ge1}p^{-k}\ll w.
+\end{equation}
+Podemos excluir los $d$ con $\log_2\smooth(d)>wL^2$ con un coste $O(L^{-2})$. Sean $X_j=(Y_j(d)-U_j)/\sqrt L$. Afirmamos que, con un coste adicional $O(e^{-c_6R(H)})$, la pertenencia a $\mathcal F_S$ obliga a que
+\begin{equation}\label{constraints}
+ X_1\ge a+2,\qquad X_1+X_2\ge a+b+2 .
+\end{equation}
+
+Supongamos primero que $X_1<a+2$. El primer testigo da $q=\rough(d)/e$, divisor de $d$ con $Y_2(q)=0$ e $Y_1(q)\le(a-2)\sqrt L$. Además,
+\[
+ \log_2 q\in\bigcup_{m\in S}
+ [n-m-2-wL^2,n-m+2+wL^2].
+\]
+Dentro de cada uno de los $P$ períodos los centros abarcan a lo sumo $w$, por lo que bastan $O(PwL^2)$ intervalos de longitud uno. Por \eqref{distance} y $wL^2=o(H)$ podemos usar intervalos situados por encima de $H/4$. En cada uno de ellos la suma de $1/q$ para estos $q$ es a lo sumo
+\begin{align*}
+ &\ll L^{(a-2)\sqrt L/2}\exp\big(-U_2+(L^{-1/2}-1)U_1\big)\\
+ &\ll H^{-1}\exp\big(O(\sqrt L)+(a-2)R(H)/2\big).
+\end{align*}
+Es la estimación armónica del Lema~\ref{mean} con pesos cero en $\mathcal B_2$, $L^{-1/2}$ en $\mathcal B_1$ y uno en los demás primos. Si la cota para $Y_1(q)$ es negativa, la suma es vacía. Los múltiplos de cada $q$ hasta $2^n$ tienen masa a lo sumo $1/q$. Al multiplicar por $O(PwL^2)=O(HL^2e^{-aR(H)/2})$ se obtiene el ahorro exponencial anunciado.
+
+Si $X_1+X_2<a+b+2$, usamos el segundo testigo y $q=d/e$. Ahora $\log_2 q$ dista a lo sumo uno de $n-m$ y $(Y_1+Y_2)(q)\le(a+b-2)\sqrt L$. Hay $O(|S|)$ intervalos de longitud uno. Con peso $L^{-1/2}$ en ambos rangos de primos, la cota por intervalo es
+\[
+ \ll H^{-1}\exp\big(O(\sqrt L)+(a+b-2)R(H)/2\big).
+\]
+La igualdad \eqref{card} da el mismo ahorro. Esto prueba \eqref{constraints} fuera de las excepciones indicadas.
+
+Usamos $x,y$ de \eqref{xy}. Como $x\ge y$ y se cumple $x=a$ o $x=y$,
+\begin{equation}\label{support}
+ xX_1+yX_2=(x-y)X_1+y(X_1+X_2)
+ \ge (x-y)a+y(a+b)+2x=x^2+y^2+2x.
+\end{equation}
+Para $d$ uniforme hasta $2^n$ aplicamos el Lema~\ref{mean} con logaritmos de los pesos iguales a $2x/\sqrt L$ y $2y/\sqrt L$. Los propios pesos tienden a uno. Con $x_1=x,x_2=y$ obtenemos
+\[
+ \log\EE e^{2xX_1+2yX_2}
+ \le O(1)+\sum_{j=1}^2 U_j(e^{2x_j/\sqrt L}-1-2x_j/\sqrt L)
+ =x^2+y^2+O(1).
+\]
+En efecto, la sustitución de las varianzas usando \eqref{means} y los restos de Taylor cuestan $O((1+z_r)^3\log L/\sqrt L)=o(1)$. La desigualdad de Markov y \eqref{support} dan una cota $\ll\exp(-x^2-y^2-4x)$. Como $x^2+y^2=Q^2z_r^2/2$ y $x=x_0z_r$, queda probado el lema.
+\end{proof}
+
+El término lineal en $z_r$ es importante. Para $Q=1$ el último término de \eqref{expbound} es
+\[
+ r^{-1}\exp(-4x_0\sqrt{2\log r}).
+\]
+Su serie converge por el criterio integral con $v=\sqrt{\log r}$. Los otros términos también son sumables. Por tanto la suma de los costes sobre todos los bloques anteriores del grupo es $o(1)$ uniformemente en el destino, pues cada uno de esos $r$ es al menos $i$.
+
+\subsection{Masa positiva en el origen}
+\begin{lemma}\label{source}
+Existe una constante $\rho>0$ tal que, para todo $i$ suficientemente grande y cada $m\in S_{i,r}$, al menos $\rho 2^m$ enteros impares de $I_m$ pertenecen a $\mathcal F_{S_{i,r}}$.
+\end{lemma}
+\begin{proof}
+Para $d$ uniforme entre los impares de $I_m$, el par $(X_1,X_2)$ definido antes converge en distribución a dos variables normales independientes de media cero y varianza $1/2$. Damos la demostración porque los rangos dependen del origen.
+
+Primero usamos indicadores de divisibilidad por primos impares y centramos cada uno restándole $1/p$. Volver a las multiplicidades cuesta $O(1)$ en media antes de dividir por $\sqrt L$, pues la probabilidad de divisibilidad por $p^k$ es a lo sumo $4/p^k$ y $\sum_p\sum_{k\ge2}p^{-k}<\infty$. Omitir el 2 altera el centrado a lo sumo en $1/2$.
+
+Para coeficientes reales fijos $t_1,t_2$, comparamos cada momento de orden $k$ de la combinación lineal de las dos sumas de indicadores centrados con el de variables de Bernoulli independientes de medias $1/p$. Contar los múltiplos impares del producto de primos distintos da el inverso de ese producto con error $O(2^{-m})$ en la probabilidad. Tras desarrollar y reducir los indicadores repetidos, el error en el momento antes de normalizar es
+\[
+ O_{k,t_1,t_2}\left(2^{kH/4-m}\right)=o(1),
+\]
+uniformemente, pues $m\ge T_i-2H_{2i}$ y $H\le H_{2i}$.
+
+En el modelo independiente, un índice primo que aparece una sola vez aporta cero. Para cada multiplicidad al menos dos, la suma de momentos absolutos sobre los primos es $O_k(L)$ para coeficientes fijos por \eqref{means}. Los términos con menos de $k/2$ índices distintos desaparecen al multiplicar por $L^{-k/2}$. Para $k=2l$ los emparejamientos dan
+\[
+ \frac{(2l)!}{2^l l!}
+ \left(\frac{t_1^2+t_2^2}{2}\right)^l+o(1).
+\]
+En efecto, la suma de las varianzas es $(t_1^2+t_2^2)L/2+o(L)$, e imponer primos distintos a los pares altera la suma normalizada en $o(1)$ porque $\sum_p p^{-2}<\infty$.
+
+Para completar el argumento, el desarrollo de Taylor de la función característica de la combinación lineal normalizada hasta grado $2l-1$ da un límite superior del resto absoluto a lo sumo $((t_1^2+t_2^2)/4)^l/l!$, que tiende a cero. Esto demuestra la convergencia de las funciones características conjuntas a la gaussiana indicada. Los términos descartados no afectan al límite por la cota en media y $|e^{iu}-e^{iv}|\le|u-v|$. Usamos el teorema de continuidad en $\mathbb R^2$ y la caracterización de la convergencia débil por conjuntos de continuidad~\cite[\S29]{Bill}: la convergencia puntual a la función característica de una ley de probabilidad implica la convergencia de probabilidades en conjuntos cuya frontera tiene medida límite nula.
+
+En particular $X_1>5,\ X_2>1$ tiene probabilidad límite estrictamente positiva. Por \eqref{small}, la restricción adicional $\log_2\smooth(d)\le wL^2$ solo cuesta $O(L^{-2})$ incluso al condicionar a los impares de $I_m$, que representan una fracción $1/4$ de los enteros hasta $2^m$. Ahora $\rough(d)$ y el propio $d$ son los dos testigos. Todos los límites valen a lo largo de cualquier sucesión admisible de $m,r,i$ con $i\to\infty$, lo que prueba la uniformidad.
+\end{proof}
+
+\section{Construcción del conjunto primitivo}
+
+\subsection{Control uniforme de los puntos de corte menores}
+Escribimos $Z(d,x)=\Omega(d;\exp(\exp x))-x$ para $x\ge0$. Aquí $x$ denota un punto de corte variable.
+
+\begin{lemma}\label{maximal}
+Para cada $\varepsilon>0$ existen constantes $C,x_*$ tales que, para $d$ uniforme hasta $X$ y $2\le L\le\log\log X$, salvo con probabilidad a lo sumo $\varepsilon$, se cumplen ambas desigualdades:
+\begin{align}
+ |Z(d,x)|&\le C\sqrt L &&(0\le x\le L),\label{reg1}\\
+ |Z(d,x)|&\le 2x^{2/3} &&(x_*\le x\le\log\log X).\label{reg2}
+\end{align}
+\end{lemma}
+\begin{proof}
+Por el Lema~\ref{mean}, el incremento $Z(d,x+V)-Z(d,x)$ para $0\le x\le x+V\le\log\log X$ supera en valor absoluto $y>0$ con probabilidad
+\begin{equation}\label{increment}
+ \ll \exp\big(-c_8\min(y^2/(1+V),y)\big).
+\end{equation}
+En efecto, la suma de los recíprocos de los primos correspondientes es $V+O(1)$. Los pesos $e^{\pm t}$ en esos primos dan momentos exponenciales centrados acotados por $O(\exp(C_8t^2(1+V)))$ para $0<t\le1/4$, absorbiendo el error acotado del centrado. Tomamos $t=\min(1/4,y/(2C_8(1+V)))$ y aplicamos la desigualdad de Markov. El mismo argumento da \eqref{increment} para el propio $Z(d,V)$.
+
+Fijemos $u\ge1$. Dividimos $[0,L]$ en cada nivel $0\le l\le\lceil\log_2 L\rceil$ en $2^l$ intervalos iguales de longitud $V_l=L2^{-l}$. Exigimos que el valor absoluto de cada incremento no supere
+\[
+ C_9\big(\sqrt{V_l(u+l)}+u+l\big).
+\]
+Como $V_l\ge1/2$, para una constante absoluta $C_9$ grande la probabilidad total de fallo es $\ll\sum_l2^l e^{-2(u+l)}\ll e^{-u}$. Controlamos también $Z(d,0)$ con coste $O(e^{-u})$. Cada intervalo inicial que termina en un punto de la malla más fina se descompone en una unión disjunta de a lo sumo un intervalo de cada nivel. Sumando las cotas se obtiene
+\[
+ O\big(\sqrt{Lu}+u\log(2L)+\log^2(2L)\big)=O_u(\sqrt L).
+\]
+Entre puntos de la malla, la monotonía del recuento sin centrar añade a lo sumo una unidad. Esto da \eqref{reg1} tomando $u$ grande. Para \eqref{reg2} aplicamos \eqref{increment} a $Z(d,x)$ en los enteros $x$ y en el extremo derecho con $y=x^{2/3}$. La cola de $\sum e^{-c x^{1/3}}$ tiende a cero. El mismo argumento de monotonía da el factor dos para $x_*$ suficientemente grande.
+\end{proof}
+
+\subsection{Eliminación de las divisibilidades restantes}
+
+Tomemos $i$ suficientemente grande. En $I_m$ para $m\in S_{i,r}$ partimos de los enteros impares del Lema~\ref{source}. Imponemos \eqref{reg1} y \eqref{reg2} con $X=2^m$, $L=\log H_r$ y $\varepsilon=\rho/4$. Aquí $L\le\log\log(2^m)$ porque $m/H_r\to\infty$. Excluimos cada $\mathcal F_{S'}$ correspondiente a un bloque anterior $S'$ del mismo grupo. Por \eqref{expbound} y su sumabilidad, quedan al menos $\rho 2^m/2$ candidatos, uniformemente si el grupo inicial es suficientemente grande. Ningún candidato divide a uno de un bloque posterior de su grupo, por la estabilidad al tomar múltiplos.
+
+Consideremos un par de candidatos $d\in I_m$, $d'\in I_n$ con $m<n$ y $d'=dq$. Entonces $q\le2^{n-m+1}$. Supongamos que para un punto de corte $v\le 2^{n-m+1}$ se cumple $\Omega(q;v)\le U$. Para $J\ge2$ aplicamos el Lema~\ref{mean} con peso $J^{-1/2}$ en los primos hasta $v$. El número de posibles destinos, dividido por $2^n$, es a lo sumo
+\begin{equation}\label{quotients}
+ \ll \exp\big(-(1-J^{-1/2})\log\log v+\tfrac12 U\log J\big),
+\end{equation}
+pues cada cociente tiene a lo sumo $2^m$ posibles orígenes.
+
+Para dos exponentes del mismo bloque, $D\le s=n-m\le H$. Tomamos $v=2^{s/2}$ y $J=L$. Como $0\le\log\log v\le L$ para niveles grandes, al restar los recuentos de \eqref{reg1} obtenemos $U=2C\sqrt L$. Por tanto \eqref{quotients} es
+\[
+ \ll s^{-1}\exp(O(\sqrt L)+C R(H)).
+\]
+Cada rango ocupado $2^l\le s<2^{l+1}$ contiene a lo sumo $1+2^l/D\le3\cdot2^l/D$ orígenes. Al sumar sobre $O(L)$ rangos el coste es
+\[
+ \ll L\exp\big(O(\sqrt L)+(C-b/2)R(H)\big)=o(1),
+\]
+porque $b=B\sqrt{2\log r}\to\infty$, aun para $B>0$ fijo arbitrariamente pequeño.
+
+Para un grupo anterior, $n\ge2m$. Tomamos $v=2^{m/2}$ y $J=\log m$. Al restar los recuentos en este punto común mediante \eqref{reg2} obtenemos $U=O((\log m)^{2/3})$. Ahora \eqref{quotients} es $m^{-1+o(1)}\le m^{-1/2}$ uniformemente en $n$. Todos los grupos anteriores de índice al menos $i_1$ cuestan en conjunto a lo sumo una constante por
+\[
+ \sum_{j\ge i_1} 2H_{2j}(T_j/2)^{-1/2}=o_{i_1\to\infty}(1).
+\]
+
+Fijemos $i_1$ de modo que las dos pérdidas juntas sean menores que $\rho/4$ en la cola. Formamos allí el conjunto completo de candidatos y eliminamos simultáneamente todo elemento que tenga como divisor a un candidato menor. Las estimaciones se refieren a todos los candidatos antes de la eliminación y no requieren un orden de elección. Dos enteros distintos de un mismo $I_n$ no pueden dividirse entre sí. Los supervivientes forman un conjunto primitivo y hay al menos $\rho 2^n/4$ en cada intervalo requerido de la cola. Son impares y mayores que dos. Añadir el 2 conserva la primitividad y da una densidad mínima positiva en el tramo inicial finito omitido. Así se completa la demostración del Teorema~\ref{main}.
+
+\section{Interpretación gaussiana del umbral}
+
+Este cálculo explica la elección \eqref{xy}. Es independiente de la demostración para enteros. Sean $0=t_0<t_1<\cdots<t_k=1$, $0=d_0\le d_1\le\cdots\le d_k$ e incrementos normales centrados independientes $G_j$ de varianzas $v_j=t_j-t_{j-1}$. Sea $g$ la menor mayorante cóncava de $(t_j,d_j)$ con extremos fijos. Une cada punto actual con el último punto posterior de pendiente máxima desde él. En efecto, cada segmento queda por encima de los datos intermedios, las pendientes decrecen y toda mayorante cóncava debe quedar por encima de esas cuerdas. Denotemos por $s_j$ la pendiente en el intervalo $j$ y sea $I=\sum v_js_j^2$.
+
+Para $z>0$ consideremos el suceso $\sum_{j\le l}G_j\ge zd_l$ para todo $l$. Como las pendientes son no negativas y solo disminuyen en puntos de contacto, la sumación por partes da $\sum s_jG_j\ge zI$ en el suceso, con igualdad para el vector $(zv_js_j)_j$. Por Cauchy--Schwarz, el mínimo de la norma estandarizada al cuadrado es $z^2 I$. El momento exponencial normal de parámetro $z$ da la cota superior en
+\[
+ \frac{(2\pi)^{-k/2}e^{-\sqrt k-k/2}}{(1+z\sqrt I)^k}e^{-z^2 I/2}
+ \le\pr\left(\sum_{j\le l}G_j\ge zd_l\ \ (1\le l\le k)\right)
+ \le e^{-z^2 I/2}.
+\]
+Para la cota inferior añadimos al vector minimizador, en coordenadas estandarizadas, la caja $[0,(1+z\sqrt I)^{-1}]^k$. Todos los puntos siguen siendo admisibles y la norma al cuadrado aumenta a lo sumo en $2\sqrt k+k$. La integración prueba la afirmación.
+
+Para las dos restricciones en $(1/2,A)$ y $(1,A+B)$, las pendientes son $2A,2B$ si $A>B$ y ambas valen $A+B$ en caso contrario. Así $I=Q^2$. En el problema aritmético los primos grandes por sí solos deben cubrir la pérdida $a$ entre períodos, mientras que ambos rangos pueden contribuir a la pérdida total $a+b$. El funcional de soporte de \eqref{support} es exactamente el gaussiano con este cambio de escala. En el caso de igualdad, la prueba aritmética utiliza el desplazamiento positivo fijo de las condiciones sobre divisores. No se utiliza una aproximación gaussiana para desviaciones crecientes ni el factor polinómico de la cota inferior.
+
+\section*{Disponibilidad del código}
+
+Un breve script que comprueba la cota geométrica explícita de la sección~2 y, de forma independiente, el modelo gaussiano de la última sección se encuentra en el directorio \nolinkurl{results/erdos892/nested-clusters/verification/} del repositorio \url{https://github.com/martinezmarcos/open-conjectures}, junto con un informe de verificación detallado. Estos cálculos son solo ilustrativos; ninguna demostración de este artículo depende de ellos.
+
+\section*{Agradecimientos}
+
+Los resultados, las demostraciones y su verificación adversarial se desarrollaron con la asistencia de Claude (Anthropic), un sistema de inteligencia artificial. El autor es responsable del contenido. Este manuscrito no ha sido revisado por pares.
+
+\clearpage
+\begin{thebibliography}{99}
+\raggedright
+\bibitem{Bill} P. Billingsley, \emph{Probability and Measure}, 3rd ed., Wiley, New York, 1995.
+\bibitem{Bloom} T. F. Bloom, \emph{Erd\H{o}s Problem \#892}, \url{https://www.erdosproblems.com/892}, consultado el 12 de diciembre de 2026.
+\bibitem{Davis} C. Davis, \emph{Erd\H{o}s's primitive sequence problem}, informe de investigación en línea y demostración complementaria, \emph{Primitive sets with density at prescribed dyadic scales},
+\url{https://itsdavis.com/solved-conjectures/docs/research-results/erdos-primitive-sequence/}, \url{https://itsdavis.com/solved-conjectures/docs/research-results/erdos-primitive-sequence/prescribed-scales/}, consultado el 12 de diciembre de 2026.
+\bibitem{Er80} P. Erd\H{o}s, A survey of problems in combinatorial number theory, \emph{Ann. Discrete Math.} \textbf{6} (1980), 89--115.
+\bibitem{ESS67} P. Erd\H{o}s, A. Sárközy y E. Szemerédi, On a theorem of Behrend, \emph{J. Austral. Math. Soc.} \textbf{7} (1967), 9--16.
+\bibitem{ESS68} P. Erd\H{o}s, A. Sárközy y E. Szemerédi, On the solvability of certain equations in sequences of positive upper logarithmic density, \emph{J. London Math. Soc.} \textbf{43} (1968), 71--78.
+\bibitem{ESS70} P. Erd\H{o}s, A. Sárközy y E. Szemerédi, On divisibility properties of sequences of integers, in \emph{Number Theory (Debrecen, 1968)}, Colloq. Math. Soc. János Bolyai \textbf{2}, North-Holland, Amsterdam, 1970, 35--49.
+\bibitem{HW} G. H. Hardy y E. M. Wright, \emph{An Introduction to the Theory of Numbers}, 4th ed., Clarendon Press, Oxford, 1960.
+\bibitem{MP} G. Martin y C. Pomerance, Primitive sets with large counting functions, \emph{Publ. Math. Debrecen} \textbf{79} (2011), 521--530.
+\end{thebibliography}
+\end{document}
+
