@@ -2,7 +2,7 @@
 
 **Status: proved.** This covers all four conjectures of P. Bala recorded in A226270 (the recurrence, the S-fraction, the J-fraction and the A000698 identity). It also covers a closed convolution formula for every number k ≥ 2 of active (red or blue) elements, which settles the companion sequences A226297, A226298 and A226299 at the same time.
 
-The proof was first found by the agent Astra (see [astra-report.md](astra-report.md)). The version below follows Astra's argument with one change: the key counting lemma is proved here by a direct backward induction on states, in place of Astra's partial-matching bijection. Everything was rechecked independently (see [verification/](verification/)).
+The proof was first found by the AI research agent Astra. The version below follows Astra's argument with one change: the key counting lemma is proved here by a direct backward induction on states, in place of Astra's partial-matching bijection. Everything was rechecked independently (see [verification/](verification/)).
 
 ## 1. Objects
 
@@ -125,7 +125,7 @@ All four statements are therefore equivalent to F = E₅/E₃, which Theorem 3 p
   **A167872(n+1) = 3·A226270(n)** for all n ≥ 0 (3 = 3·1, 21 = 3·7, 207 = 3·69, …).
 
 - **Prior work.** The case k = 2 (the series of A167872) is already in Ocneanu's paper (§11.2). What is new here is k = 3 (Bala's conjectures) and the general formula of Theorem 3 for all k.
-- **Xu–Yang.** Xu and Yang (arXiv:2403.04631, eq. (28)) define s_j by exp(−Σ s_j z^j) = E(−z). Then a(j−1) = (−1)^{j+1}·j·s_j/3. Their printed normalization on p. 6 has the opposite sign under their own definition (28), since s₁ = 3. See Astra's report, §5.3.
+- **Xu–Yang.** Xu and Yang (arXiv:2403.04631, eq. (28)) define s_j by exp(−Σ s_j z^j) = E(−z). Then a(j−1) = (−1)^{j+1}·j·s_j/3. Their printed normalization on p. 6 has the opposite sign under their own definition (28), since s₁ = 3.
 
 ## 6. Verification
 
@@ -135,4 +135,4 @@ All files are in [verification/](verification/); see the README there for how to
 - `paths.cjs` checks the weighted-path model and the identity of Theorem 3 for 2 ≤ k ≤ 8 and n ≤ 40.
 - `crosscheck.cjs` checks that the b-files for k = 3…6 (n ≤ 100) satisfy Theorem 3.
 
-**Caveat on the definition.** The theorem concerns the recursive objects of Ocneanu pp. 26–27, whose counts reproduce all 30 entries of his table (p. 38). A weaker "static" reading of pp. 34–35 is *not* equivalent: the word 25(43)1 satisfies that reading but violates the recursion. See Astra's report, §6.
+**Caveat on the definition.** The theorem concerns the recursive objects of Ocneanu pp. 26–27, whose counts reproduce all 30 entries of his table (p. 38). A weaker "static" reading of pp. 34–35 is *not* equivalent: the word 25(43)1 satisfies that reading but violates the recursion.

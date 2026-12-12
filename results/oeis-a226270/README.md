@@ -21,7 +21,6 @@ Before this work only six terms of each row were known. They are now extended to
 The case k = 2 is already in Ocneanu's paper (§11.2). What is new is k ≥ 3, including Bala's conjectures. The proof was found by an AI research agent (Astra) and then rewritten and checked independently. This is a preprint and has not been refereed.
 
 - [Paper (PDF)](paper/primitive-permutations-en.pdf) · [LaTeX source](paper/primitive-permutations-en.tex)
-- [Full proof](PROOF.md) · [Astra's original report](astra-report.md)
+- [Full proof](PROOF.md)
 - [Verification code](verification/): two independent brute-force enumerators of Ocneanu's definition, exact checks of the four conjectures, and b-files for n ≤ 100
-- [Proposed OEIS edits](OEIS-EDIT.md)
 - Sources: [OEIS A226270](https://oeis.org/A226270) · [Ocneanu, arXiv:1304.1263](https://arxiv.org/abs/1304.1263)
