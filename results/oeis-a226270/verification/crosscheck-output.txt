@@ -1,0 +1,4 @@
+A226270 n=0..100 b-file = convolution formula
+A226297 n=0..100 b-file = convolution formula
+A226298 n=0..100 b-file = convolution formula
+A226299 n=0..100 b-file = convolution formula

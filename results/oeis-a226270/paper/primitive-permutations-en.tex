@@ -1,0 +1,269 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[english]{babel}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage[margin=2.6cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage[hidelinks]{hyperref}
+\setlength{\emergencystretch}{2em}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\dd}{d}
+\newcommand{\U}{\mathsf{U}}
+\newcommand{\D}{\mathsf{D}}
+
+\title{Counting Ocneanu's primitive permutations:\\
+proof of Bala's conjectures for OEIS A226270}
+\author{Marcos Martinez Jaime\\[2pt]\small Independent researcher}
+\date{December 2026\\[2pt]\small Preprint, not peer reviewed}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+In his work on the inner structure of a permutation, A.~Ocneanu introduced \emph{primitive permutations}: words built by successively inserting a new maximum next to an ``active'' letter, so that every insertion either enlarges an active unimodal block, called a \emph{family}, or freezes a descending pair, called a \emph{bud}. He tabulated their numbers $P_{k,n}$ for $n$ buds and $k$ active elements. The rows $k=3,4,5,6$ are OEIS A226270, A226297, A226298 and A226299. For $k=3$, P.~Bala conjectured a recurrence involving double factorials, two continued fractions, and an identity linking the generating function to the indecomposable perfect matchings of OEIS A000698. We prove all four conjectures. More generally, for every $k\ge2$ and $n\ge0$,
+\[
+\sum_{j=0}^{n}(2n-2j+1)!!\;P_{k,j}=\frac{(2n+k)!}{2^n\,n!\,k!}.
+\]
+The proof has two steps. First, a backward induction on the red--blue state of the active family shows that $P_{k,n}$ is a weighted count of lattice paths that stay at height at least $2$, with weights given by heights. Second, a last-passage decomposition compares these paths with partial matchings. As by-products, $P_{k,n}$ does not depend on how the $k$ active elements split into reds and blues, and $\mathrm{A167872}(n+1)=3\,\mathrm{A226270}(n)$.
+\end{abstract}
+
+\section{Introduction}
+
+Ocneanu~\cite{Ocn} developed a canonical decomposition of an arbitrary permutation into a tree whose nodes are \emph{primitive permutations}. Each primitive is assembled from a single \emph{family}, a unimodal word whose letters are colored red and blue, together with a number of frozen descending pairs, the \emph{buds}. He tabulated the number of primitives with $n$ buds and $k$ active red or blue elements for $2\le k\le 6$ and $n\le 5$~\cite[p.~38]{Ocn}. These rows are in the OEIS~\cite{OEIS}:
+\[
+\begin{array}{c|l|l}
+k & \text{OEIS} & n=0,1,\dots,5\\\hline
+2 & \text{A167872 (shifted)} & 1,\,3,\,21,\,207,\,2529,\,36243\\
+3 & \text{A226270} & 1,\,7,\,69,\,843,\,12081,\,197127\\
+4 & \text{A226297} & 1,\,12,\,159,\,2388,\,40221,\,751032\\
+5 & \text{A226298} & 1,\,18,\,309,\,5628,\,110781,\,2361222\\
+6 & \text{A226299} & 1,\,25,\,540,\,11760,\,268365,\,6495345
+\end{array}
+\]
+Only these six terms per row were known.
+
+Write $\dd_n=(2n-1)!!$, with $\dd_0=1$, and $a(n)=P_{3,n}$. Peter Bala recorded the following conjectures in A226270.
+\begin{enumerate}
+\item[(1)] (2019) $a(0)=1$ and $a(n)=\tfrac13(n+1)\dd_{n+2}-\sum_{k=0}^{n-1}\dd_{n+1-k}\,a(k)$ for $n\ge1$.
+\item[(2)] (2022) With $A(x)=\sum_n a(n)x^n$,
+\[
+1+2xA(x)=\cfrac{1}{1-\cfrac{2x}{1-\cfrac{5x}{1-\cfrac{4x}{1-\cfrac{7x}{1-\cfrac{6x}{1-\cdots}}}}}}.
+\]
+\item[(3)] (2022) $\displaystyle 1+2xA(x)=\cfrac{1}{1+3x-\cfrac{5x}{1+5x-\cfrac{7x}{1+7x-\cfrac{9x}{1+9x-\cdots}}}}.$
+\item[(4)] (2022) $1+x/(1-2x-6x^2A(x))$ is the generating function $1+x+2x^2+10x^3+74x^4+\cdots$ of A000698, the indecomposable perfect matchings~\cite{OEIS}.
+\end{enumerate}
+
+\begin{theorem}\label{thm:main}
+For all $k\ge2$ and $n\ge0$,
+\begin{equation}\label{eq:conv}
+\sum_{j=0}^{n}\dd_{n-j+1}\,P_{k,j}=\binom{2n+k}{k}\dd_n=\frac{(2n+k)!}{2^n\,n!\,k!}.
+\end{equation}
+Moreover, $P_{k,n}$ does not depend on which split of the $k$ active elements into reds and blues is fixed. All four conjectures \textup{(1)--(4)} hold.
+\end{theorem}
+
+Since $\dd_1=1$, equation~\eqref{eq:conv} determines each row recursively. It extends every row indefinitely: for instance, A226270 continues $3595509,\ 72393003,\ 1594224801,\ 38123341767,\dots$, as Bala predicted.
+
+The case $k=2$ is already in Ocneanu's paper~\cite[\S11.2]{Ocn}, which expresses the corresponding generating function through the double-factorial series. Xu and Yang~\cite{XY} observed that the first terms of A226270 appear among coefficients related to the KdV hierarchy; we return to this in Remark~\ref{rem:xy}. We know of no earlier proof of (1)--(4) or of~\eqref{eq:conv} for $k\ge3$.
+
+\section{Primitive permutations}
+
+All words have distinct letters, and a word is identified with its standardization.
+
+\begin{definition}
+A \emph{family} is a word $r_1\cdots r_p\,b_q\cdots b_1$ with $p,q\ge1$ and $b_1<\cdots<b_q<r_1<\cdots<r_p$. The $r_i$ are \emph{red} and the $b_j$ are \emph{blue}. Equivalently, a word of length at least two is a family if it increases up to its maximum, the maximum is not its last letter, it decreases after the maximum, and every letter after the maximum is smaller than its first letter.
+\end{definition}
+
+\begin{definition}[{Ocneanu~\cite[pp.~26--27, Thm.~7.4]{Ocn}}]\label{def:prim}
+Start with the word $21$, both letters \emph{active}. Given a word of length $t$, choose an active letter $m$, the \emph{friend}, and insert $t+1$ immediately before $m$. Then look at the active subword with $t+1$ inserted before $m$.
+\begin{itemize}
+\item If it is a family, $t+1$ becomes active. This is a \emph{growth} step, $\U$.
+\item Otherwise $m$ becomes inactive, and the adjacent descending pair $(t+1,m)$ is a \emph{bud}. This is an \emph{exit} step, $\D$.
+\end{itemize}
+The letters of a bud are never chosen again. The words produced are the \emph{primitive permutations}. One with $n$ buds and $k$ active letters has length $2n+k$, and its active letters form a family with some split $(p,q)$, $p+q=k$.
+\end{definition}
+
+The construction keeps two invariants: the active letters always form a family, and every bud stays adjacent.
+
+\begin{lemma}\label{lem:unique}
+Distinct sequences of choices produce distinct words.
+\end{lemma}
+\begin{proof}
+Deleting the largest letter of a word recovers the word one step earlier. In that earlier word, the right neighbour of the deleted letter is the friend. Hence the final word determines all intermediate words and all friends. The growth or exit outcomes are then forced by replaying the construction forward.
+\end{proof}
+
+For a split $(p,q)$ with $p+q=k$, let $P_{k,n}(p)$ be the number of primitive permutations with $n$ buds and active split $(p,q)$. Ocneanu's table lists one split per row. Theorem~\ref{thm:main} shows that the choice does not matter.
+
+\begin{lemma}[Local test]\label{lem:local}
+Let the active family be $r_1\cdots r_p\,b_q\cdots b_1$ and insert a new maximum $M$ before the active letter $m$.
+\begin{enumerate}
+\item[(i)] If $m=b_q$, the result is a family. This is growth $(p,q)\to(p+1,q)$.
+\item[(ii)] If $m=r_1$ and $p=1$, the result is a family. This is growth $(1,q)\to(1,q+1)$: the old red becomes the largest blue.
+\item[(iii)] If $m=b_j$ with $j<q$, the result is not a family. This is an exit $(p,q)\to(p,q-1)$, and there are $q-1$ such letters.
+\item[(iv)] If $m=r_i$ and $p\ge2$, the result is not a family. This is an exit $(p,q)\to(p-1,q)$, and there are $p$ such letters.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(i) gives $r_1\cdots r_pMb_q\cdots b_1$ and (ii) gives $Mr_1b_q\cdots b_1$; both are families. In (iii), $M$ follows the descent $b_{j+1}>\cdots$ and so creates a rise after the maximum. In (iv) with $i<p$, $M$ is followed by the rise $r_i<r_{i+1}$. In (iv) with $i=p$, the letter $r_p$ is now after the maximum but exceeds the first letter $r_1$. After an exit, the remaining active letters are still a family with both colors present.
+\end{proof}
+
+\noindent\emph{Example.} For $k=3$ with split $(1,2)$ there is one word without buds, $321$, and seven words with one bud (buds in parentheses):
+\[
+43(52)1,\quad 432(51),\quad (53)421,\quad 3(54)21,\quad 532(41),\quad (42)531,\quad 52(43)1.
+\]
+
+\section{Weighted paths}
+
+Each primitive permutation has a step sequence $s\in\{\U,\D\}^*$. The active size starts at $2$, changes by $+1$ at $\U$ and by $-1$ at $\D$, and never drops below $2$. Define
+\[
+W(s)=\prod_{\D\text{-steps of }s}\bigl(\text{active size just before the step}\bigr).
+\]
+
+\begin{lemma}\label{lem:weight}
+For every step sequence $s$, and every split $(p,q)$ with $p,q\ge1$ and $p+q$ equal to the final size of $s$, the number of primitive permutations with step sequence $s$ and final split $(p,q)$ equals $W(s)$.
+\end{lemma}
+\begin{proof}
+We use induction on the length of $s$. For the empty sequence the only state is $(1,1)$, reached once, and $W=1$. Write $s=s'\sigma$ and $h=p+q$.
+
+\emph{Case $\sigma=\U$.} Here $h\ge3$. By Lemma~\ref{lem:local}, the only growth step that reaches $(p,q)$ comes from $(p-1,q)$ through (i) if $p\ge2$, or from $(1,q-1)$ through (ii) if $p=1$; in the latter case $q\ge2$. In either case there is exactly one predecessor state with both colors present, reached through exactly one friend. By induction the count is $W(s')=W(s)$.
+
+\emph{Case $\sigma=\D$.} The previous size is $h+1$. The exits that reach $(p,q)$ come from $(p+1,q)$ through (iv), with $p+1$ choices, and from $(p,q+1)$ through (iii), with $q$ choices. By induction the count is $(p+1+q)\,W(s')=(h+1)\,W(s')=W(s)$.
+\end{proof}
+
+It is essential to count backwards from a fixed final state. The number of exits available \emph{from} a state, $p\,[p\ge2]+q-1$, does depend on the split.
+
+\begin{corollary}\label{cor:paths}
+$P_{k,n}(p)=P_{k,n}$ does not depend on $p$. Moreover, $P_{k,n}$ is the total weight of the $\pm1$ lattice paths that start at height $2$, never go below $2$, have $n$ down-steps and end at height $k$, where a down-step from height $h$ has weight $h$.
+\end{corollary}
+
+\section{Proof of the convolution}
+
+\begin{proof}[Proof of \eqref{eq:conv}]
+Consider all $\pm1$ paths of length $N=2n+k$ from height $0$ to height $k$ with $n$ down-steps, never below $0$, in which a down-step from height $h$ has weight $h$.
+
+Their total weight is the number of partial matchings of $\{1,\dots,N\}$ with $n$ edges. Indeed, scan the points in increasing order. A point that is a left endpoint, or is unmatched, \emph{opens} and is an up-step. A right endpoint closes one of the $h$ currently open points and is a down-step with $h$ choices. This correspondence is bijective. Hence the total weight is $\binom{N}{2n}\dd_n=\binom{2n+k}{k}\dd_n$.
+
+Every such path begins $0\to1$ and, since $k\ge2$, has a last visit to height $1$, say at time $2i+1$. Cut the path there.
+\begin{itemize}
+\item The prefix is an arbitrary path from $0$ to $1$ with $i$ down-steps. By the same count its total weight is $(2i+1)\dd_i=\dd_{i+1}$.
+\item The suffix steps from $1$ to $2$ and then stays at least $2$ until it ends at $k$. Read from its second point, it is exactly a path of Corollary~\ref{cor:paths} with $n-i$ down-steps.
+\end{itemize}
+Weights depend only on heights, so they multiply across the cut. The cut is unique, and every prefix can be joined to every suffix. Summing over $i$ gives $\sum_i \dd_{i+1}P_{k,n-i}=\binom{2n+k}{k}\dd_n$.
+\end{proof}
+
+In generating-function form, with $E(x)=\sum_{n\ge0}\dd_{n+1}x^n=\sum_{n\ge0}(2n+1)!!\,x^n$,
+\begin{equation}\label{eq:gf}
+P_k(x):=\sum_{n\ge0}P_{k,n}x^n=\frac{1}{E(x)}\sum_{n\ge0}\binom{2n+k}{k}(2n-1)!!\,x^n .
+\end{equation}
+
+\section{Bala's conjectures}
+
+We work in $\mathbb{Q}[[x]]$. Put $D=\sum_n \dd_nx^n$, $F=1+2xA$, and
+\[
+E_r=\sum_{n\ge0}\Bigl(\prod_{i=0}^{n-1}(r+2i)\Bigr)x^n,\qquad\text{so that}\qquad E_r=1+rx\,E_{r+2},\quad D=E_1,\quad E=E_3 .
+\]
+The continued fractions in (2) and (3) are infinite. Every partial numerator carries a factor $x$, so each converges coefficientwise. Hence two such fractions, or two solutions of the tail recursions below, that agree in all parameters are equal.
+
+\begin{proof}[Proof of (1)]
+For $k=3$, $\binom{2n+3}{3}\dd_n=\frac{(n+1)(2n+3)!!}{3}=\frac13(n+1)\dd_{n+2}$. In~\eqref{eq:conv}, the term $j=n$ is $\dd_1a(n)=a(n)$. Isolating it gives (1).
+\end{proof}
+
+\begin{lemma}\label{lem:F}
+Conjecture~\textup{(1)} is equivalent to $F=E_5/E_3$.
+\end{lemma}
+\begin{proof}
+Taking coefficients, (1) says $3AE=E'$. From $\dd_{m+1}=(2m+1)\dd_m$ we obtain $2x^2E'=E-1-3xE$. Hence (1) is equivalent to $E-1=3xE+6x^2AE=3xEF$, that is, $F=(E_3-1)/(3xE_3)=E_5/E_3$. Each step is reversible.
+\end{proof}
+
+\begin{proof}[Proof of (3)]
+Subtracting $E_r=1+rxE_{r+2}$ and $E_{r+2}=1+(r+2)xE_{r+4}$ gives $E_r=(1+rx)E_{r+2}-(r+2)xE_{r+4}$. So $R_r=E_{r+2}/E_r$ satisfies $R_r=1/\bigl(1+rx-(r+2)x\,R_{r+2}\bigr)$. Iterating from $r=3$ expands $F=R_3$ as the fraction in (3).
+\end{proof}
+
+\begin{proof}[Proof of (2)]
+Let $(u)_j=u(u+1)\cdots(u+j-1)$ and $H(a,b)=\sum_{j\ge0}\frac{(a)_j(b)_j}{j!}(2x)^j$, which is symmetric in $a,b$ and satisfies $H(1,b)=E_{2b}$. Since $(b+1)_j-(b)_j=j\,(b+1)_{j-1}$,
+\[
+H(a,b+1)-H(a,b)=2ax\,H(a+1,b+1).
+\]
+Dividing by $H(a,b+1)$ and using symmetry, $Q(a,b)=H(a,b+1)/H(a,b)$ satisfies
+\[
+Q(a,b)=\frac{1}{1-2ax\,Q(b+1,a)} .
+\]
+Now $F=E_5/E_3=Q(1,\tfrac32)$. The parameters run through $(1,\tfrac32)\to(\tfrac52,1)\to(2,\tfrac52)\to(\tfrac72,2)\to(3,\tfrac72)\to\cdots$, which produces the partial numerators $2a=2,5,4,7,6,9,8,\dots$, exactly as in (2).
+\end{proof}
+
+\begin{proof}[Proof of (4)]
+A perfect matching of $2n$ points splits uniquely, at its first nonempty prefix closed under the matching, into an indecomposable matching followed by an arbitrary one. Hence the generating function $C$ of A000698, with $C(0)=1$, satisfies $D=1+(C-1)D$, so $C=2-1/D=1+xE/D$. The claim $C=1+x/(1-2x-6x^2A)$ is therefore equivalent to
+\[
+\frac{D}{E}=1-2x-6x^2A=1+x-3xF .
+\]
+Since $D=1+xE$, this is $1/E=1-3xF$, i.e.\ $3xEF=E-1$, which was proved in Lemma~\ref{lem:F}.
+\end{proof}
+
+\section{Further consequences}
+
+\begin{proposition}\label{prop:product}
+Let $T_h$ be the weighted generating function, by number of down-steps, of paths from height $h$ back to $h$ that never go below $h$. Then
+\[
+T_h=\frac{1}{1-(h+1)x\,T_{h+1}},\qquad P_k=T_2T_3\cdots T_k .
+\]
+In particular $P_2=T_2=1+3xP_3$, so
+\[
+\mathrm{A167872}(n+1)=3\,\mathrm{A226270}(n)\qquad(n\ge0).
+\]
+\end{proposition}
+\begin{proof}
+To obtain the recursion for $T_h$, split a nonempty excursion at its first return to $h$: it consists of an up-step, an excursion at level $h+1$, a down-step of weight $h+1$, and an excursion at level $h$. For the product, split a path of Corollary~\ref{cor:paths} at its last departures from heights $2,\dots,k-1$: the pieces are excursions at levels $2,\dots,k$ joined by up-steps. Finally, $T_2=1+3xT_3T_2=1+3xP_3$.
+\end{proof}
+
+As a check, $3\cdot 7=21$, $3\cdot69=207$, $3\cdot843=2529$ and $3\cdot12081=36243$. The S-fraction of $T_2$ has partial numerators $3,4,5,\dots$, which is the known continued fraction of A167872.
+
+\begin{remark}[Xu--Yang]\label{rem:xy}
+Xu and Yang~\cite[eq.~(28)]{XY} define $s_j$ by $\exp\bigl(-\sum_{j\ge1}s_jz^j\bigr)=E(-z)$. Logarithmic differentiation together with Lemma~\ref{lem:F} gives $a(j-1)=(-1)^{j+1}j\,s_j/3$ for $j\ge1$. Since $s_1=3$ under~(28), the normalization printed on p.~6 of~\cite{XY}, with $(-1)^j$, has the opposite sign. Our result proves their observed coincidence with A226270 to all orders.
+\end{remark}
+
+\begin{remark}[On the definition]
+The theorem concerns the recursive objects of Definition~\ref{def:prim}. These reproduce all 30 entries of Ocneanu's table, for every split. A weaker static reading of~\cite[pp.~34--35]{Ocn} is not equivalent. For example, $25(43)1$ passes a cutoff test in which the bud is either deleted or kept, but it cannot be produced by the recursion, because $5$ is inserted before the frozen letter $4$.
+\end{remark}
+
+\section{Computations}
+
+The accompanying repository~\cite{repo} contains three independent checks.
+\begin{itemize}
+\item A brute-force enumeration of Definition~\ref{def:prim} for $n\le5$, $k\le6$ and every split, which reproduces Ocneanu's table.
+\item A second, separately written enumeration for $n\le4$, which also checks that no word arises twice.
+\item Exact checks of (1)--(4) to order $x^{24}$, of~\eqref{eq:conv} for $2\le k\le8$ and $n\le40$, and of b-files for $k=3,\dots,6$ and $n\le100$.
+\end{itemize}
+The first terms beyond Ocneanu's table are:
+\[
+\begin{array}{c|rrrrr}
+k & n=6 & 7 & 8 & 9 & 10\\\hline
+3 & 3595509 & 72393003 & 1594224801 & 38123341767 & 984142175589\\
+4 & 15401619 & 344261448 & 8335166841 & 217443037572 & 6083924667399\\
+5 & 54373689 & 1348188408 & 35863939161 & 1019956498362 & 30907878467229\\
+6 & 167321160 & 4588128720 & 133752243465 & 4137325633305 & 135503794317060
+\end{array}
+\]
+
+\section*{Acknowledgements}
+The proof was first found with the help of an AI research agent; the argument was then rewritten and every step and computation was checked independently. Any errors are the author's.
+
+\begin{thebibliography}{9}
+\bibitem{Ocn} A.~Ocneanu, \emph{On the inner structure of a permutation: bicolored partitions and Eulerians, trees and primitives}, arXiv:1304.1263 [math.CO], 2013.
+\bibitem{XY} J.~Xu and D.~Yang, \emph{Galilean symmetry of the KdV hierarchy}, arXiv:2403.04631 [math-ph], 2024.
+\bibitem{OEIS} OEIS Foundation Inc., \emph{The On-Line Encyclopedia of Integer Sequences}, \url{https://oeis.org}; entries A000698, A001147, A167872, A226270, A226297, A226298, A226299.
+\bibitem{repo} M.~Martinez Jaime, \emph{open-conjectures}, \url{https://github.com/martinezmarcos/open-conjectures/tree/main/results/oeis-a226270}, 2026.
+\end{thebibliography}
+
+\end{document}
