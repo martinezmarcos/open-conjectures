@@ -1,0 +1,169 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[english]{babel}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage[margin=2.6cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[hidelinks]{hyperref}
+\setlength{\emergencystretch}{2em}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\title{On the smallest divisor of $\sigma(n)$ that does not divide $n$}
+\author{Marcos Martinez Jaime\\[2pt]\small Independent researcher}
+\date{December 2026\\[2pt]\small Preprint, not peer reviewed}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+For $n\ge2$ let $a(n)$ be the smallest divisor of $\sigma(n)$ that does not divide $n$ (OEIS A193574). It was conjectured in 2017, and verified for $n\le 2\cdot10^7$, that $a(n)>n$ implies $a(n)=\sigma(n)$. We prove this conjecture. The proof is elementary: if $a(n)>n$, then $a(n)$ is a prime $p$, and writing $\sigma(n)=mp$ one has $m<\sigma(n)/n$, while the number of distinct prime factors of $n$ is at most $\Omega(m)+1$. Comparing the abundancy $\sigma(n)/n$ with Mertens-type products over the first primes leaves only $m=1$. As a consequence, $a(n)>n$ holds if and only if $\sigma(n)$ is prime, that is, if and only if $n=2$ or $n=p^{2k}$ with $p$ prime, $2k+1$ prime and $\sigma(p^{2k})$ prime.
+\end{abstract}
+
+\section{Introduction}
+
+Let $\sigma(n)$ denote the sum of the divisors of $n$. For $n\ge2$ we have $\sigma(n)>n$, so $\sigma(n)$ itself does not divide $n$, and the quantity
+\[
+a(n)=\min\{d\ge1:\ d\mid\sigma(n),\ d\nmid n\}
+\]
+is well defined. This is sequence A193574 of the OEIS~\cite{OEIS}, introduced by F.~T.~Adams-Watters in 2011. Its first values, for $n=2,3,\dots$, are
+\[
+3,\,2,\,7,\,2,\,4,\,2,\,3,\,13,\,3,\,2,\,7,\,2,\,3,\,2,\,31,\,2,\,13,\,\dots
+\]
+Typically $a(n)$ is very small; for instance $a(n)=2$ exactly when $n$ is odd and not a square. Occasionally $a(n)$ exceeds $n$, as for $n=4$, where $\sigma(4)=7$.
+
+In 2017 H.~F.~W.~Hoft recorded in the OEIS entry the following observations: every value $a(n)>n$ is prime, and $a(n)=\sigma(n)$ for $n=p^{2k}>2$ forces $2k+1$ to be prime. He also stated the following conjecture, tested through $n=2\cdot10^7$.
+
+\begin{theorem}\label{thm:main}
+Let $n\ge2$. If $a(n)>n$, then $a(n)=\sigma(n)$.
+\end{theorem}
+
+We prove Theorem~\ref{thm:main} in Section~\ref{sec:proof}. Combined with a description of when $\sigma(n)$ is prime, it determines the values of $n$ with $a(n)>n$ completely.
+
+\begin{corollary}\label{cor:char}
+For $n\ge2$ the following are equivalent:
+\begin{enumerate}
+\item $a(n)>n$;
+\item $\sigma(n)$ is prime;
+\item $n=2$, or $n=p^{2k}$ with $p$ prime, $k\ge1$, $2k+1$ prime and $\sigma(p^{2k})=(p^{2k+1}-1)/(p-1)$ prime.
+\end{enumerate}
+In that case $a(n)=\sigma(n)$.
+\end{corollary}
+
+The values $n\le10^4$ with $a(n)>n$ are 2, 4, 9, 16, 25, 64, 289, 729, 1681, 2401, 3481, 4096, 5041 and 7921; there are $69$ of them up to $10^7$. Whether there are infinitely many is a question about primes of the form $(p^{q}-1)/(p-1)$ with $q$ prime, which is open (it includes the Mersenne primes, $p=2$).
+
+\section{Lemmas}
+
+We write $\omega(m)$ for the number of distinct prime factors of $m$ and $\Omega(m)$ for the number of prime factors counted with multiplicity. Let $p_1=2,p_2=3,p_3=5,\dots$ be the primes, and
+\[
+f(k)=\prod_{i=1}^{k}\frac{p_i}{p_i-1}\qquad(k\ge0),
+\]
+so that $f(0)=1$, $f(1)=2$, $f(2)=3$, $f(3)=15/4$, $f(4)=35/8$. The function $f$ is strictly increasing.
+
+\begin{lemma}\label{lem:prime}
+Let $n\ge2$. If $a(n)>n$, then $a(n)$ is prime.
+\end{lemma}
+
+\begin{proof}
+Put $a=a(n)$. By minimality, every divisor of $\sigma(n)$ smaller than $a$ divides $n$. Since $a>n\ge2$, $a$ is not $1$.
+
+Suppose first that $a$ has two distinct prime factors. Then $a=uv$ with $\gcd(u,v)=1$ and $u,v>1$. Both $u$ and $v$ are divisors of $\sigma(n)$ smaller than $a$, so both divide $n$; being coprime, $uv=a$ divides $n$, a contradiction.
+
+Suppose next that $a=q^k$ with $q$ prime and $k\ge2$. Then $q^{k-1}$ is a divisor of $\sigma(n)$ smaller than $a$, so $q^{k-1}\mid n$, while $q^k\nmid n$. Write $n=q^{k-1}r$ with $q\nmid r$. Since $q^{k-1}\le n<a=q^k$, we have $r<q$. By multiplicativity $\sigma(n)=\sigma(q^{k-1})\,\sigma(r)$, and $\sigma(q^{k-1})=1+q+\dots+q^{k-1}\equiv1\pmod q$. Hence $q^k\mid\sigma(r)$, and in particular $\sigma(r)\ge q^k\ge q^2$. But $\sigma(r)\le1+2+\dots+r=r(r+1)/2\le(q-1)q/2<q^2$, a contradiction.
+
+Therefore $a$ is prime.
+\end{proof}
+
+\begin{remark}
+Lemma~\ref{lem:prime} is observation~(1) of Hoft in the OEIS entry. We include a complete proof because the prime-power case requires the argument above.
+\end{remark}
+
+\begin{lemma}\label{lem:abundancy}
+For every $n\ge2$,
+\[
+\frac{\sigma(n)}{n}<\prod_{q\mid n}\frac{q}{q-1}\le f(\omega(n)),
+\]
+where the product runs over the distinct primes $q$ dividing $n$.
+\end{lemma}
+
+\begin{proof}
+For a prime power, $\sigma(q^e)/q^e=(1-q^{-e-1})/(1-q^{-1})<q/(q-1)$. Multiply over the prime powers exactly dividing $n$. The second inequality holds because $x\mapsto x/(x-1)$ is decreasing and the $i$-th smallest prime factor of $n$ is at least $p_i$.
+\end{proof}
+
+\begin{lemma}\label{lem:omega}
+For every $n\ge2$, $\omega(n)\le\Omega(\sigma(n))$.
+\end{lemma}
+
+\begin{proof}
+If $n=\prod_{i=1}^{\omega(n)}q_i^{e_i}$, then $\sigma(n)=\prod_i\sigma(q_i^{e_i})$, and each factor satisfies $\sigma(q_i^{e_i})\ge q_i+1\ge3$, so each contributes at least one prime factor.
+\end{proof}
+
+\begin{lemma}\label{lem:f}
+For every $j\ge2$, $f(j+1)\le 2^j$.
+\end{lemma}
+
+\begin{proof}
+For $j=2$, $f(3)=15/4\le4$. For $j\ge2$, $f(j+2)=f(j+1)\cdot p_{j+2}/(p_{j+2}-1)\le\frac54 f(j+1)<2f(j+1)$, and the claim follows by induction.
+\end{proof}
+
+\section{Proof of Theorem~\ref{thm:main}}\label{sec:proof}
+
+Let $n\ge2$ with $a(n)>n$. By Lemma~\ref{lem:prime}, $p:=a(n)$ is prime. Write $\sigma(n)=mp$ with $m\ge1$. Since $p>n$,
+\begin{equation}\label{eq:m}
+m=\frac{\sigma(n)}{p}<\frac{\sigma(n)}{n}.
+\end{equation}
+Moreover $\Omega(\sigma(n))=\Omega(m)+1$, so Lemma~\ref{lem:omega} gives $\omega(n)\le\Omega(m)+1$. By Lemma~\ref{lem:abundancy} and the monotonicity of $f$,
+\begin{equation}\label{eq:key}
+m<\frac{\sigma(n)}{n}<f(\omega(n))\le f(\Omega(m)+1).
+\end{equation}
+We show that~\eqref{eq:key} forces $m=1$, which is the claim $a(n)=\sigma(n)$.
+
+\emph{Case $\Omega(m)\ge2$.} Then $m\ge2^{\Omega(m)}\ge f(\Omega(m)+1)$ by Lemma~\ref{lem:f}, contradicting~\eqref{eq:key}.
+
+\emph{Case $m$ prime, $m\ge3$.} Then $f(\Omega(m)+1)=f(2)=3\le m$, again contradicting~\eqref{eq:key}.
+
+\emph{Case $m=2$.} Then $\sigma(n)=2p$ and $\omega(n)\le\Omega(2p)=2$.
+If $\omega(n)=1$, say $n=q^e$, then $\sigma(n)/n<q/(q-1)\le2=m$, contradicting~\eqref{eq:m}.
+If $\omega(n)=2$, say $n=q_1^{e_1}q_2^{e_2}$, then $2p=\sigma(q_1^{e_1})\,\sigma(q_2^{e_2})$ with both factors at least $3$. Since $p>n\ge 2$ is an odd prime, the only factorizations of $2p$ into two factors greater than $1$ are $2\cdot p$ and $p\cdot 2$, so one factor equals $2$, a contradiction.
+
+Hence $m=1$, so $\sigma(n)=p=a(n)$. \qed
+
+\section{Proof of Corollary~\ref{cor:char}}
+
+(1)$\Rightarrow$(2): by Theorem~\ref{thm:main} and Lemma~\ref{lem:prime}, $\sigma(n)=a(n)$ is prime.
+
+(2)$\Rightarrow$(1): if $\sigma(n)$ is prime, its divisors are $1$ and $\sigma(n)$. The first divides $n$ and the second does not, since $\sigma(n)>n$. Hence $a(n)=\sigma(n)>n$.
+
+(2)$\Rightarrow$(3): by Lemma~\ref{lem:omega}, $\omega(n)\le1$, so $n=q^e$ with $q$ prime and $e\ge1$. If $e+1=uv$ with $u,v\ge2$, then
+\[
+\sigma(q^e)=\frac{q^{uv}-1}{q-1}=\frac{q^{u}-1}{q-1}\cdot\bigl(1+q^u+q^{2u}+\dots+q^{(v-1)u}\bigr)
+\]
+is a product of two integers greater than $1$, which is impossible. Hence $e+1$ is prime. If $e+1=2$, then $\sigma(q)=q+1$ is prime, which forces $q=2$ and $n=2$. Otherwise $e+1$ is an odd prime and $e=2k$ with $k\ge1$.
+
+(3)$\Rightarrow$(2): $\sigma(2)=3$ is prime, and in the other case $\sigma(n)=\sigma(p^{2k})$ is prime by assumption. \qed
+
+\begin{remark}
+Corollary~\ref{cor:char} recovers Hoft's observation~(2) in the OEIS entry, that $a(n)=\sigma(n)$ with $n>2$ forces $n=p^{2k}$ with $2k+1$ prime, and shows that these are the only $n$ with $a(n)>n$. The subsequences listed in the entry (primes of the forms $\sigma(p^2)$, $\sigma(p^4)$, $\sigma(p^6)$, $\sigma(p^{10})$ and $(q^p-1)/(q-1)$ for $q=2,3,5,7$) are the special cases of this description with a fixed exponent or a fixed base.
+\end{remark}
+
+\section*{Computational check}
+
+A short script (Node.js, built-in modules only) computes $a(n)$ for $2\le n\le10^7$ and confirms Theorem~\ref{thm:main} and both equivalences of Corollary~\ref{cor:char} in that range, the first OEIS terms, and Lemma~\ref{lem:f} for $j\le60$ in exact arithmetic. It finds $69$ values of $n\le10^7$ with $a(n)>n$. The computation is not used in the proof. Code and output:
+\url{https://github.com/martinezmarcos/open-conjectures/tree/main/results/oeis-a193574-sigma-divisor}.
+
+\section*{Acknowledgements}
+
+The proof and the verification code were developed with the assistance of Claude (Anthropic), an AI system. All steps were checked by the author. This manuscript has not been peer reviewed.
+
+\begin{thebibliography}{9}\small
+
+\bibitem{OEIS} OEIS Foundation Inc., \emph{The On-Line Encyclopedia of Integer Sequences}, entry A193574, \url{https://oeis.org/A193574}.
+
+\end{thebibliography}
+\end{document}
