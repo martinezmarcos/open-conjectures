@@ -1,0 +1,305 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[english]{babel}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage[margin=2.6cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage[hidelinks]{hyperref}
+\setlength{\emergencystretch}{2em}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\DeclareMathOperator{\sgn}{sgn}
+
+\title{The real zeros of the Bernoulli polynomials in $(-1,1)$:\\
+a sharp threshold for a conjecture in the OEIS}
+\author{Marcos Martinez Jaime\\[2pt]\small Independent researcher}
+\date{December 2026\\[2pt]\small Preprint, not peer reviewed}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Let $a(n)$ be the number of distinct real zeros of the Bernoulli polynomial $B_n(x)$ in the open interval $(-1,1)$ (OEIS A287271). It was conjectured in the OEIS that, for $n\ge 13$, $a(n)=3$ when $n\equiv 1\pmod 4$ and $a(n)=4$ otherwise. We show that this statement fails exactly at $n=12$ and $n=16$, with $a(12)=3$ and $a(16)=5$, and we prove that it holds for every $n\ge 17$. The threshold $17$ is therefore sharp. The proof is elementary: it combines the classical sign structure of $B_n$ on $[0,1]$ with the leading Fourier term and the translation identity $B_n(x+1)=B_n(x)+nx^{n-1}$. The case analysis by $n \bmod 4$ needs a single explicit inequality, $\tfrac{999}{1000}\cdot 2\,n!/(2\pi)^n>n$ for $n\ge17$. The value $a(16)=5$ is also proved by hand. The values for $n\le 16$ are confirmed by two independent exact computations, which also cover every $n\le 200$. As a by-product, the recurrence $a(n)=a(n-4)$ recorded in the OEIS for $n>16$ fails at $n=20$ and holds for $n\ge 21$, while the recorded generating function is correct.
+\end{abstract}
+
+\section{Introduction}
+
+The Bernoulli polynomials are defined by
+\[
+\frac{z e^{xz}}{e^z-1}=\sum_{n\ge 0} B_n(x)\,\frac{z^n}{n!}.
+\]
+Their real zeros have been studied for a long time. Inkeri~\cite{Inkeri} described the real zeros interval by interval, Brillhart~\cite{Brillhart} and Dilcher~\cite{Dilcher} studied their zeros more generally, Delange~\cite{Delange} obtained the asymptotic number of real zeros, and Edwards and Leeming~\cite{EL} gave a method that determines that number exactly in all but rare cases; see also Veselov and Ward~\cite{VW}.
+
+Entry A287271 of the OEIS~\cite{OEIS} records $a(n)$, the number of distinct real zeros of $B_n$ in the open interval $(-1,1)$. The entry contains three conjectural statements.
+\begin{enumerate}
+\item (M.~Lagneau, 2017) For $n>32$, $a(n)=3$ if $n$ is odd and $a(n)=4$ if $n$ is even. This is already marked false in the entry.
+\item (R.~Israel, 2017) ``It appears that for $n\ge 13$, $a(n)=3$ for $n\equiv 1 \pmod 4$ and $a(n)=4$ otherwise.''
+\item (C.~Barker, 2020) $a(n)=a(n-4)$ for $n>16$, together with the generating function
+\begin{equation}\label{eq:gf}
+\sum_{n\ge0}a(n)x^n=\frac{x\,(1+2x+2x^2+3x^3+2x^4+2x^9+2x^{10}+2x^{15}-x^{19})}{(1-x)(1+x)(1+x^2)}.
+\end{equation}
+\end{enumerate}
+
+Our main result settles the second statement in its correct form.
+
+\begin{theorem}\label{thm:main}
+For every $n\ge 17$,
+\[
+a(n)=\begin{cases}3, & n\equiv 1 \pmod 4,\\ 4, & \text{otherwise.}\end{cases}
+\]
+The threshold is sharp: $a(16)=5$. Moreover $a(12)=3$, so the statement for $n\ge13$ fails exactly at $n=12$ and $n=16$.
+\end{theorem}
+
+\begin{corollary}\label{cor:barker}
+The recurrence $a(n)=a(n-4)$ holds for every $n\ge 21$ and fails at $n=20$, since $a(20)=4\ne 5=a(16)$. The generating function~\eqref{eq:gf} is correct.
+\end{corollary}
+
+\paragraph{Structure of the count.} By Lemma~\ref{lem:unit}, $B_n$ has exactly two zeros in $[0,1)$ for every $n\ge 2$. Everything therefore depends on the zeros in $(-1,0)$, which correspond to the zeros of $B_n$ in $(1,2)$ through the reflection $B_n(1-x)=(-1)^nB_n(x)$. Theorem~\ref{thm:main} is equivalent to the statement that, for $n\ge 17$, $B_n$ has exactly one zero in $(-1,0)$ when $n\equiv1\pmod 4$ and exactly two otherwise.
+
+\paragraph{Relation to earlier work.} According to Delange's account~\cite[\S1.1.2]{Delange} of Inkeri's results~\cite{Inkeri}, $B_n$ has exactly one zero in $(1,2)$ for $n\equiv1\pmod4$, $n\ge5$, and exactly two for $n\equiv3\pmod4$, $n\ge11$. For even $n$, Inkeri's statement gives two zeros in $(1,2)$ once the largest real zero of $B_n$ exceeds $2$, but leaves other possibilities open when it does not. The odd cases of Theorem~\ref{thm:main} are thus classical, and the even cases follow from Inkeri's theorem for all sufficiently large $n$. What is new here is the sharp threshold, including the exceptional degree $16$, and a short self-contained proof that does not rely on~\cite{Inkeri}. We did not have access to the full text of Inkeri's paper or of~\cite{EL}; the account above is based on~\cite{Delange}.
+
+\section{Preliminaries}
+
+\begin{lemma}\label{lem:identities}
+For $n\ge1$,
+\[
+B_n'(x)=nB_{n-1}(x),\qquad B_n(x+1)-B_n(x)=nx^{n-1},\qquad B_n(1-x)=(-1)^nB_n(x).
+\]
+Consequently $\int_0^1B_n=0$ for $n\ge 1$, and $B_n(0)=B_n(1/2)=B_n(1)=0$ for odd $n\ge3$.
+\end{lemma}
+
+\begin{proof}
+The three identities follow from the generating function by differentiating in $x$, by subtracting its value at $x$ from its value at $x+1$, and by replacing $(x,z)$ with $(1-x,-z)$. Integrating $B_{n+1}'=(n+1)B_n$ over $[0,1]$ and using the second identity gives $\int_0^1B_n=0$. For odd $n\ge3$, the reflection gives $B_n(1/2)=0$ and $B_n(1)=-B_n(0)$, while the translation gives $B_n(1)=B_n(0)$; hence $B_n(0)=B_n(1)=0$.
+\end{proof}
+
+The following lemma is classical; we include the short proof because we use the signs it produces.
+
+\begin{lemma}\label{lem:unit}
+For every $j\ge0$, $B_{4j+1}<0$ and $B_{4j+3}>0$ on $(0,1/2)$. For every $m\ge1$, the Bernoulli number $B_{2m}=B_{2m}(0)$ has sign $(-1)^{m+1}$. For every $n\ge2$, $B_n$ has exactly two zeros in $[0,1)$: these are $0$ and $1/2$ when $n$ is odd, and one point in each of $(0,1/2)$ and $(1/2,1)$ when $n$ is even.
+\end{lemma}
+
+\begin{proof}
+We show by induction on $m\ge1$: if $B_{2m-1}$ has constant sign $\varepsilon$ on $(0,1/2)$, then $B_{2m}(0)$ has sign $-\varepsilon$, $B_{2m}$ has exactly one zero in $(0,1/2)$ and none at $0$ or $1/2$, and $B_{2m+1}$ has constant sign $-\varepsilon$ on $(0,1/2)$. The base case is $B_1=x-1/2<0$ on $(0,1/2)$.
+
+Since $B_{2m}'=2mB_{2m-1}$, the polynomial $B_{2m}$ is strictly monotone on $[0,1/2]$. By the reflection it is symmetric about $1/2$, so $\int_0^{1/2}B_{2m}=\frac12\int_0^1B_{2m}=0$. A strictly monotone function with zero mean on $[0,1/2]$ changes sign exactly once in the open interval and does not vanish at its ends; if $\varepsilon>0$ it increases, so $B_{2m}(0)<0$, and symmetrically if $\varepsilon<0$. Next, $B_{2m+1}'=(2m+1)B_{2m}$ changes sign exactly once in $(0,1/2)$, and $B_{2m+1}$ vanishes at $0$ and $1/2$ by Lemma~\ref{lem:identities}. Hence $B_{2m+1}$ has the sign of $B_{2m}(0)$, namely $-\varepsilon$, throughout $(0,1/2)$.
+
+The sign statements follow, starting from $B_1<0$. By the reflection, the zeros in $(1/2,1)$ mirror those in $(0,1/2)$. For odd $n\ge3$ the zeros in $[0,1)$ are therefore exactly $0$ and $1/2$; for even $n\ge2$ there is exactly one zero in each of $(0,1/2)$ and $(1/2,1)$, and none at $0$ or $1/2$.
+\end{proof}
+
+\begin{lemma}\label{lem:F}
+For $n\ge 1$ and real $t$, put
+\[
+F_n(t)=B_n(1+t)=(-1)^nB_n(-t)=B_n(t)+nt^{n-1}.
+\]
+Then $F_n'=nF_{n-1}$, and the zeros of $B_n$ in $(-1,0)$ are exactly the points $-t$ with $t\in(0,1)$ and $F_n(t)=0$.
+\end{lemma}
+
+\begin{proof}
+The three expressions agree by Lemma~\ref{lem:identities}, and $F_n'(t)=B_n'(1+t)=nB_{n-1}(1+t)=nF_{n-1}(t)$.
+\end{proof}
+
+By Lemma~\ref{lem:unit}, $F_n(0)=B_n(0)$ for $n\ge2$, and for $n\ge 3$ the zero at $t=0$ corresponds to $x=0$, which is not in $(-1,0)$. Also $F_n(1)=B_n(2)=B_n(1)+n$, which is $n$ for odd $n\ge3$ and $B_n+n$ for even $n$.
+
+\begin{lemma}[Fourier estimate]\label{lem:fourier}
+Put $A_n=2\,n!/(2\pi)^n$ and $\varepsilon_n=2^{-n}\bigl(1+\tfrac{2}{n-1}\bigr)$. For $n\ge2$ and $t\in[0,1]$,
+\[
+\bigl|F_n(t)+A_n\cos(2\pi t-\pi n/2)\bigr|\le A_n\varepsilon_n+nt^{n-1}.
+\]
+\end{lemma}
+
+\begin{proof}
+For $n\ge2$ and $0\le t\le1$ one has the absolutely convergent expansion~\cite[24.8.1--24.8.2]{DLMF}
+\[
+B_n(t)=-A_n\sum_{k\ge1}\frac{\cos(2\pi kt-\pi n/2)}{k^n}.
+\]
+The terms with $k\ge2$ are bounded in absolute value by $A_n\sum_{k\ge2}k^{-n}\le A_n\bigl(2^{-n}+\int_2^\infty s^{-n}\,ds\bigr)=A_n\varepsilon_n$. Add $nt^{n-1}$ and use Lemma~\ref{lem:F}.
+\end{proof}
+
+\begin{lemma}[Constants]\label{lem:constants}
+\begin{enumerate}
+\item $\varepsilon_n<10^{-3}$ for $n\ge16$.
+\item $7<A_{16}<15$ and $A_{17}>19$.
+\item $(1-10^{-3})A_n>n$ for every $n\ge17$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(1) $\varepsilon_n$ decreases in $n$, and $\varepsilon_{16}=2^{-16}\cdot\tfrac{17}{15}<10^{-3}$ because $17000<15\cdot 2^{16}=983040$.
+
+(2) From $3<\pi<22/7$ we get $7/44<1/(2\pi)<1/6$. Hence $2\cdot16!\,(7/44)^{16}<A_{16}<2\cdot16!/6^{16}$ and $A_{17}>2\cdot17!\,(7/44)^{17}$. The three inequalities $2\cdot16!\cdot7^{16}>7\cdot44^{16}$, $2\cdot16!<15\cdot6^{16}$ and $2\cdot17!\cdot7^{17}>19\cdot44^{17}$ are comparisons between explicit integers, and all three hold. (Numerically, $A_{16}=7.092\ldots$ and $A_{17}=19.188\ldots$.)
+
+(3) For $n=17$, $(1-10^{-3})A_{17}>0.999\cdot19>17$. For $n\ge17$, $\frac{A_{n+1}/(n+1)}{A_n/n}=\frac{n}{2\pi}>1$, so $A_n/n$ increases and the inequality propagates.
+\end{proof}
+
+\begin{corollary}\label{cor:sign}
+Let $n\ge17$ and $t\in[0,1]$. If $\cos(2\pi t-\pi n/2)=1$ then $F_n(t)<0$, and if $\cos(2\pi t-\pi n/2)=-1$ then $F_n(t)>0$.
+\end{corollary}
+
+\begin{proof}
+By Lemmas~\ref{lem:fourier} and~\ref{lem:constants}, the difference between $F_n(t)$ and $\mp A_n$ is at most $10^{-3}A_n+n<A_n$ in absolute value.
+\end{proof}
+
+For $n\ge17$ we will use Corollary~\ref{cor:sign} at the following points:
+\begin{center}
+\begin{tabular}{@{}lll@{}}
+\toprule
+$n \bmod 4$ & point $t$ & conclusion\\
+\midrule
+$2$ & $1/2$ & $F_n(1/2)<0$\\
+$3$ & $3/4$ & $F_n(3/4)<0$\\
+$0$ & $1/2$ & $F_n(1/2)>0$\\
+$0$ & $1$ & $F_n(1)<0$\\
+\bottomrule
+\end{tabular}
+\end{center}
+For instance, if $n=4j$ and $t=1$, then $2\pi t-\pi n/2=2\pi(1-j)$ and the cosine equals $1$. The other rows are checked in the same way.
+
+\section{Zeros in \texorpdfstring{$(-1,0)$}{(-1,0)}}
+
+Throughout, ``zero'' means a zero of $F_n$ in the open interval $(0,1)$, which by Lemma~\ref{lem:F} is the same as a zero of $B_n$ in $(-1,0)$. We also record the following sign facts, which follow from Lemma~\ref{lem:unit} and the reflection. For odd $n\ge3$:
+\begin{itemize}
+\item if $n\equiv1\pmod4$, then $B_n<0$ on $(0,1/2)$ and $B_n>0$ on $(1/2,1)$;
+\item if $n\equiv3\pmod4$, then $B_n>0$ on $(0,1/2)$ and $B_n<0$ on $(1/2,1)$.
+\end{itemize}
+Since $nt^{n-1}>0$ for $t>0$, $F_n>0$ wherever $B_n\ge0$ and $t>0$.
+
+\begin{proposition}[$n\equiv1\pmod4$]\label{prop:1}
+Let $n\equiv1\pmod4$ and $n\ge5$. Then $F_n$ has exactly one zero in $(0,1)$; it lies in $(0,1/2)$. Moreover $F_n<0$ to the left of this zero and $F_n>0$ to its right, up to and including $t=1$.
+\end{proposition}
+
+\begin{proof}
+On $[1/2,1]$ we have $B_n\ge0$, so $F_n>0$ there. On $[0,1/2]$, $F_n''=n(n-1)F_{n-2}$, and $n-2\equiv3\pmod4$ with $n-2\ge3$, so $B_{n-2}\ge0$ on $[0,1/2]$ and $F_{n-2}>0$ on $(0,1/2]$. Thus $F_n$ is strictly convex on $[0,1/2]$. Furthermore $F_n(0)=B_n(0)=0$, $F_n'(0)=nF_{n-1}(0)=nB_{n-1}<0$ by Lemma~\ref{lem:unit} (as $n-1\equiv0\pmod4$), and $F_n(1/2)=B_n(1/2)+n2^{1-n}=n2^{1-n}>0$. A strictly convex function vanishing at $0$ with negative slope there and positive at $1/2$ has exactly one zero in $(0,1/2)$, is negative before it and positive after it.
+\end{proof}
+
+\begin{proposition}[$n\equiv3\pmod4$]\label{prop:3}
+Let $n\equiv3\pmod4$ and $n\ge19$. Then $F_n$ has exactly two zeros in $(0,1)$, one in $(1/2,3/4)$ and one in $(3/4,1)$. Moreover $F_n>0$ outside the closed interval between them and $F_n<0$ strictly between them.
+\end{proposition}
+
+\begin{proof}
+On $(0,1/2]$, $B_n\ge0$, so $F_n>0$. On $[1/2,1]$, $F_n''=n(n-1)F_{n-2}$, and $n-2\equiv1\pmod4$ with $n-2\ge17$, so $F_{n-2}>0$ on $[1/2,1]$ by Proposition~\ref{prop:1}. Hence $F_n$ is strictly convex on $[1/2,1]$. We have $F_n(1/2)=n2^{1-n}>0$, $F_n(3/4)<0$ by Corollary~\ref{cor:sign}, and $F_n(1)=n>0$. A strictly convex function has at most two zeros, so there is exactly one zero in each of $(1/2,3/4)$ and $(3/4,1)$, with the stated signs.
+\end{proof}
+
+\begin{proposition}[$n\equiv2\pmod4$]\label{prop:2}
+Let $n\equiv2\pmod4$ and $n\ge18$. Then $F_n$ has exactly two zeros in $(0,1)$, one in $(0,1/2)$ and one in $(1/2,1)$.
+\end{proposition}
+
+\begin{proof}
+Here $F_n'=nF_{n-1}$ with $n-1\equiv1\pmod4$ and $n-1\ge17$. By Proposition~\ref{prop:1} there is $z\in(0,1/2)$ such that $F_{n-1}<0$ on $(0,z)$ and $F_{n-1}>0$ on $(z,1]$. So $F_n$ is strictly decreasing on $[0,z]$ and strictly increasing on $[z,1]$. Now $F_n(0)=B_n>0$ by Lemma~\ref{lem:unit}, $F_n(1/2)<0$ by Corollary~\ref{cor:sign}, and $F_n(1)=B_n+n>0$. Since $z<1/2$ and $F_n$ increases on $[z,1/2]$, we get $F_n(z)<F_n(1/2)<0$. Therefore $F_n$ has exactly one zero in $(0,z)$, none in $[z,1/2]$, and exactly one in $(1/2,1)$.
+\end{proof}
+
+\begin{proposition}[$n\equiv0\pmod4$]\label{prop:0}
+Let $n\equiv0\pmod4$ and $n\ge20$. Then $F_n$ has exactly two zeros in $(0,1)$, one in $(0,1/2)$ and one in $(1/2,1)$.
+\end{proposition}
+
+\begin{proof}
+Here $F_n'=nF_{n-1}$ with $n-1\equiv3\pmod4$ and $n-1\ge19$. By Proposition~\ref{prop:3} there are $1/2<u<v<1$ such that $F_{n-1}>0$ on $(0,u)\cup(v,1]$ and $F_{n-1}<0$ on $(u,v)$. So $F_n$ increases strictly on $[0,u]$, decreases strictly on $[u,v]$, and increases strictly on $[v,1]$. We have $F_n(0)=B_n<0$ by Lemma~\ref{lem:unit}, $F_n(1/2)>0$ and $F_n(1)<0$ by Corollary~\ref{cor:sign}. Hence:
+\begin{itemize}
+\item on $[0,u]$, $F_n$ increases from a negative value and is positive at $1/2<u$, so it has exactly one zero, which lies in $(0,1/2)$, and $F_n(u)>0$;
+\item on $[v,1]$, $F_n$ increases to $F_n(1)<0$, so $F_n<0$ there and in particular $F_n(v)<0$;
+\item on $[u,v]$, $F_n$ decreases strictly from a positive to a negative value, so it has exactly one zero.
+\end{itemize}
+This gives exactly two zeros.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main} for $n\ge17$]
+By Lemma~\ref{lem:unit}, $B_n$ has exactly two zeros in $[0,1)$. By Lemma~\ref{lem:F} and Propositions~\ref{prop:1}--\ref{prop:0}, it has exactly one zero in $(-1,0)$ if $n\equiv1\pmod4$ and exactly two otherwise. Each residue class is covered from its first member $\ge17$: $17$, $18$, $19$ and $20$. The propositions only call on each other at degrees $\ge17$ (and Proposition~\ref{prop:1}, which needs no estimate, at degrees $\ge5$).
+\end{proof}
+
+\section{The exceptional degree 16}
+
+\begin{proposition}\label{prop:16}
+$F_{16}$ has exactly three zeros in $(0,1)$. Consequently $a(16)=5$.
+\end{proposition}
+
+\begin{proof}
+\emph{Lower bound.} We evaluate the sign of $F_{16}$ at $0$, $1/2$, $7/8$ and $1$.
+\begin{itemize}
+\item $F_{16}(0)=B_{16}=-3617/510<0$.
+\item $F_{16}(1/2)=B_{16}(1/2)+16\cdot2^{-15}$, and $B_{16}(1/2)=-(1-2^{-15})B_{16}>0$~\cite[24.4.27]{DLMF}. So $F_{16}(1/2)>0$.
+\item At $t=7/8$, $\cos(2\pi t-8\pi)=\cos(7\pi/4)=\sqrt2/2>0.7$. By Lemmas~\ref{lem:fourier} and~\ref{lem:constants},
+\[
+F_{16}(7/8)\le -A_{16}\bigl(0.7-10^{-3}\bigr)+16(7/8)^{15}<-7\cdot0.699+3<0,
+\]
+where $16\cdot7^{15}<3\cdot8^{15}$ is an integer comparison.
+\item $F_{16}(1)=B_{16}+16=16-3617/510>0$.
+\end{itemize}
+Hence $F_{16}$ has at least three zeros in $(0,1)$.
+
+\emph{Upper bound.} $F_{16}'=16F_{15}$. Since $15\equiv3\pmod4$, $F_{15}>0$ on $(0,1/2]$, and on $[1/2,1]$ we have $F_{15}''=210F_{13}>0$ by Proposition~\ref{prop:1}. So $F_{15}$ is strictly convex on $[1/2,1]$ and has at most two zeros in $(0,1)$. Hence $F_{16}$ has at most three intervals of strict monotonicity in $[0,1]$, and at most three zeros in $(0,1)$.
+
+With the two zeros in $[0,1)$ from Lemma~\ref{lem:unit}, $a(16)=2+3=5$.
+\end{proof}
+
+The mechanism is visible in the proof. For $n\equiv0\pmod4$, the last monotone piece of $F_n$ ends at $F_n(1)=B_n+n$. For $n\ge20$ this is negative because $|B_n|\approx A_n>n$, but $|B_{16}|\approx7.09<16$, so for $n=16$ the last piece crosses zero once more.
+
+\section{Small degrees}
+
+For $0\le n\le16$, the values of $a(n)$ were computed exactly by two independent methods.
+\begin{enumerate}
+\item The polynomials $D\,B_n$, with $D=201!$, are built from the recurrence for the Bernoulli numbers in exact integer arithmetic. The zeros in $(0,1)$ of $DB_n(t)$ and $DB_n(-t)$ are isolated by Descartes' rule of signs in the Bernstein basis with exact de Casteljau subdivision.
+\item The polynomials are built independently by integrating $nB_{n-1}$ and imposing zero mean. The zeros of $DB_n(t)$ and of $DF_n(t)=DB_n(t)+Dnt^{n-1}$ in $(0,1)$ are isolated by interval Horner evaluation on dyadic intervals with outward rounding, a strict-monotonicity test on the derivative, and exact evaluation of signs at dyadic points.
+\end{enumerate}
+The zero at $x=0$ is counted separately in both methods, and the endpoints $\pm1$ are excluded. The two methods agree for every $n\le200$, and both agree with all $87$ terms of the OEIS entry. The values for $n\le 20$ are listed below; the counts in $(-1,0)$ are $F_n$-zero counts.
+
+\begin{center}
+\small\setlength{\tabcolsep}{3.2pt}
+\begin{tabular}{@{}l*{21}{c}@{}}
+\toprule
+$n$ & 0&1&2&3&4&5&6&7&8&9&10&11&12&13&14&15&16&17&18&19&20\\
+\midrule
+zeros in $(-1,0)$ & 0&0&0&0&1&1&0&0&1&1&2&2&1&1&2&2&3&1&2&2&2\\
+zeros in $[0,1)$ & 0&1&2&2&2&2&2&2&2&2&2&2&2&2&2&2&2&2&2&2&2\\
+$a(n)$ & 0&1&2&2&3&3&2&2&3&3&4&4&3&3&4&4&5&3&4&4&4\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The exceptions to the pattern of Theorem~\ref{thm:main} are exactly $n\in\{0,1,2,3,4,6,7,8,12,16\}$.
+
+\begin{proof}[Proof of Corollary~\ref{cor:barker}]
+The recurrence for $n\ge21$ follows from Theorem~\ref{thm:main}, and $a(20)=4\neq5=a(16)$. Multiplying~\eqref{eq:gf} by $1-x^4=(1-x)(1+x)(1+x^2)$, the identity is equivalent to
+\[
+a(n)-a(n-4)=[x^n]\bigl(x+2x^2+2x^3+3x^4+2x^5+2x^{10}+2x^{11}+2x^{16}-x^{20}\bigr)
+\]
+for all $n\ge0$, with $a(m)=0$ for $m<0$. For $n\le20$ this is checked directly from the table above, and for $n\ge21$ both sides vanish by Theorem~\ref{thm:main}.
+\end{proof}
+
+\section*{Data and code}
+
+The verification script (Node.js, built-in modules only), its complete output for $n\le200$, and a detailed report are available at
+\url{https://github.com/martinezmarcos/open-conjectures/tree/main/results/oeis-a287271}.
+
+\section*{Acknowledgements}
+
+The proof, the verification code and the literature search were developed with the assistance of AI systems, including Claude (Anthropic). The case analysis and all numerical constants were re-checked independently in exact arithmetic. This manuscript has not been peer reviewed.
+
+\begin{thebibliography}{99}\small
+
+\bibitem{Brillhart} J.~Brillhart, \emph{On the Euler and Bernoulli polynomials}, J.\ Reine Angew.\ Math.\ \textbf{234} (1969) 45--64.
+
+\bibitem{Delange} H.~Delange, \emph{Sur les z\'eros r\'eels des polyn\^omes de Bernoulli}, Ann.\ Inst.\ Fourier \textbf{41} (1991) 267--309.
+
+\bibitem{Dilcher} K.~Dilcher, \emph{Zeros of Bernoulli, generalized Bernoulli and Euler polynomials}, Mem.\ Amer.\ Math.\ Soc.\ \textbf{73} (1988), no.~386.
+
+\bibitem{DLMF} \emph{NIST Digital Library of Mathematical Functions}, Chapter~24, \url{https://dlmf.nist.gov/24}.
+
+\bibitem{EL} R.~Edwards, D.~J.~Leeming, \emph{The exact number of real roots of the Bernoulli polynomials}, J.\ Approx.\ Theory \textbf{164} (2012) 754--775.
+
+\bibitem{Inkeri} K.~Inkeri, \emph{The real roots of Bernoulli polynomials}, Ann.\ Univ.\ Turku.\ Ser.\ A I \textbf{37} (1959) 3--19.
+
+\bibitem{OEIS} OEIS Foundation Inc., \emph{The On-Line Encyclopedia of Integer Sequences}, entry A287271, \url{https://oeis.org/A287271}.
+
+\bibitem{VW} A.~P.~Veselov, J.~P.~Ward, \emph{On the real zeros of the Hurwitz zeta-function and Bernoulli polynomials}, J.\ Math.\ Anal.\ Appl.\ \textbf{305} (2005) 712--721.
+
+\end{thebibliography}
+\end{document}
